@@ -1,0 +1,24 @@
+{
+  "name": "playwright-project",
+  "version": "1.0.0",
+  "description": "E2E tests for Posist billing system",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:e2e": "npx playwright test --project=e2e",
+    "test:auth": "npx playwright test --project=auth-setup",
+    "test:billing": "npx playwright test --project=authenticated",
+    "report": "npx playwright show-report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.58.1",
+    "@types/node": "^25.2.0"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3"
+  }
+}

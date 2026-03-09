@@ -1,0 +1,928 @@
+{
+  "machineId": "SANKSAR",
+  "testerName": "SANSKAR",
+  "platform": "win32",
+  "timestamp": 1772784628643,
+  "trend": {
+    "timestamp": "2026-03-06T08:10:28.556Z",
+    "healthScore": 81,
+    "avgDuration": 670,
+    "p95": 1413,
+    "p99": 13894,
+    "totalRequests": 1025,
+    "failed": 49,
+    "slowCalls": 81,
+    "totalSizeBytes": 113504191,
+    "throughput": 0.16,
+    "successRate": 95.2,
+    "jsErrors": 7,
+    "consoleErrors": 171,
+    "networkFailures": 30,
+    "redundantCalls": 65,
+    "billsPassed": 3,
+    "billsFailed": 2,
+    "authVulnerabilities": 23,
+    "regressions": []
+  },
+  "endpointStats": [
+    {
+      "method": "POST",
+      "path": "/api/giftCards/postBillToPaytronix",
+      "count": 1,
+      "avg": 11999,
+      "p95": 11999,
+      "failures": 0,
+      "totalSize": 47,
+      "redundantCount": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/onlineOfflineLog/createLog",
+      "count": 3,
+      "avg": 9874,
+      "p95": 29361,
+      "failures": 0,
+      "totalSize": 25098,
+      "redundantCount": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/tenants/fetchCentralCRMStatus",
+      "count": 10,
+      "avg": 4790,
+      "p95": 39603,
+      "failures": 0,
+      "totalSize": 520,
+      "redundantCount": 8
+    },
+    {
+      "method": "GET",
+      "path": "/api/languages/getAvailableLanguages",
+      "count": 9,
+      "avg": 4658,
+      "p95": 37781,
+      "failures": 0,
+      "totalSize": 9621,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/supercategorys",
+      "count": 13,
+      "avg": 3986,
+      "p95": 39789,
+      "failures": 0,
+      "totalSize": 11673198,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/bills/getTinyURL",
+      "count": 4,
+      "avg": 3408,
+      "p95": 11832,
+      "failures": 0,
+      "totalSize": 112,
+      "redundantCount": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/deploymentitems/getDeploymentItemsPageWise",
+      "count": 6,
+      "avg": 3264,
+      "p95": 4664,
+      "failures": 0,
+      "totalSize": 5795153,
+      "redundantCount": 1
+    },
+    {
+      "method": "POST",
+      "path": "/api/unsettledAmount",
+      "count": 16,
+      "avg": 2978,
+      "p95": 27626,
+      "failures": 0,
+      "totalSize": 3075,
+      "redundantCount": 12
+    },
+    {
+      "method": "GET",
+      "path": "/api/settles",
+      "count": 9,
+      "avg": 2515,
+      "p95": 14371,
+      "failures": 0,
+      "totalSize": 294678,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/deployments/633e7c8f3e3dcb9d666fd800",
+      "count": 21,
+      "avg": 2458,
+      "p95": 7358,
+      "failures": 0,
+      "totalSize": 4158619,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/settles/getCoupon",
+      "count": 9,
+      "avg": 2297,
+      "p95": 14347,
+      "failures": 0,
+      "totalSize": 2520,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/settles/getBank",
+      "count": 9,
+      "avg": 1756,
+      "p95": 14387,
+      "failures": 0,
+      "totalSize": 19368,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/eStockVendors",
+      "count": 4,
+      "avg": 1553,
+      "p95": 3981,
+      "failures": 0,
+      "totalSize": 53804,
+      "redundantCount": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/printer",
+      "count": 8,
+      "avg": 1501,
+      "p95": 2804,
+      "failures": 0,
+      "totalSize": 72,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "count": 14,
+      "avg": 1342,
+      "p95": 14326,
+      "failures": 0,
+      "totalSize": 1657325,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/ueids",
+      "count": 4,
+      "avg": 1316,
+      "p95": 1547,
+      "failures": 0,
+      "totalSize": 33223120,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/tabs/getTenantTabs",
+      "count": 1,
+      "avg": 1270,
+      "p95": 1270,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/onlineorders",
+      "count": 58,
+      "avg": 1074,
+      "p95": 4572,
+      "failures": 0,
+      "totalSize": 116,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/getAllUniversalUser",
+      "count": 9,
+      "avg": 869,
+      "p95": 6227,
+      "failures": 0,
+      "totalSize": 16,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/universal/items",
+      "count": 4,
+      "avg": 846,
+      "p95": 1300,
+      "failures": 0,
+      "totalSize": 8320,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/deployments/getDeploymentInfoForFindBill",
+      "count": 1,
+      "avg": 806,
+      "p95": 806,
+      "failures": 0,
+      "totalSize": 606547,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/attributes/getMasterAttribute",
+      "count": 4,
+      "avg": 677,
+      "p95": 921,
+      "failures": 0,
+      "totalSize": 1800,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/baseitems",
+      "count": 4,
+      "avg": 624,
+      "p95": 899,
+      "failures": 0,
+      "totalSize": 27761780,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/printer",
+      "count": 3,
+      "avg": 593,
+      "p95": 1567,
+      "failures": 0,
+      "totalSize": 435,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/locations",
+      "count": 9,
+      "avg": 561,
+      "p95": 1304,
+      "failures": 0,
+      "totalSize": 2412,
+      "redundantCount": 0
+    }
+  ],
+  "failedCalls": [
+    {
+      "method": "GET",
+      "path": "/app/main/main.html",
+      "status": 404,
+      "duration": 0,
+      "stepName": "/",
+      "requestPayload": null,
+      "responsePayload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Simple 404 Not Found Page - Bootsnipp.com</title>\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link href=\"//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css\" rel=\"stylesheet\" id=\"boots"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "status": 403,
+      "duration": 264,
+      "stepName": "/",
+      "requestPayload": null,
+      "responsePayload": "\"Bot not published on this site\""
+    },
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "status": 403,
+      "duration": 258,
+      "stepName": "/login",
+      "requestPayload": null,
+      "responsePayload": "\"Bot not published on this site\""
+    },
+    {
+      "method": "GET",
+      "path": "/api/agg/entp/highest_selling_items_billing",
+      "status": 500,
+      "duration": 27,
+      "stepName": "/login",
+      "requestPayload": null,
+      "responsePayload": "{\"success\":false,\"message\":\"Cannot use 'in' operator to search for 'cluster_id' in undefined\",\"stack\":\"TypeError: Cannot use 'in' operator to search for 'cluster_id' in undefined\\n    at /var/www/posBackEnd/dist/api/aggregation/index.js:91:26\\n    at Layer.handleRequest (/var/www/posBackEnd/node_mod"
+    },
+    {
+      "method": "POST",
+      "path": "/rwLogs",
+      "status": 404,
+      "duration": 221,
+      "stepName": "/billing",
+      "requestPayload": "{\"user\":{\"username\":\"posistentp_sanskar2500\",\"email\":\"1d7b@a2b2da2a.com\",\"role\":\"user\",\"tenant_id\":\"5a420029d2325a6166db5207\",\"deployment_id\":\"633e7c8f3e3dcb9d666fd800\"},\"fromUrl\":\"/login\",\"toUrl\":\"/billing\",\"fromRoutePattern\":\"/login?redirect&module&operation&identifier\",\"toRoutePattern\":\"/billing\"",
+      "responsePayload": "{\"success\":false,\"message\":\"Route not found\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "status": 403,
+      "duration": 376,
+      "stepName": "/billing",
+      "requestPayload": null,
+      "responsePayload": "\"Bot not published on this site\""
+    },
+    {
+      "method": "POST",
+      "path": "/rwLogs",
+      "status": 404,
+      "duration": 219,
+      "stepName": "/billing",
+      "requestPayload": "{\"user\":{\"username\":\"posistentp_sanskar2500\",\"email\":\"1d7b@a2b2da2a.com\",\"role\":\"user\",\"tenant_id\":\"5a420029d2325a6166db5207\",\"deployment_id\":\"633e7c8f3e3dcb9d666fd800\"},\"fromUrl\":null,\"toUrl\":\"/billing\",\"fromRoutePattern\":\"\",\"toRoutePattern\":\"/billing\",\"fromState\":\"\",\"toState\":\"billing\"}",
+      "responsePayload": "{\"success\":false,\"message\":\"Route not found\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "status": 403,
+      "duration": 315,
+      "stepName": "/billing",
+      "requestPayload": null,
+      "responsePayload": "\"Bot not published on this site\""
+    },
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "status": 403,
+      "duration": 268,
+      "stepName": "/billing",
+      "requestPayload": null,
+      "responsePayload": "\"Bot not published on this site\""
+    },
+    {
+      "method": "POST",
+      "path": "/rwLogs",
+      "status": 404,
+      "duration": 69,
+      "stepName": "/billing",
+      "requestPayload": "{\"user\":{\"username\":\"posistentp_sanskar2500\",\"email\":\"1d7b@a2b2da2a.com\",\"role\":\"user\",\"tenant_id\":\"5a420029d2325a6166db5207\",\"deployment_id\":\"633e7c8f3e3dcb9d666fd800\"},\"fromUrl\":null,\"toUrl\":\"/billing\",\"fromRoutePattern\":\"\",\"toRoutePattern\":\"/billing\",\"fromState\":\"\",\"toState\":\"billing\"}",
+      "responsePayload": "{\"success\":false,\"message\":\"Route not found\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/synckots/getByBillId",
+      "status": 404,
+      "duration": 4,
+      "stepName": "/billing",
+      "requestPayload": null,
+      "responsePayload": "Not Found"
+    },
+    {
+      "method": "POST",
+      "path": "/rwLogs",
+      "status": 404,
+      "duration": 47,
+      "stepName": "/login",
+      "requestPayload": "{\"user\":{\"username\":\"posistentp_sanskar2500\",\"email\":\"1d7b@a2b2da2a.com\",\"role\":\"user\",\"tenant_id\":\"5a420029d2325a6166db5207\",\"deployment_id\":\"633e7c8f3e3dcb9d666fd800\"},\"fromUrl\":\"/billing\",\"toUrl\":\"/login\",\"fromRoutePattern\":\"/billing\",\"toRoutePattern\":\"/login?redirect&module&operation&identifier\"",
+      "responsePayload": "{\"success\":false,\"message\":\"Route not found\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/rwLogs",
+      "status": 404,
+      "duration": 158,
+      "stepName": "/enterprise/brands",
+      "requestPayload": "{\"user\":{\"username\":\"posistentp_posistentp\",\"email\":\"abhishekmehta765@gmail.com\",\"role\":\"superadmin\",\"tenant_id\":\"5a420029d2325a6166db5207\",\"deployment_id\":\"\"},\"fromUrl\":\"/login\",\"toUrl\":\"/enterprise/brands\",\"fromRoutePattern\":\"/login?redirect&module&operation&identifier\",\"toRoutePattern\":\"/brands\",",
+      "responsePayload": "{\"success\":false,\"message\":\"Route not found\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/rwLogs",
+      "status": 404,
+      "duration": 731,
+      "stepName": "/enterprise/brand/633e70d43143473e307107ca",
+      "requestPayload": "{\"user\":{\"username\":\"posistentp_posistentp\",\"email\":\"abhishekmehta765@gmail.com\",\"role\":\"superadmin\",\"tenant_id\":\"5a420029d2325a6166db5207\",\"deployment_id\":\"\"},\"fromUrl\":\"/enterprise/brands\",\"toUrl\":\"/enterprise/brand/633e70d43143473e307107ca\",\"fromRoutePattern\":\"/brands\",\"toRoutePattern\":\"/brand/:b",
+      "responsePayload": "{\"success\":false,\"message\":\"Route not found\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/integrations/uberDirect/fetchOrganizationDetail",
+      "status": 404,
+      "duration": 462,
+      "stepName": "/enterprise/brand/633e70d43143473e307107ca",
+      "requestPayload": "{\"brand_id\":\"633e70d43143473e307107ca\",\"tenant_id\":\"5a420029d2325a6166db5207\"}",
+      "responsePayload": "{\"data\":\"Uber Direct Organization not found\",\"statusCode\":404}"
+    },
+    {
+      "method": "POST",
+      "path": "/rwLogs",
+      "status": 404,
+      "duration": 1005,
+      "stepName": "/enterprise/brand/633e70d43143473e307107ca",
+      "requestPayload": "{\"user\":{\"username\":\"posistentp_posistentp\",\"email\":\"abhishekmehta765@gmail.com\",\"role\":\"superadmin\",\"tenant_id\":\"5a420029d2325a6166db5207\",\"deployment_id\":\"\"},\"fromUrl\":null,\"toUrl\":\"/enterprise/brand/633e70d43143473e307107ca\",\"fromRoutePattern\":\"\",\"toRoutePattern\":\"/brand/:brandid\",\"fromState\":\"\",",
+      "responsePayload": "{\"success\":false,\"message\":\"Route not found\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/integrations/uberDirect/fetchOrganizationDetail",
+      "status": 404,
+      "duration": 860,
+      "stepName": "/enterprise/brand/633e70d43143473e307107ca",
+      "requestPayload": "{\"brand_id\":\"633e70d43143473e307107ca\",\"tenant_id\":\"5a420029d2325a6166db5207\"}",
+      "responsePayload": "{\"data\":\"Uber Direct Organization not found\",\"statusCode\":404}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "status": 403,
+      "duration": 480,
+      "stepName": "/enterprise/brand/633e70d43143473e307107ca",
+      "requestPayload": null,
+      "responsePayload": "\"Bot not published on this site\""
+    },
+    {
+      "method": "POST",
+      "path": "/rwLogs",
+      "status": 404,
+      "duration": 907,
+      "stepName": "/enterprise/brand/633e70d43143473e307107ca",
+      "requestPayload": "{\"user\":{\"username\":\"posistentp_posistentp\",\"email\":\"abhishekmehta765@gmail.com\",\"role\":\"superadmin\",\"tenant_id\":\"5a420029d2325a6166db5207\",\"deployment_id\":\"\"},\"fromUrl\":null,\"toUrl\":\"/enterprise/brand/633e70d43143473e307107ca\",\"fromRoutePattern\":\"\",\"toRoutePattern\":\"/brand/:brandid\",\"fromState\":\"\",",
+      "responsePayload": "{\"success\":false,\"message\":\"Route not found\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/integrations/uberDirect/fetchOrganizationDetail",
+      "status": 404,
+      "duration": 486,
+      "stepName": "/enterprise/brand/633e70d43143473e307107ca",
+      "requestPayload": "{\"brand_id\":\"633e70d43143473e307107ca\",\"tenant_id\":\"5a420029d2325a6166db5207\"}",
+      "responsePayload": "{\"data\":\"Uber Direct Organization not found\",\"statusCode\":404}"
+    }
+  ],
+  "slowCalls": [
+    {
+      "method": "GET",
+      "path": "/api/deployments/633e7c8f3e3dcb9d666fd800",
+      "duration": 41681,
+      "status": 200,
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/api/supercategorys",
+      "duration": 39789,
+      "status": 200,
+      "stepName": "/billing"
+    },
+    {
+      "method": "POST",
+      "path": "/api/tenants/fetchCentralCRMStatus",
+      "duration": 39603,
+      "status": 200,
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/api/languages/getAvailableLanguages",
+      "duration": 37781,
+      "status": 200,
+      "stepName": "/billing"
+    },
+    {
+      "method": "POST",
+      "path": "/api/onlineOfflineLog/createLog",
+      "duration": 29361,
+      "status": 200,
+      "stepName": "/billing"
+    },
+    {
+      "method": "POST",
+      "path": "/api/unsettledAmount",
+      "duration": 27626,
+      "status": 200,
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/api/settles/getBank",
+      "duration": 14387,
+      "status": 200,
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/api/settles",
+      "duration": 14371,
+      "status": 200,
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/api/settles/getCoupon",
+      "duration": 14347,
+      "status": 200,
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "duration": 14326,
+      "status": 200,
+      "stepName": "/billing"
+    },
+    {
+      "method": "POST",
+      "path": "/api/unsettledAmount",
+      "duration": 13894,
+      "status": 200,
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/api/onlineorders",
+      "duration": 12570,
+      "status": 200,
+      "stepName": "/billing"
+    },
+    {
+      "method": "POST",
+      "path": "/api/giftCards/postBillToPaytronix",
+      "duration": 11999,
+      "status": 200,
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/api/bills/getTinyURL",
+      "duration": 11832,
+      "status": 200,
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/api/supercategorys",
+      "duration": 7624,
+      "status": 200,
+      "stepName": "/billing"
+    }
+  ],
+  "vulnerableApis": [
+    {
+      "method": "GET",
+      "path": "/api/deployments/633e7c8f3e3dcb9d666fd800",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/tenants/getServerTime",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/tabs",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/stations",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/deploymentSyncStatus/updateItemStatus",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/stations/master",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/synckots/getBillLockData",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/synckots/getUnsettledSale",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/synckots/billingOpeningStock/getBillingOpeningStock",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/synckots/getBillsByDepTab",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/synckots/getOnlineBills",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/synckots/getMergeTableInfo",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/synckots/qms/getReservationQMSQueue/",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/printer",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/synckots/getKotNumber",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/synckots/getDaySerialNumber",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/bills/getTinyURL",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/languages",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/onlineOfflineLog/createLog",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/organisationalPolicy/getPasswordRules",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/deployments/5a5ef68e8898cbbd3d352fba",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/deployments",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/help",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 201
+    }
+  ],
+  "jsErrorsList": [
+    {
+      "message": "Unexpected token '<'",
+      "stepName": "/"
+    },
+    {
+      "message": "Unexpected token '<'",
+      "stepName": "/"
+    },
+    {
+      "message": "Unexpected token '<'",
+      "stepName": "/"
+    },
+    {
+      "message": "Unexpected token '<'",
+      "stepName": "/"
+    },
+    {
+      "message": "Unexpected token '<'",
+      "stepName": "/"
+    },
+    {
+      "message": "io is not defined",
+      "stepName": "/"
+    },
+    {
+      "message": "Maximum call stack size exceeded",
+      "stepName": "/billing"
+    }
+  ],
+  "networkFailuresList": [
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/login"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/login"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/login"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/billing"
+    }
+  ],
+  "pageBreakdown": [
+    {
+      "name": "/billing",
+      "calls": 586,
+      "avg": 959,
+      "p95": 2633,
+      "failed": 14,
+      "redundant": 43
+    },
+    {
+      "name": "/enterprise/brand/633e70d43143473e307107ca",
+      "calls": 116,
+      "avg": 512,
+      "p95": 1403,
+      "failed": 9,
+      "redundant": 7
+    },
+    {
+      "name": "/login",
+      "calls": 104,
+      "avg": 281,
+      "p95": 625,
+      "failed": 3,
+      "redundant": 9
+    },
+    {
+      "name": "/accounts",
+      "calls": 44,
+      "avg": 209,
+      "p95": 376,
+      "failed": 7,
+      "redundant": 0
+    },
+    {
+      "name": "/findbill",
+      "calls": 59,
+      "avg": 133,
+      "p95": 1144,
+      "failed": 2,
+      "redundant": 0
+    },
+    {
+      "name": "/enterprise/deployment/5a5ef68e8898cbbd3d352fba",
+      "calls": 27,
+      "avg": 206,
+      "p95": 364,
+      "failed": 2,
+      "redundant": 2
+    },
+    {
+      "name": "/enterprise/deployment/633e7c8f3e3dcb9d666fd800",
+      "calls": 23,
+      "avg": 183,
+      "p95": 770,
+      "failed": 2,
+      "redundant": 0
+    },
+    {
+      "name": "/enterprise/brands",
+      "calls": 36,
+      "avg": 115,
+      "p95": 296,
+      "failed": 5,
+      "redundant": 2
+    },
+    {
+      "name": "/",
+      "calls": 17,
+      "avg": 170,
+      "p95": 409,
+      "failed": 3,
+      "redundant": 0
+    },
+    {
+      "name": "/support",
+      "calls": 5,
+      "avg": 227,
+      "p95": 435,
+      "failed": 0,
+      "redundant": 1
+    },
+    {
+      "name": "/smsDashboard",
+      "calls": 4,
+      "avg": 155,
+      "p95": 350,
+      "failed": 1,
+      "redundant": 1
+    },
+    {
+      "name": "/help/unit",
+      "calls": 4,
+      "avg": 126,
+      "p95": 288,
+      "failed": 1,
+      "redundant": 0
+    }
+  ]
+}

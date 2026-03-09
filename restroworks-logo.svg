@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 70">
+  <defs>
+    <linearGradient id="rw" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="16%" stop-color="#f97316"/>
+      <stop offset="33%" stop-color="#eab308"/>
+      <stop offset="50%" stop-color="#22c55e"/>
+      <stop offset="66%" stop-color="#06b6d4"/>
+      <stop offset="83%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#d946ef"/>
+    </linearGradient>
+  </defs>
+  <text x="0" y="54" font-family="Georgia,'Times New Roman',serif" font-weight="bold" font-size="56" fill="white" letter-spacing="-2">Restr</text>
+  <circle cx="188" cy="33" r="19" fill="none" stroke="url(#rw)" stroke-width="6.5" stroke-linecap="round"/>
+  <text x="214" y="54" font-family="Georgia,'Times New Roman',serif" font-weight="bold" font-size="56" fill="white" letter-spacing="-2">works</text>
+</svg>

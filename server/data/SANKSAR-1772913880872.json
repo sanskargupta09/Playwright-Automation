@@ -1,0 +1,649 @@
+{
+  "machineId": "SANKSAR",
+  "testerName": "SANSKAR",
+  "platform": "win32",
+  "timestamp": 1772913880872,
+  "trend": {
+    "timestamp": "2026-03-07T20:04:40.851Z",
+    "healthScore": 97,
+    "avgDuration": 48,
+    "p95": 183,
+    "p99": 183,
+    "totalRequests": 13,
+    "failed": 1,
+    "slowCalls": 0,
+    "totalSizeBytes": 323693,
+    "throughput": 0.65,
+    "successRate": 92.3,
+    "jsErrors": 0,
+    "consoleErrors": 4,
+    "networkFailures": 1,
+    "redundantCalls": 0,
+    "billsPassed": 0,
+    "billsFailed": 0,
+    "authVulnerabilities": 0,
+    "regressions": []
+  },
+  "endpointStats": [
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "count": 3,
+      "avg": 95,
+      "p95": 183,
+      "failures": 0,
+      "totalSize": 130,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "count": 1,
+      "avg": 70,
+      "p95": 70,
+      "failures": 1,
+      "totalSize": 32,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/languages/getTranslation",
+      "count": 1,
+      "avg": 65,
+      "p95": 65,
+      "failures": 0,
+      "totalSize": 283020,
+      "redundantCount": 0
+    },
+    {
+      "method": "POST",
+      "path": "/socket.io/",
+      "count": 1,
+      "avg": 46,
+      "p95": 46,
+      "failures": 0,
+      "totalSize": 2,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/settles/getBank",
+      "count": 1,
+      "avg": 36,
+      "p95": 36,
+      "failures": 0,
+      "totalSize": 2152,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/languages/getAvailableLanguages",
+      "count": 1,
+      "avg": 32,
+      "p95": 32,
+      "failures": 0,
+      "totalSize": 1069,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/widgets/widgetData",
+      "count": 1,
+      "avg": 26,
+      "p95": 26,
+      "failures": 0,
+      "totalSize": 205,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/settles",
+      "count": 1,
+      "avg": 24,
+      "p95": 24,
+      "failures": 0,
+      "totalSize": 32742,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/settles/getCoupon",
+      "count": 1,
+      "avg": 19,
+      "p95": 19,
+      "failures": 0,
+      "totalSize": 280,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/cycles/checkForUpdate",
+      "count": 1,
+      "avg": 17,
+      "p95": 17,
+      "failures": 0,
+      "totalSize": 4058,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/maps/api/mapsjs/gen_204",
+      "count": 1,
+      "avg": 5,
+      "p95": 5,
+      "failures": 0,
+      "totalSize": 3,
+      "redundantCount": 0
+    }
+  ],
+  "failedCalls": [
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "status": 403,
+      "duration": 70,
+      "stepName": "/",
+      "requestPayload": null,
+      "responsePayload": "\"Bot not published on this site\""
+    }
+  ],
+  "slowCalls": [
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "duration": 183,
+      "status": 200,
+      "stepName": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "duration": 70,
+      "status": 403,
+      "stepName": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/languages/getTranslation",
+      "duration": 65,
+      "status": 200,
+      "stepName": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "duration": 53,
+      "status": 200,
+      "stepName": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "duration": 49,
+      "status": 200,
+      "stepName": "/"
+    },
+    {
+      "method": "POST",
+      "path": "/socket.io/",
+      "duration": 46,
+      "status": 200,
+      "stepName": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/settles/getBank",
+      "duration": 36,
+      "status": 200,
+      "stepName": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/languages/getAvailableLanguages",
+      "duration": 32,
+      "status": 200,
+      "stepName": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/widgets/widgetData",
+      "duration": 26,
+      "status": 200,
+      "stepName": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/settles",
+      "duration": 24,
+      "status": 200,
+      "stepName": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/settles/getCoupon",
+      "duration": 19,
+      "status": 200,
+      "stepName": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/cycles/checkForUpdate",
+      "duration": 17,
+      "status": 200,
+      "stepName": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/maps/api/mapsjs/gen_204",
+      "duration": 5,
+      "status": 200,
+      "stepName": "/"
+    }
+  ],
+  "vulnerableApis": [],
+  "jsErrorsList": [],
+  "networkFailuresList": [
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_ABORTED",
+      "stepName": "/"
+    }
+  ],
+  "pageBreakdown": [
+    {
+      "name": "/",
+      "calls": 13,
+      "avg": 48,
+      "p95": 183,
+      "failed": 1,
+      "redundant": 0
+    }
+  ],
+  "stepTimings": [],
+  "stepScreenshots": [],
+  "consoleErrorsFull": [
+    "[1:34:26 am] ReferenceError: openDatabase is not defined\n    at Object.openDatabase (http://172.16.16.92:6789/app/67f847f9.app.js:2:2777)\n    at http://172.16.16.92:6789/app/67f847f9.app.js:12:26932\n    at Object.e [as invoke] (http://172.16.16.92:6789/app/b014384c.vendor.js:4:7478)\n    at http://172.16.16.92:6789/app/b014384c.vendor.js:4:8089\n    at f (http://172.16.16.92:6789/app/b014384c.vendor.js:3:22516)\n    at Ra (http://172.16.16.92:6789/app/b014384c.vendor.js:4:8068)\n    at h (http://172.16.16.92:6789/app/b014384c.vendor.js:3:28093)\n    at $ (http://172.16.16.92:6789/app/b014384c.vendor.js:3:28403)\n    at Z (http://172.16.16.92:6789/app/b014384c.vendor.js:3:27652)\n    at HTMLDocument.<anonymous> (http://172.16.16.92:6789/app/b014384c.vendor.js:7:24905)",
+    "[1:34:26 am] Failed to load resource: the server responded with a status of 403 ()",
+    "[1:34:26 am] The script has an unsupported MIME type ('text/html').",
+    "[1:34:26 am] Error during service worker registration: SecurityError: Failed to register a ServiceWorker for scope ('http://172.16.16.92:6789/') with script ('http://172.16.16.92:6789/service-worker.js'): The script has an unsupported MIME type ('text/html')."
+  ],
+  "consoleWarningsFull": [
+    "[1:34:18 am] The key \"max-scale\" is not recognized and ignored.",
+    "[1:34:26 am] Google Maps JavaScript API has been loaded directly without loading=async. This can result in suboptimal performance. For best-practice loading patterns please see https://goo.gle/js-api-loading",
+    "[1:34:26 am] pascalprecht.translate.$translateSanitization: No sanitization strategy has been configured. This can have serious security implications. See http://angular-translate.github.io/docs/#/guide/19_security for details.",
+    "[1:34:26 am] Failed to decode downloaded font: http://172.16.16.92:6789/fonts/fontawesome-webfont.woff2?v=4.7.0",
+    "[1:34:26 am] OTS parsing error: invalid sfntVersion: 1008821359",
+    "[1:34:26 am] Failed to decode downloaded font: http://172.16.16.92:6789/fonts/fontawesome-webfont.woff2?v=4.7.0",
+    "[1:34:26 am] OTS parsing error: invalid sfntVersion: 1008821359",
+    "[1:34:26 am] Failed to decode downloaded font: http://172.16.16.92:6789/fonts/fontawesome-webfont.woff?v=4.7.0",
+    "[1:34:26 am] OTS parsing error: invalid sfntVersion: 1008821359",
+    "[1:34:26 am] Failed to decode downloaded font: http://172.16.16.92:6789/fonts/fontawesome-webfont.woff?v=4.7.0",
+    "[1:34:26 am] OTS parsing error: invalid sfntVersion: 1008821359",
+    "[1:34:26 am] Failed to decode downloaded font: http://172.16.16.92:6789/fonts/fontawesome-webfont.ttf?v=4.7.0",
+    "[1:34:26 am] OTS parsing error: invalid sfntVersion: 1008821359",
+    "[1:34:26 am] Failed to decode downloaded font: http://172.16.16.92:6789/fonts/fontawesome-webfont.ttf?v=4.7.0",
+    "[1:34:26 am] OTS parsing error: invalid sfntVersion: 1008821359"
+  ],
+  "wsMessagesList": [
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "sent",
+      "payload": "2probe",
+      "timestamp": 8284,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "3probe",
+      "timestamp": 8298,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "sent",
+      "payload": "5",
+      "timestamp": 8370,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"autoSettle_save65b3ba9a1ca0d4014399f9e0\",{\"_id\":\"69ac84d17cac2b35a5cc3d6a\",\"order_id\":\"P62198955\",\"order_source\":{\"name\":\"Baik-Pickup\",\"id\":\"HkUm96BFj\"},\"payment_mode\":\"Baik-Pickup\",\"deployment_id\":\"65b3ba9a1ca0d4014399f9e0\",\"autoSettleOrder\":true,\"bill_ng_id\":\"3366bb99-5f3d-2dac-d52b-541b13e976",
+      "timestamp": 8757,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"autoSettle_save665f2a948dd078da4bd92016\",{\"_id\":\"69ac84d1d4040e618c2778d4\",\"order_id\":\"P62199373\",\"order_source\":{\"name\":\"Baik-Pickup\",\"id\":\"HkUm96BFj\"},\"payment_mode\":\"Baik-Pickup\",\"deployment_id\":\"665f2a948dd078da4bd92016\",\"autoSettleOrder\":true,\"bill_ng_id\":\"d8e8bab4-fe82-da09-8372-dfc347064b",
+      "timestamp": 8757,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"autoSettle_save65bf6f86c490243a5f141537\",{\"_id\":\"69ac84d13e429a3ad6539351\",\"order_id\":\"P62198731\",\"order_source\":{\"name\":\"Baik-Pickup\",\"id\":\"HkUm96BFj\"},\"payment_mode\":\"Baik-Pickup\",\"deployment_id\":\"65bf6f86c490243a5f141537\",\"autoSettleOrder\":true,\"bill_ng_id\":\"c1e7047d-14fc-8afd-0e93-d62078264e",
+      "timestamp": 8926,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save65b3c51e1e8c87a87c5398ba\",{\"items\":[{\"id\":\"100108\",\"quantity\":1},{\"id\":\"100102\",\"quantity\":1},{\"id\":\"144402\",\"quantity\":2},{\"id\":\"144401\",\"quantity\":2},{\"id\":\"155105\",\"quantity\":2}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_from_curator\":false,\"send_to_p",
+      "timestamp": 10206,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save65e57e0d01c979ef524a184c\",{\"items\":[{\"id\":\"6455f1884c650dda31d5de4d\",\"quantity\":1,\"rate\":\"7\",\"addOns\":[],\"mapComboItems\":[],\"comment\":\"\",\"name\":\"Coleslaw Salad\"},{\"id\":\"6455f187dffb983716b8e745\",\"quantity\":1,\"rate\":\"22\",\"addOns\":[],\"mapComboItems\":[],\"comment\":\"\",\"name\":\"Albaik 4",
+      "timestamp": 11908,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save65cb34055661d84411bdbd1f\",{\"items\":[{\"id\":\"111201\",\"quantity\":1}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_from_curator\":false,\"send_to_pos_curator\":false,\"partner_delivery\":false,\"isPriority\":false,\"_id\":\"69ac84d4ec9700661cc74d53\",\"source\":{\"name\":\"Bai",
+      "timestamp": 11909,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save669f85b5527d070739e1e8aa\",{\"items\":[{\"id\":\"155101\",\"quantity\":2},{\"id\":\"111119\",\"quantity\":2,\"addons\":[{\"_id\":\"144105\",\"quantity\":2}]}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_from_curator\":false,\"send_to_pos_curator\":false,\"partner_delivery\":false,\"is",
+      "timestamp": 12231,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save65942964d7758e833d639473\",{\"items\":[{\"id\":\"100101\",\"quantity\":2},{\"id\":\"100107\",\"quantity\":1},{\"id\":\"144102\",\"quantity\":1}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_from_curator\":false,\"send_to_pos_curator\":false,\"partner_delivery\":false,\"isPriority\":fa",
+      "timestamp": 12232,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save64c65107aa9805ef470d1ff7\",{\"items\":[{\"id\":\"111106\",\"quantity\":1,\"addons\":[{\"_id\":\"177402\",\"quantity\":1}]},{\"id\":\"111114\",\"quantity\":1,\"addons\":[{\"_id\":\"177403\",\"quantity\":1}]}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_from_curator\":false,\"send_to_pos_cu",
+      "timestamp": 12232,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save65b3ba9a1ca0d4014399f9e0\",{\"items\":[{\"id\":\"111202\",\"quantity\":2,\"addons\":[{\"_id\":\"177403\",\"quantity\":2}]}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_from_curator\":false,\"send_to_pos_curator\":false,\"partner_delivery\":false,\"isPriority\":false,\"_id\":\"69ac84",
+      "timestamp": 12233,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save65e86d407ea04de62a6204a0\",{\"items\":[{\"id\":\"122282\",\"quantity\":2,\"mapComboItems\":[{\"_id\":\"111101\",\"quantity\":2}]},{\"id\":\"122282\",\"quantity\":1,\"mapComboItems\":[{\"_id\":\"111102\",\"quantity\":2}]}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_from_curator\":false,\"",
+      "timestamp": 12233,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save65942a727566be6d3d4793b5\",{\"items\":[{\"id\":\"100109\",\"quantity\":2},{\"id\":\"111106\",\"quantity\":1},{\"id\":\"111130\",\"quantity\":1},{\"id\":\"111103\",\"quantity\":1},{\"id\":\"144402\",\"quantity\":1},{\"id\":\"144205\",\"quantity\":1},{\"id\":\"133101\",\"quantity\":1}],\"billOfferDiscount\":[],\"charges\":[],\"onl",
+      "timestamp": 12233,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save663a5895fef5b2311da826ba\",{\"items\":[{\"id\":\"111119\",\"quantity\":1,\"addons\":[{\"_id\":\"144105\",\"quantity\":1}]},{\"id\":\"144402\",\"quantity\":1},{\"id\":\"144401\",\"quantity\":1},{\"id\":\"1528\",\"quantity\":1},{\"id\":\"111105\",\"quantity\":1},{\"id\":\"155104\",\"quantity\":1}],\"billOfferDiscount\":[],\"charge",
+      "timestamp": 12233,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save663a528b9ed38fa61ddb6342\",{\"items\":[{\"id\":\"100102\",\"quantity\":1},{\"id\":\"111106\",\"quantity\":1}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_from_curator\":false,\"send_to_pos_curator\":false,\"partner_delivery\":false,\"isPriority\":false,\"_id\":\"69ac84d5580bd33323",
+      "timestamp": 12832,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save663a0668105d877e732e6124\",{\"items\":[{\"id\":\"122282\",\"quantity\":1,\"mapComboItems\":[{\"_id\":\"111101\",\"quantity\":2}]},{\"id\":\"111119\",\"quantity\":1},{\"id\":\"111120\",\"quantity\":1},{\"id\":\"122282\",\"quantity\":1,\"mapComboItems\":[{\"_id\":\"111101\",\"quantity\":1},{\"_id\":\"111102\",\"quantity\":1}]}],\"",
+      "timestamp": 12832,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save65b3bf7505fcf007435549de\",{\"items\":[{\"id\":\"100101\",\"quantity\":1},{\"id\":\"100107\",\"quantity\":1},{\"id\":\"144205\",\"quantity\":1},{\"id\":\"100303\",\"quantity\":1}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_from_curator\":false,\"send_to_pos_curator\":false,\"partner_de",
+      "timestamp": 13157,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save64565c88b50d168b1e493a0d\",{\"items\":[{\"id\":\"100105\",\"quantity\":1},{\"id\":\"111120\",\"quantity\":1,\"addons\":[{\"_id\":\"144105\",\"quantity\":1}]},{\"id\":\"122282\",\"quantity\":2,\"mapComboItems\":[{\"_id\":\"111102\",\"quantity\":2}]}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced",
+      "timestamp": 13603,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save65e57d66e41057770aa84047\",{\"items\":[{\"id\":\"144102\",\"quantity\":2},{\"id\":\"133101\",\"quantity\":2},{\"id\":\"100302\",\"quantity\":1},{\"id\":\"100106\",\"quantity\":1},{\"id\":\"100304\",\"quantity\":1},{\"id\":\"100303\",\"quantity\":1},{\"id\":\"144402\",\"quantity\":2},{\"id\":\"144401\",\"quantity\":2}],\"billOfferD",
+      "timestamp": 13859,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"autoSettle_save691b2dce9f36382c23059b17\",{\"_id\":\"69ac84d675c1206176d1bb15\",\"order_id\":\"P62199326\",\"order_source\":{\"name\":\"Baik-Delivery\",\"id\":\"HkUm96BFj\"},\"payment_mode\":\"Baik-Delivery\",\"deployment_id\":\"691b2dce9f36382c23059b17\",\"autoSettleOrder\":true,\"bill_ng_id\":\"e6195b18-1e26-820c-9745-dc98d6",
+      "timestamp": 13859,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"autoSettle_save664f574d94c2901a7dbb338e\",{\"_id\":\"69ac84d67cac2b35a5cc3e00\",\"order_id\":\"P62199190\",\"order_source\":{\"name\":\"Baik-Delivery\",\"id\":\"HkUm96BFj\"},\"payment_mode\":\"Baik-Delivery\",\"deployment_id\":\"664f574d94c2901a7dbb338e\",\"autoSettleOrder\":true,\"bill_ng_id\":\"d6140061-f489-cab4-e876-37ffe5",
+      "timestamp": 14088,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"autoSettle_save65b3c55605fcf00743554f16\",{\"_id\":\"69ac84d640c7c63af28f0f0d\",\"order_id\":\"P62199208\",\"order_source\":{\"name\":\"Baik-Delivery\",\"id\":\"HkUm96BFj\"},\"payment_mode\":\"Baik-Delivery\",\"deployment_id\":\"65b3c55605fcf00743554f16\",\"autoSettleOrder\":true,\"bill_ng_id\":\"97159148-bd6d-fa78-0163-c34130",
+      "timestamp": 14088,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"autoSettle_save65942ae1c1f8f6953a9d7fad\",{\"_id\":\"69ac84d675c1206176d1bb1d\",\"order_id\":\"P62199324\",\"order_source\":{\"name\":\"Baik-Pickup\",\"id\":\"HkUm96BFj\"},\"payment_mode\":\"Baik-Pickup\",\"deployment_id\":\"65942ae1c1f8f6953a9d7fad\",\"autoSettleOrder\":true,\"bill_ng_id\":\"42fd3cdf-b6ef-048c-bf43-011c20c6bc",
+      "timestamp": 14088,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"item_stock_update_651521d867be693a5bc4eb3a\",{\"status\":1,\"deployment_id\":\"651521d867be693a5bc4eb3a\",\"item_id\":\"652fe708bc153b5587d81678\",\"baseItem_id\":\"652fe6095e62715d498f3c33\",\"isAddon\":false,\"addOnAsNormalItem\":false,\"tenant_id\":\"64788141fb5c317c28dcfcbf\",\"socketUpdate\":true,\"brand_id\":\"647884",
+      "timestamp": 14088,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"autoSettle_save6595606e05d2263277ccd0e5\",{\"_id\":\"69ac84d6d0483d3adc706823\",\"order_id\":\"P62199230\",\"order_source\":{\"name\":\"Baik-Delivery\",\"id\":\"HkUm96BFj\"},\"payment_mode\":\"Baik-Delivery\",\"deployment_id\":\"6595606e05d2263277ccd0e5\",\"autoSettleOrder\":true,\"bill_ng_id\":\"785414ec-3c07-b5a0-5cbf-0caeec",
+      "timestamp": 14317,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"autoSettle_save65942ae1c1f8f6953a9d7fad\",{\"_id\":\"69ac84d67cac2b35a5cc3e08\",\"order_id\":\"P62199342\",\"order_source\":{\"name\":\"Baik-Pickup\",\"id\":\"HkUm96BFj\"},\"payment_mode\":\"Baik-Pickup\",\"deployment_id\":\"65942ae1c1f8f6953a9d7fad\",\"autoSettleOrder\":true,\"bill_ng_id\":\"63b21af7-9ac1-d107-5aeb-fcb4005922",
+      "timestamp": 14317,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"autoSettle_save657ad70cb472f3315595249b\",{\"_id\":\"69ac84d6a317d7618677054a\",\"order_id\":\"P62197836\",\"order_source\":{\"name\":\"Baik-Pickup\",\"id\":\"HkUm96BFj\"},\"payment_mode\":\"Baik-Pickup\",\"deployment_id\":\"657ad70cb472f3315595249b\",\"autoSettleOrder\":true,\"bill_ng_id\":\"dfc2cd5c-9186-5f3f-7daf-9b17a16254",
+      "timestamp": 14317,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save66cdebb2167c88437c58a2b8\",{\"items\":[{\"id\":\"6953d27f9195fb0a13f39540\",\"quantity\":1,\"rate\":6.5,\"addOns\":[],\"mapComboItems\":[],\"name\":\"Crispy BAIK Fillet\",\"discounts\":[]},{\"id\":\"6455f1874003c1c62527a7d4\",\"quantity\":1,\"rate\":12.5,\"addOns\":[],\"mapComboItems\":[],\"name\":\"Shrimp Sandwich",
+      "timestamp": 14743,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save668e5449c43c5b870f101885\",{\"items\":[{\"id\":\"100108\",\"quantity\":1},{\"id\":\"144402\",\"quantity\":1},{\"id\":\"155104\",\"quantity\":2}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_from_curator\":false,\"send_to_pos_curator\":false,\"partner_delivery\":false,\"isPriority\":fa",
+      "timestamp": 15585,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save65bcd093e4dd29797200ac44\",{\"items\":[{\"id\":\"122282\",\"quantity\":1,\"mapComboItems\":[{\"_id\":\"111101\",\"quantity\":1},{\"_id\":\"111102\",\"quantity\":1}]},{\"id\":\"144203\",\"quantity\":1}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_from_curator\":false,\"send_to_pos_curato",
+      "timestamp": 16799,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save6595606e05d2263277ccd0e5\",{\"items\":[{\"id\":\"155101\",\"quantity\":1}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_from_curator\":false,\"send_to_pos_curator\":false,\"partner_delivery\":false,\"isPriority\":false,\"_id\":\"69ac84da5862936638a5a5df\",\"source\":{\"name\":\"Bai",
+      "timestamp": 17685,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save6501835de02557b50a1698b9\",{\"items\":[{\"id\":\"144204\",\"quantity\":1},{\"id\":\"133101\",\"quantity\":1},{\"id\":\"144404\",\"quantity\":1}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_from_curator\":false,\"send_to_pos_curator\":false,\"partner_delivery\":false,\"isPriority\":fa",
+      "timestamp": 17984,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"item_stock_update_633e7c8f3e3dcb9d666fd800\",{\"status\":0,\"deployment_id\":\"633e7c8f3e3dcb9d666fd800\",\"item_id\":\"64536dfedd7138e019a869bf\",\"baseItem_id\":\"64536d3b0257000771ef511c\",\"isAddon\":false,\"addOnAsNormalItem\":false,\"tenant_id\":\"5a420029d2325a6166db5207\",\"socketUpdate\":true,\"brand_id\":\"633e70",
+      "timestamp": 17985,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save65b3c51e1e8c87a87c5398ba\",{\"items\":[{\"id\":\"111202\",\"quantity\":1,\"addons\":[{\"_id\":\"177403\",\"quantity\":1}]},{\"id\":\"111201\",\"quantity\":1,\"addons\":[{\"_id\":\"177403\",\"quantity\":1}]},{\"id\":\"100404\",\"quantity\":1},{\"id\":\"155104\",\"quantity\":1},{\"id\":\"155307\",\"quantity\":1}],\"billOfferDiscou",
+      "timestamp": 17985,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save65942964d7758e833d639473\",{\"items\":[{\"id\":\"100106\",\"quantity\":1},{\"id\":\"100101\",\"quantity\":1},{\"id\":\"111105\",\"quantity\":2,\"addons\":[{\"_id\":\"177403\",\"quantity\":2}]},{\"id\":\"144205\",\"quantity\":1},{\"id\":\"144402\",\"quantity\":2},{\"id\":\"144401\",\"quantity\":3}],\"billOfferDiscount\":[],\"char",
+      "timestamp": 18214,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save663a56bec7fca0e67b482fe2\",{\"items\":[{\"id\":\"100107\",\"quantity\":1},{\"id\":\"144402\",\"quantity\":2},{\"id\":\"144102\",\"quantity\":1},{\"id\":\"155104\",\"quantity\":1}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_from_curator\":false,\"send_to_pos_curator\":false,\"partner_de",
+      "timestamp": 18215,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save65a10982ca1761bc58f798c4\",{\"items\":[{\"id\":\"6455f187dffb983716b8e745\",\"quantity\":1,\"discounts\":[],\"rate\":22,\"addOns\":[],\"mapComboItems\":[]},{\"id\":\"6455f187819d05ad42c83918\",\"quantity\":1,\"discounts\":[],\"rate\":10.5,\"addOns\":[],\"mapComboItems\":[]},{\"id\":\"6455f188960cbc387b5f555d\",\"qu",
+      "timestamp": 18928,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save65d0a86fe0acdf6f6601b42f\",{\"items\":[{\"id\":\"100105\",\"quantity\":1},{\"id\":\"144402\",\"quantity\":1},{\"id\":\"144401\",\"quantity\":1},{\"id\":\"155104\",\"quantity\":1}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_from_curator\":false,\"send_to_pos_curator\":false,\"partner_de",
+      "timestamp": 19070,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"autoSettle_save660015a3b4a2b4411c3d014f\",{\"_id\":\"69ac84dbd4040e618c2779e3\",\"order_id\":\"P62199150\",\"order_source\":{\"name\":\"Baik-Delivery\",\"id\":\"HkUm96BFj\"},\"payment_mode\":\"Baik-Delivery\",\"deployment_id\":\"660015a3b4a2b4411c3d014f\",\"autoSettleOrder\":true,\"bill_ng_id\":\"fde30150-4d58-04e0-4352-978a8d",
+      "timestamp": 19284,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"autoSettle_save66cdec595fa668597c8fbb53\",{\"_id\":\"69ac84db6dc0f335ab534570\",\"order_id\":\"P62198344\",\"order_source\":{\"name\":\"Baik-Pickup\",\"id\":\"HkUm96BFj\"},\"payment_mode\":\"Baik-Pickup\",\"deployment_id\":\"66cdec595fa668597c8fbb53\",\"autoSettleOrder\":true,\"bill_ng_id\":\"47fa834e-3cfb-9554-0fea-a3d4dd918b",
+      "timestamp": 19435,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"autoSettle_save694a8fad8935442105be10e6\",{\"_id\":\"69ac84dbd4040e618c2779e8\",\"order_id\":\"P62198974\",\"order_source\":{\"name\":\"Baik-Delivery\",\"id\":\"HkUm96BFj\"},\"payment_mode\":\"Baik-Delivery\",\"deployment_id\":\"694a8fad8935442105be10e6\",\"autoSettleOrder\":true,\"bill_ng_id\":\"34f1ed09-66ea-8fad-7454-8acfb9",
+      "timestamp": 19435,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save65e86d407ea04de62a6204a0\",{\"items\":[{\"id\":\"100101\",\"quantity\":1},{\"id\":\"111302\",\"quantity\":1,\"addons\":[{\"_id\":\"177306\",\"quantity\":1}]},{\"id\":\"155105\",\"quantity\":1}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_from_curator\":false,\"send_to_pos_curator\":false",
+      "timestamp": 19652,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=eMCeCxCa-MiFrb7ACsDv",
+      "direction": "received",
+      "payload": "42[\"autoSettle_save66cdec595fa668597c8fbb53\",{\"_id\":\"69ac84db1448cd3aec771d65\",\"order_id\":\"P62198683\",\"order_source\":{\"name\":\"Baik-Pickup\",\"id\":\"HkUm96BFj\"},\"payment_mode\":\"Baik-Pickup\",\"deployment_id\":\"66cdec595fa668597c8fbb53\",\"autoSettleOrder\":true,\"bill_ng_id\":\"48231160-60c8-e648-fe8f-7b72bbe08a",
+      "timestamp": 19652,
+      "stepName": "/"
+    }
+  ],
+  "localStorageData": {
+    "before": {
+      "ls.selectedLanguage": "{\"_id\":\"5f6d9034ce627e7111159001\",\"name\":\"Eng\",\"code\":\"en\",\"timestamp\":1753789840151}",
+      "test-application-browser-tab": "{\"guid\":\"ea345bac-c0ee-459b-8dbd-0a58eccd3b31\",\"timestamp\":1772913864125}",
+      "ls.whatsNew": "2018-09-30T18:30:00.000Z",
+      "ls.availableLanguages": "[{\"_id\":\"5e0f204c46b0311d8b162add\",\"name\":\"ไทย\",\"code\":\"th\",\"timestamp\":1710402933125},{\"_id\":\"5e0f22cc46b0311d8b162ae5\",\"name\":\"Turkçe\",\"code\":\"tr\",\"timestamp\":1601379573714},{\"_id\":\"5e17494722cffc684fc5d319\",\"name\":\"Ger\",\"code\":\"ger\",\"timestamp\":1666157810959},{\"_id\":\"5f6d900dce627e7111159000\",\"name\":\"Español\",\"code\":\"es\",\"timestamp\":1666254734619},{\"_id\":\"5f6d9034ce627e7111159001\",\"name\":\"Eng\",\"code\":\"en\",\"timestamp\":1772279480526},{\"_id\":\"5f97f9b257eef80778084c71\",\"name\":\"Eng\",\"code\":\"en\",\"t",
+      "debug": "undefined",
+      "ls.en": "{\"0\":\"0\",\"1\":\"1\",\"2\":\"2\",\"30\":\"30\",\"50\":\"50\",\"SuperCategoryName\":\"Super Category Name\",\"Contribution By Amount\":\"Contribution By Amount\",\"Cumulative Contribution By Amount\":\"Cumulative Contribution By Amount\",\"Contribution By Quantity\":\"Contribution By Quantity\",\"Cumulative Contribution By Quantity\":\"Cumulative Contribution By Quantity\",\"Cost Incurred\":\"Cost Incurred\",\"billNo\":\"Bill No.\",\"KOTNo\":\"KOT No.\",\"NoOfBills\":\"No. of Bills\",\"Budget\":\"Budget\",\"Actual\":\"Actual\",\"Variance\":\"Variance\",\"All S"
+    },
+    "after": {},
+    "diffs": [
+      {
+        "key": "ls.selectedLanguage",
+        "status": "removed",
+        "before": "{\"_id\":\"5f6d9034ce627e7111159001\",\"name\":\"Eng\",\"code\":\"en\",\"timestamp\":1753789840151}"
+      },
+      {
+        "key": "test-application-browser-tab",
+        "status": "removed",
+        "before": "{\"guid\":\"ea345bac-c0ee-459b-8dbd-0a58eccd3b31\",\"timestamp\":1772913864125}"
+      },
+      {
+        "key": "ls.whatsNew",
+        "status": "removed",
+        "before": "2018-09-30T18:30:00.000Z"
+      },
+      {
+        "key": "ls.availableLanguages",
+        "status": "removed",
+        "before": "[{\"_id\":\"5e0f204c46b0311d8b162add\",\"name\":\"ไทย\",\"code\":\"th\",\"timestamp\":1710402933125},{\"_id\":\"5e0f22cc46b0311d8b162ae5\",\"name\":\"Turkçe\",\"code\":\"tr\",\"timestamp\":1601379573714},{\"_id\":\"5e17494722cffc684fc5d319\",\"name\":\"Ger\",\"code\":\"ger\",\"timestamp\":1666157810959},{\"_id\":\"5f6d900dce627e7111159000\",\"na"
+      },
+      {
+        "key": "debug",
+        "status": "removed",
+        "before": "undefined"
+      },
+      {
+        "key": "ls.en",
+        "status": "removed",
+        "before": "{\"0\":\"0\",\"1\":\"1\",\"2\":\"2\",\"30\":\"30\",\"50\":\"50\",\"SuperCategoryName\":\"Super Category Name\",\"Contribution By Amount\":\"Contribution By Amount\",\"Cumulative Contribution By Amount\":\"Cumulative Contribution By Amount\",\"Contribution By Quantity\":\"Contribution By Quantity\",\"Cumulative Contribution By Quantity\""
+      }
+    ]
+  },
+  "indexedDB": null
+}

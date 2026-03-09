@@ -1,0 +1,25 @@
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# Secrets & session state
+.env
+storageState.json
+dpStorageState.json
+
+# Temp files & logs
+*.log
+*.png
+*.b64
+tmp_err*.txt
+test_log.txt
+test_output.log
+
+# IDE & tools
+.claude/
+.playwright-mcp/

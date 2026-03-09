@@ -1,0 +1,502 @@
+{
+  "machineId": "SANKSAR",
+  "testerName": "SANSKAR",
+  "platform": "win32",
+  "timestamp": 1772792752358,
+  "trend": {
+    "timestamp": "2026-03-06T10:25:52.347Z",
+    "healthScore": 77,
+    "avgDuration": 612,
+    "p95": 1177,
+    "p99": 7798,
+    "totalRequests": 82,
+    "failed": 4,
+    "slowCalls": 19,
+    "totalSizeBytes": 5703681,
+    "throughput": 0.7,
+    "successRate": 95.1,
+    "jsErrors": 0,
+    "consoleErrors": 14,
+    "networkFailures": 4,
+    "redundantCalls": 2,
+    "billsPassed": 0,
+    "billsFailed": 0,
+    "authVulnerabilities": 0,
+    "regressions": []
+  },
+  "endpointStats": [
+    {
+      "method": "GET",
+      "path": "/api/users/getAllUniversalUser",
+      "count": 1,
+      "avg": 7798,
+      "p95": 7798,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/deploymentitems/getDeploymentItemsPageWise",
+      "count": 2,
+      "avg": 4140,
+      "p95": 4363,
+      "failures": 0,
+      "totalSize": 1751323,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/synckots/getOnlineBills",
+      "count": 2,
+      "avg": 1266,
+      "p95": 2435,
+      "failures": 0,
+      "totalSize": 48607,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/locations",
+      "count": 1,
+      "avg": 1177,
+      "p95": 1177,
+      "failures": 0,
+      "totalSize": 268,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/predefinedDiscounts/getPredefinedDiscountByDeployment",
+      "count": 1,
+      "avg": 1174,
+      "p95": 1174,
+      "failures": 0,
+      "totalSize": 177,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/deployments/getCustomTip",
+      "count": 1,
+      "avg": 1158,
+      "p95": 1158,
+      "failures": 0,
+      "totalSize": 485,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/defineBarcode/getDefineBarcodeByDeployment",
+      "count": 1,
+      "avg": 1153,
+      "p95": 1153,
+      "failures": 0,
+      "totalSize": 155,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/stations/master",
+      "count": 1,
+      "avg": 1152,
+      "p95": 1152,
+      "failures": 0,
+      "totalSize": 413,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/onlineOrderSettings/633e7c8f3e3dcb9d666fd800",
+      "count": 1,
+      "avg": 1139,
+      "p95": 1139,
+      "failures": 0,
+      "totalSize": 662,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/predefinedComments/getPredefinedCommentByDeployment",
+      "count": 1,
+      "avg": 1133,
+      "p95": 1133,
+      "failures": 0,
+      "totalSize": 2929,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/tabs/tabPartners",
+      "count": 1,
+      "avg": 1120,
+      "p95": 1120,
+      "failures": 0,
+      "totalSize": 1232,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/deployments/getMultiCurrency",
+      "count": 1,
+      "avg": 1119,
+      "p95": 1119,
+      "failures": 0,
+      "totalSize": 2,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/charges",
+      "count": 1,
+      "avg": 1106,
+      "p95": 1106,
+      "failures": 0,
+      "totalSize": 673,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/deployments/getInstanceStationsPrintNew",
+      "count": 1,
+      "avg": 1100,
+      "p95": 1100,
+      "failures": 0,
+      "totalSize": 4099,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/supercategorys",
+      "count": 1,
+      "avg": 1097,
+      "p95": 1097,
+      "failures": 0,
+      "totalSize": 1289378,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/getUserIds",
+      "count": 1,
+      "avg": 1092,
+      "p95": 1092,
+      "failures": 0,
+      "totalSize": 14596,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/complementaryHead",
+      "count": 1,
+      "avg": 1090,
+      "p95": 1090,
+      "failures": 0,
+      "totalSize": 2,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/deployments/getInstancePrint",
+      "count": 1,
+      "avg": 1084,
+      "p95": 1084,
+      "failures": 0,
+      "totalSize": 511,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/syncAll",
+      "count": 1,
+      "avg": 873,
+      "p95": 873,
+      "failures": 0,
+      "totalSize": 545251,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/mealSession",
+      "count": 1,
+      "avg": 861,
+      "p95": 861,
+      "failures": 0,
+      "totalSize": 2,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/taxs/taxForBilling",
+      "count": 1,
+      "avg": 845,
+      "p95": 845,
+      "failures": 0,
+      "totalSize": 298,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/employees",
+      "count": 1,
+      "avg": 836,
+      "p95": 836,
+      "failures": 0,
+      "totalSize": 148,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "count": 1,
+      "avg": 830,
+      "p95": 830,
+      "failures": 0,
+      "totalSize": 2644,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/onlineorders/getItemStock",
+      "count": 1,
+      "avg": 705,
+      "p95": 705,
+      "failures": 0,
+      "totalSize": 5064,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/offers/getOffersWithIds",
+      "count": 1,
+      "avg": 703,
+      "p95": 703,
+      "failures": 0,
+      "totalSize": 49473,
+      "redundantCount": 0
+    }
+  ],
+  "failedCalls": [
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "status": 403,
+      "duration": 128,
+      "stepName": "/",
+      "requestPayload": null,
+      "responsePayload": "\"Bot not published on this site\""
+    },
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "status": 403,
+      "duration": 287,
+      "stepName": "Select Instance",
+      "requestPayload": null,
+      "responsePayload": "\"Bot not published on this site\""
+    },
+    {
+      "method": "GET",
+      "path": "/api/agg/entp/highest_selling_items_billing",
+      "status": 500,
+      "duration": 75,
+      "stepName": "Select Instance",
+      "requestPayload": null,
+      "responsePayload": "{\"success\":false,\"message\":\"Cannot use 'in' operator to search for 'cluster_id' in undefined\",\"stack\":\"TypeError: Cannot use 'in' operator to search for 'cluster_id' in undefined\\n    at /var/www/posBackEnd/dist/api/aggregation/index.js:91:26\\n    at Layer.handleRequest (/var/www/posBackEnd/node_mod"
+    },
+    {
+      "method": "POST",
+      "path": "/rwLogs",
+      "status": 404,
+      "duration": 222,
+      "stepName": "/billing",
+      "requestPayload": "{\"user\":{\"username\":\"posistentp_sanskar2500\",\"email\":\"1d7b@a2b2da2a.com\",\"role\":\"user\",\"tenant_id\":\"5a420029d2325a6166db5207\",\"deployment_id\":\"633e7c8f3e3dcb9d666fd800\"},\"fromUrl\":\"/login\",\"toUrl\":\"/billing\",\"fromRoutePattern\":\"/login?redirect&module&operation&identifier\",\"toRoutePattern\":\"/billing\"",
+      "responsePayload": "{\"success\":false,\"message\":\"Route not found\"}"
+    }
+  ],
+  "slowCalls": [
+    {
+      "method": "GET",
+      "path": "/api/users/getAllUniversalUser",
+      "duration": 7798,
+      "status": 200,
+      "stepName": "Select Instance"
+    },
+    {
+      "method": "POST",
+      "path": "/api/deploymentitems/getDeploymentItemsPageWise",
+      "duration": 4363,
+      "status": 200,
+      "stepName": "Select Instance"
+    },
+    {
+      "method": "POST",
+      "path": "/api/deploymentitems/getDeploymentItemsPageWise",
+      "duration": 3917,
+      "status": 200,
+      "stepName": "Select Instance"
+    },
+    {
+      "method": "GET",
+      "path": "/api/synckots/getOnlineBills",
+      "duration": 2435,
+      "status": 200,
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/api/locations",
+      "duration": 1177,
+      "status": 200,
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/api/predefinedDiscounts/getPredefinedDiscountByDeployment",
+      "duration": 1174,
+      "status": 200,
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/api/deployments/getCustomTip",
+      "duration": 1158,
+      "status": 200,
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/api/defineBarcode/getDefineBarcodeByDeployment",
+      "duration": 1153,
+      "status": 200,
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/api/stations/master",
+      "duration": 1152,
+      "status": 200,
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/api/onlineOrderSettings/633e7c8f3e3dcb9d666fd800",
+      "duration": 1139,
+      "status": 200,
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/api/predefinedComments/getPredefinedCommentByDeployment",
+      "duration": 1133,
+      "status": 200,
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/api/tabs/tabPartners",
+      "duration": 1120,
+      "status": 200,
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/api/deployments/getMultiCurrency",
+      "duration": 1119,
+      "status": 200,
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/api/charges",
+      "duration": 1106,
+      "status": 200,
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/api/deployments/getInstanceStationsPrintNew",
+      "duration": 1100,
+      "status": 200,
+      "stepName": "/billing"
+    }
+  ],
+  "vulnerableApis": [],
+  "jsErrorsList": [],
+  "networkFailuresList": [
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "Select Instance"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "Select Instance"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "Add Items to Order"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "Add Items to Order"
+    }
+  ],
+  "pageBreakdown": [
+    {
+      "name": "Select Instance",
+      "calls": 39,
+      "avg": 727,
+      "p95": 4363,
+      "failed": 2,
+      "redundant": 2
+    },
+    {
+      "name": "/billing",
+      "calls": 25,
+      "avg": 805,
+      "p95": 1177,
+      "failed": 1,
+      "redundant": 0
+    },
+    {
+      "name": "/",
+      "calls": 12,
+      "avg": 76,
+      "p95": 249,
+      "failed": 1,
+      "redundant": 0
+    },
+    {
+      "name": "Select Take Away",
+      "calls": 4,
+      "avg": 95,
+      "p95": 162,
+      "failed": 0,
+      "redundant": 0
+    },
+    {
+      "name": "/login",
+      "calls": 1,
+      "avg": 319,
+      "p95": 319,
+      "failed": 0,
+      "redundant": 0
+    },
+    {
+      "name": "Add Items to Order",
+      "calls": 1,
+      "avg": 152,
+      "p95": 152,
+      "failed": 0,
+      "redundant": 0
+    }
+  ]
+}

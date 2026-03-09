@@ -1,0 +1,760 @@
+{
+  "machineId": "Restroworkss-MacBook-Air-6.local",
+  "testerName": "Sandeep",
+  "platform": "darwin",
+  "timestamp": 1772715813731,
+  "trend": {
+    "timestamp": "2026-03-05T13:03:33.685Z",
+    "healthScore": 59,
+    "avgDuration": 2270,
+    "p95": 11159,
+    "p99": 30074,
+    "totalRequests": 270,
+    "failed": 19,
+    "slowCalls": 81,
+    "totalSizeBytes": 35691023,
+    "throughput": 0.08,
+    "successRate": 93,
+    "jsErrors": 0,
+    "consoleErrors": 136,
+    "networkFailures": 99,
+    "redundantCalls": 3,
+    "billsPassed": 0,
+    "billsFailed": 0,
+    "authVulnerabilities": 4,
+    "regressions": []
+  },
+  "endpointStats": [
+    {
+      "method": "GET",
+      "path": "/api/deploymentMenuItem",
+      "count": 1,
+      "avg": 60598,
+      "p95": 60598,
+      "failures": 1,
+      "totalSize": 578,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/deploymentPrint/getSelectedPrints",
+      "count": 2,
+      "avg": 34769,
+      "p95": 67871,
+      "failures": 1,
+      "totalSize": 111690,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/eStockVendors",
+      "count": 1,
+      "avg": 30074,
+      "p95": 30074,
+      "failures": 0,
+      "totalSize": 734740,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/eStockReports/getPrices",
+      "count": 2,
+      "avg": 27840,
+      "p95": 27965,
+      "failures": 0,
+      "totalSize": 501242,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/eStockAggregations/aggregateLiveData",
+      "count": 2,
+      "avg": 14623,
+      "p95": 18068,
+      "failures": 1,
+      "totalSize": 104,
+      "redundantCount": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/eStockTaxes/69a9533aa830f1a5d2d8bad4",
+      "count": 2,
+      "avg": 12679,
+      "p95": 12837,
+      "failures": 0,
+      "totalSize": 1523,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/deletedEntities",
+      "count": 1,
+      "avg": 12159,
+      "p95": 12159,
+      "failures": 0,
+      "totalSize": 488703,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/deploymentStockItems/getBrandItemsAtDeployment",
+      "count": 1,
+      "avg": 11144,
+      "p95": 11144,
+      "failures": 0,
+      "totalSize": 122719,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/eStockTransactions/getLastTransactions",
+      "count": 1,
+      "avg": 10993,
+      "p95": 10993,
+      "failures": 0,
+      "totalSize": 34428,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/eStockTemplates",
+      "count": 1,
+      "avg": 7671,
+      "p95": 7671,
+      "failures": 0,
+      "totalSize": 14899,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/deploymentStockItems/getItemsAtDeployment",
+      "count": 4,
+      "avg": 7661,
+      "p95": 9798,
+      "failures": 0,
+      "totalSize": 24195754,
+      "redundantCount": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/eStockItems/mapTaxes",
+      "count": 1,
+      "avg": 7231,
+      "p95": 7231,
+      "failures": 0,
+      "totalSize": 21,
+      "redundantCount": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/enterpriseVendors",
+      "count": 1,
+      "avg": 7206,
+      "p95": 7206,
+      "failures": 0,
+      "totalSize": 1202,
+      "redundantCount": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/eStockVirtualItems",
+      "count": 1,
+      "avg": 6143,
+      "p95": 6143,
+      "failures": 0,
+      "totalSize": 365,
+      "redundantCount": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/eStockUnits/69a9702d766dcefd774c2ea5/deleteUnit",
+      "count": 1,
+      "avg": 6014,
+      "p95": 6014,
+      "failures": 0,
+      "totalSize": 21,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/stockItemComments",
+      "count": 2,
+      "avg": 5939,
+      "p95": 11526,
+      "failures": 0,
+      "totalSize": 8260,
+      "redundantCount": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/menuItem",
+      "count": 1,
+      "avg": 5822,
+      "p95": 5822,
+      "failures": 0,
+      "totalSize": 838,
+      "redundantCount": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/enterpriseVendors/69a978cb766dcefd774c31dd",
+      "count": 2,
+      "avg": 5732,
+      "p95": 8559,
+      "failures": 0,
+      "totalSize": 2403,
+      "redundantCount": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/eStockSupercategories/69a97051766dcefd774c2eb9",
+      "count": 1,
+      "avg": 5126,
+      "p95": 5126,
+      "failures": 0,
+      "totalSize": 341,
+      "redundantCount": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/eStockItems/69a9707c766dcefd774c2ec9/updateItemwiseVendorDetails",
+      "count": 1,
+      "avg": 4280,
+      "p95": 4280,
+      "failures": 0,
+      "totalSize": 2069,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/eStockTaxes",
+      "count": 3,
+      "avg": 4207,
+      "p95": 11159,
+      "failures": 0,
+      "totalSize": 72446,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/masterTemplate",
+      "count": 3,
+      "avg": 4197,
+      "p95": 12167,
+      "failures": 0,
+      "totalSize": 169919,
+      "redundantCount": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/eStockSupercategories",
+      "count": 1,
+      "avg": 4179,
+      "p95": 4179,
+      "failures": 0,
+      "totalSize": 273,
+      "redundantCount": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/menuItem/mapTaxes",
+      "count": 1,
+      "avg": 3969,
+      "p95": 3969,
+      "failures": 0,
+      "totalSize": 21,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/eStockTransactions/getStoreKitchenWithOpeningStatus",
+      "count": 2,
+      "avg": 3958,
+      "p95": 6798,
+      "failures": 0,
+      "totalSize": 18638,
+      "redundantCount": 0
+    }
+  ],
+  "failedCalls": [
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "status": 403,
+      "duration": 325,
+      "stepName": "/",
+      "requestPayload": null,
+      "responsePayload": "\"Bot not published on this site\""
+    },
+    {
+      "method": "POST",
+      "path": "/rwLogs",
+      "status": 404,
+      "duration": 18,
+      "stepName": "/enterprise/brands",
+      "requestPayload": "{\"user\":{\"username\":\"rwtest_rwtest\",\"email\":\"restroworks@restroworks.restroworks1\",\"role\":\"superadmin\",\"tenant_id\":\"69a0132abd97691c4116b4f0\",\"deployment_id\":\"\"},\"fromUrl\":\"/login\",\"toUrl\":\"/enterprise/brands\",\"fromRoutePattern\":\"/login?redirect&module&operation&identifier\",\"toRoutePattern\":\"/brands",
+      "responsePayload": "{\"success\":false,\"message\":\"Route not found\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/rwLogs",
+      "status": 404,
+      "duration": 41,
+      "stepName": "/eStock/admin/master/menu",
+      "requestPayload": "{\"user\":{\"username\":\"rwtest_rwtest\",\"email\":\"restroworks@restroworks.restroworks1\",\"role\":\"superadmin\",\"tenant_id\":\"69a0132abd97691c4116b4f0\",\"deployment_id\":\"\"},\"fromUrl\":\"/eStock/admin/master\",\"toUrl\":\"/eStock/admin/master/menu\",\"fromRoutePattern\":\"/master\",\"toRoutePattern\":\"/master/menu\",\"fromSta",
+      "responsePayload": "{\"success\":false,\"message\":\"Route not found\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/eStockSupercategories/69a97051766dcefd774c2eb9/deleteSupercategory",
+      "status": 400,
+      "duration": 531,
+      "stepName": "/eStock/admin/master/menu",
+      "requestPayload": "{\"_id\":\"69a97051766dcefd774c2eb9\",\"tenant_id\":\"69a0132abd97691c4116b4f0\",\"user\":{\"username\":\"rwtest_rwtest\",\"_id\":\"69a0132bbd97691c4116b4f4\"}}",
+      "responsePayload": "{\"status\":\"error\",\"statusCode\":400,\"message\":\"Assigned supercategory cannot be deleted\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/eStockCategories/69a97057766dcefd774c2ebd/deleteCategory",
+      "status": 400,
+      "duration": 383,
+      "stepName": "/eStock/admin/master/menu",
+      "requestPayload": "{\"_id\":\"69a97057766dcefd774c2ebd\",\"tenant_id\":\"69a0132abd97691c4116b4f0\",\"user\":{\"username\":\"rwtest_rwtest\",\"_id\":\"69a0132bbd97691c4116b4f4\"}}",
+      "responsePayload": "{\"status\":\"error\",\"statusCode\":400,\"message\":\"Assigned category cannot be deleted\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/cutCodes",
+      "status": 400,
+      "duration": 127,
+      "stepName": "/eStock/admin/master/menu",
+      "requestPayload": "{\"isValid\":true,\"cutCode\":\"cc23\",\"useCustomCosting\":false,\"inputItemId\":\"69a97266766dcefd774c30af\",\"inputItemUnitId\":\"69a9721b766dcefd774c3059\",\"inputItemQtyInBase\":1,\"baseWastageQty\":1,\"outputItems\":[],\"tenant_id\":\"69a0132abd97691c4116b4f0\",\"user\":{\"_id\":\"69a0132bbd97691c4116b4f4\",\"name\":\"restrowor",
+      "responsePayload": "{\"status\":\"error\",\"statusCode\":400,\"message\":\"Validation failed\",\"errors\":[{\"path\":\"outputItems\",\"message\":\"Please select at least 1 output item\"}]}"
+    },
+    {
+      "method": "POST",
+      "path": "/rwLogs",
+      "status": 404,
+      "duration": 5,
+      "stepName": "/eStock/admin/master",
+      "requestPayload": "{\"user\":{\"username\":\"rwtest_rwtest\",\"email\":\"restroworks@restroworks.restroworks1\",\"role\":\"superadmin\",\"tenant_id\":\"69a0132abd97691c4116b4f0\",\"deployment_id\":\"\"},\"fromUrl\":null,\"toUrl\":\"/eStock/admin/master\",\"fromRoutePattern\":\"\",\"toRoutePattern\":\"/master\",\"fromState\":\"\",\"toState\":\"eStockAdmin.maste",
+      "responsePayload": "{\"success\":false,\"message\":\"Route not found\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "status": 403,
+      "duration": 388,
+      "stepName": "/eStock/admin/master",
+      "requestPayload": null,
+      "responsePayload": "\"Bot not published on this site\""
+    },
+    {
+      "method": "POST",
+      "path": "/rwLogs",
+      "status": 404,
+      "duration": 3,
+      "stepName": "/eStock/admin/catering",
+      "requestPayload": "{\"user\":{\"username\":\"rwtest_rwtest\",\"email\":\"restroworks@restroworks.restroworks1\",\"role\":\"superadmin\",\"tenant_id\":\"69a0132abd97691c4116b4f0\",\"deployment_id\":\"\"},\"fromUrl\":\"/eStock/admin/master\",\"toUrl\":\"/eStock/admin/catering\",\"fromRoutePattern\":\"/master\",\"toRoutePattern\":\"/catering\",\"fromState\":\"e",
+      "responsePayload": "{\"success\":false,\"message\":\"Route not found\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/rwLogs",
+      "status": 404,
+      "duration": 3,
+      "stepName": "/eStock/admin/catering",
+      "requestPayload": "{\"user\":{\"username\":\"rwtest_rwtest\",\"email\":\"restroworks@restroworks.restroworks1\",\"role\":\"superadmin\",\"tenant_id\":\"69a0132abd97691c4116b4f0\",\"deployment_id\":\"\"},\"fromUrl\":\"/eStock/admin/master\",\"toUrl\":\"/eStock/admin/catering\",\"fromRoutePattern\":\"/master\",\"toRoutePattern\":\"/catering\",\"fromState\":\"e",
+      "responsePayload": "{\"success\":false,\"message\":\"Route not found\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/rwLogs",
+      "status": 404,
+      "duration": 2,
+      "stepName": "/login",
+      "requestPayload": "{\"user\":{\"username\":\"rwtest_rwtest\",\"email\":\"restroworks@restroworks.restroworks1\",\"role\":\"superadmin\",\"tenant_id\":\"69a0132abd97691c4116b4f0\",\"deployment_id\":\"\"},\"fromUrl\":\"/eStock/admin/catering\",\"toUrl\":\"/login\",\"fromRoutePattern\":\"/catering\",\"toRoutePattern\":\"/login?redirect&module&operation&iden",
+      "responsePayload": "{\"success\":false,\"message\":\"Route not found\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "status": 403,
+      "duration": 310,
+      "stepName": "/login",
+      "requestPayload": null,
+      "responsePayload": "\"Bot not published on this site\""
+    },
+    {
+      "method": "POST",
+      "path": "/rwLogs",
+      "status": 404,
+      "duration": 18,
+      "stepName": "/eStock",
+      "requestPayload": "{\"user\":{\"username\":\"posistentp_outlet1\",\"email\":\"8930@8bdb5749.com\",\"role\":\"user\",\"tenant_id\":\"5a420029d2325a6166db5207\",\"deployment_id\":\"5a434050332b629908e71762\"},\"fromUrl\":null,\"toUrl\":\"/eStock\",\"fromRoutePattern\":\"\",\"toRoutePattern\":\"/eStock\",\"fromState\":\"\",\"toState\":\"eStock\"}",
+      "responsePayload": "{\"success\":false,\"message\":\"Route not found\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "status": 403,
+      "duration": 455,
+      "stepName": "/eStock",
+      "requestPayload": null,
+      "responsePayload": "\"Bot not published on this site\""
+    },
+    {
+      "method": "GET",
+      "path": "/api/deploymentMenuItem",
+      "status": 504,
+      "duration": 60598,
+      "stepName": "/eStock/entries",
+      "requestPayload": null,
+      "responsePayload": "<html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.18.0 (Ubuntu)</center>\r\n</body>\r\n</html>\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error "
+    },
+    {
+      "method": "POST",
+      "path": "/rwLogs",
+      "status": 404,
+      "duration": 13,
+      "stepName": "/eStock/entries",
+      "requestPayload": "{\"user\":{\"username\":\"posistentp_outlet1\",\"email\":\"8930@8bdb5749.com\",\"role\":\"user\",\"tenant_id\":\"5a420029d2325a6166db5207\",\"deployment_id\":\"5a434050332b629908e71762\"},\"fromUrl\":\"/eStock\",\"toUrl\":\"/eStock/entries\",\"fromRoutePattern\":\"/eStock\",\"toRoutePattern\":\"/entries\",\"fromState\":\"eStock\",\"toState\":",
+      "responsePayload": "{\"success\":false,\"message\":\"Route not found\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/deploymentPrint/getSelectedPrints",
+      "status": 504,
+      "duration": 67871,
+      "stepName": "/eStock/entries",
+      "requestPayload": null,
+      "responsePayload": "<html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.18.0 (Ubuntu)</center>\r\n</body>\r\n</html>\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error "
+    },
+    {
+      "method": "POST",
+      "path": "/api/deploymentStockItems/getBaseKitchenItems",
+      "status": 500,
+      "duration": 1386,
+      "stepName": "/eStock/indent",
+      "requestPayload": "{\"deployment_id\":\"5a434050332b629908e71762\",\"baseKitchenId\":\"5a43405f332b629908e71764\",\"isSupplierOutlet\":false,\"showForecast\":true,\"forecastType\":\"weekly\",\"forDate\":\"2026-03-04T18:30:00.000Z\",\"useAverageCostForIndent\":true,\"useLastPriceForIndent\":false,\"tenant_id\":\"5a420029d2325a6166db5207\",\"useDis",
+      "responsePayload": "{\"status\":\"error\",\"statusCode\":500,\"message\":\"Cannot read properties of undefined (reading 'toString')\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/eStockAggregations/aggregateLiveData",
+      "status": 500,
+      "duration": 11177,
+      "stepName": "/eStock/indent",
+      "requestPayload": null,
+      "responsePayload": "{\"status\":\"error\",\"statusCode\":500,\"message\":\"Request failed with status code 500\"}"
+    }
+  ],
+  "slowCalls": [
+    {
+      "method": "GET",
+      "path": "/api/deploymentPrint/getSelectedPrints",
+      "duration": 67871,
+      "status": 504,
+      "stepName": "/eStock/entries"
+    },
+    {
+      "method": "GET",
+      "path": "/api/deploymentMenuItem",
+      "duration": 60598,
+      "status": 504,
+      "stepName": "/eStock/entries"
+    },
+    {
+      "method": "GET",
+      "path": "/api/eStockVendors",
+      "duration": 30074,
+      "status": 200,
+      "stepName": "/eStock"
+    },
+    {
+      "method": "GET",
+      "path": "/api/eStockReports/getPrices",
+      "duration": 27965,
+      "status": 200,
+      "stepName": "/eStock/entries"
+    },
+    {
+      "method": "GET",
+      "path": "/api/eStockReports/getPrices",
+      "duration": 27714,
+      "status": 200,
+      "stepName": "/eStock/entries"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "duration": 18602,
+      "status": 200,
+      "stepName": "/eStock/admin/master/menu"
+    },
+    {
+      "method": "GET",
+      "path": "/api/eStockAggregations/aggregateLiveData",
+      "duration": 18068,
+      "status": 200,
+      "stepName": "/eStock/indent"
+    },
+    {
+      "method": "POST",
+      "path": "/api/eStockTaxes/69a9533aa830f1a5d2d8bad4",
+      "duration": 12837,
+      "status": 200,
+      "stepName": "/eStock/admin/master/menu"
+    },
+    {
+      "method": "POST",
+      "path": "/api/eStockTaxes/69a9533aa830f1a5d2d8bad4",
+      "duration": 12521,
+      "status": 200,
+      "stepName": "/eStock/admin/master/menu"
+    },
+    {
+      "method": "GET",
+      "path": "/api/masterTemplate",
+      "duration": 12167,
+      "status": 200,
+      "stepName": "/eStock"
+    },
+    {
+      "method": "GET",
+      "path": "/api/deletedEntities",
+      "duration": 12159,
+      "status": 200,
+      "stepName": "/eStock"
+    },
+    {
+      "method": "GET",
+      "path": "/api/stockItemComments",
+      "duration": 11526,
+      "status": 200,
+      "stepName": "/eStock"
+    },
+    {
+      "method": "GET",
+      "path": "/api/eStockAggregations/aggregateLiveData",
+      "duration": 11177,
+      "status": 500,
+      "stepName": "/eStock/indent"
+    },
+    {
+      "method": "GET",
+      "path": "/api/eStockTaxes",
+      "duration": 11159,
+      "status": 200,
+      "stepName": "/eStock"
+    },
+    {
+      "method": "GET",
+      "path": "/api/deploymentStockItems/getBrandItemsAtDeployment",
+      "duration": 11144,
+      "status": 200,
+      "stepName": "/eStock"
+    }
+  ],
+  "vulnerableApis": [
+    {
+      "method": "GET",
+      "path": "/api/deployments",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/deployments/5a434050332b629908e71762",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/tenants/getServerTime",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/tabs",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    }
+  ],
+  "jsErrorsList": [],
+  "networkFailuresList": [
+    {
+      "method": "POST",
+      "path": "/rwLogs",
+      "errorText": "net::ERR_ABORTED",
+      "stepName": "/eStock/admin"
+    },
+    {
+      "method": "POST",
+      "path": "/rwLogs",
+      "errorText": "net::ERR_ABORTED",
+      "stepName": "/eStock/admin/master"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/eStock/admin/master/menu"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/eStock/admin/master/menu"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/eStock/admin/master/menu"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/eStock/admin/master/menu"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/eStock/admin/master/menu"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/eStock/admin/master/menu"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/eStock/admin/master/menu"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/eStock/admin/master/menu"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/eStock/admin/master/menu"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/eStock/admin/master/menu"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/eStock/admin/master/menu"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/eStock/admin/master/menu"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/eStock/admin/master/menu"
+    }
+  ],
+  "pageBreakdown": [
+    {
+      "name": "/eStock/entries",
+      "calls": 16,
+      "avg": 11628,
+      "p95": 67871,
+      "failed": 3,
+      "redundant": 0
+    },
+    {
+      "name": "/eStock",
+      "calls": 53,
+      "avg": 3331,
+      "p95": 12159,
+      "failed": 2,
+      "redundant": 0
+    },
+    {
+      "name": "/eStock/admin/master/menu",
+      "calls": 80,
+      "avg": 1914,
+      "p95": 7231,
+      "failed": 4,
+      "redundant": 0
+    },
+    {
+      "name": "/eStock/indent",
+      "calls": 39,
+      "avg": 1742,
+      "p95": 11177,
+      "failed": 2,
+      "redundant": 0
+    },
+    {
+      "name": "/login",
+      "calls": 34,
+      "avg": 582,
+      "p95": 3042,
+      "failed": 2,
+      "redundant": 2
+    },
+    {
+      "name": "/",
+      "calls": 14,
+      "avg": 373,
+      "p95": 2070,
+      "failed": 1,
+      "redundant": 0
+    },
+    {
+      "name": "/eStock/admin/master",
+      "calls": 12,
+      "avg": 206,
+      "p95": 527,
+      "failed": 2,
+      "redundant": 0
+    },
+    {
+      "name": "/eStock/admin/catering",
+      "calls": 18,
+      "avg": 92,
+      "p95": 451,
+      "failed": 2,
+      "redundant": 1
+    },
+    {
+      "name": "/eStock/admin",
+      "calls": 2,
+      "avg": 79,
+      "p95": 132,
+      "failed": 0,
+      "redundant": 0
+    },
+    {
+      "name": "/enterprise/brands",
+      "calls": 2,
+      "avg": 28,
+      "p95": 37,
+      "failed": 1,
+      "redundant": 0
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "machineId": "SANKSAR",
+  "testerName": "SANSKAR",
+  "platform": "win32",
+  "timestamp": 1772911880833,
+  "trend": {
+    "timestamp": "2026-03-07T19:31:20.824Z",
+    "healthScore": 100,
+    "avgDuration": 0,
+    "p95": 0,
+    "p99": 0,
+    "totalRequests": 0,
+    "failed": 0,
+    "slowCalls": 0,
+    "totalSizeBytes": 0,
+    "throughput": 0,
+    "successRate": 100,
+    "jsErrors": 0,
+    "consoleErrors": 0,
+    "networkFailures": 0,
+    "redundantCalls": 0,
+    "billsPassed": 0,
+    "billsFailed": 0,
+    "authVulnerabilities": 0,
+    "regressions": []
+  },
+  "endpointStats": [],
+  "failedCalls": [],
+  "slowCalls": [],
+  "vulnerableApis": [],
+  "jsErrorsList": [],
+  "networkFailuresList": [],
+  "pageBreakdown": [],
+  "stepTimings": [],
+  "stepScreenshots": [],
+  "consoleErrorsFull": [],
+  "consoleWarningsFull": [
+    "[1:00:48 am] The key \"max-scale\" is not recognized and ignored.",
+    "[1:01:09 am] The key \"max-scale\" is not recognized and ignored."
+  ],
+  "wsMessagesList": [],
+  "localStorageData": {
+    "before": {},
+    "after": {},
+    "diffs": []
+  },
+  "indexedDB": null,
+  "billValidation": {
+    "totalBills": 0,
+    "passedBills": 0,
+    "failedBills": 0,
+    "receiptsCount": 0,
+    "bills": []
+  },
+  "kotValidation": {
+    "totalKots": 0,
+    "totalMasterKots": 0,
+    "groups": []
+  },
+  "eventListeners": {
+    "totalElements": 0,
+    "totalListeners": 0,
+    "heavyCount": 0,
+    "top": []
+  }
+}

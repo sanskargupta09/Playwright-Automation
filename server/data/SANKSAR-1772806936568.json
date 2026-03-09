@@ -1,0 +1,893 @@
+{
+  "machineId": "SANKSAR",
+  "testerName": "SANSKAR",
+  "platform": "win32",
+  "timestamp": 1772806936568,
+  "trend": {
+    "timestamp": "2026-03-06T14:22:16.546Z",
+    "healthScore": 98,
+    "avgDuration": 183,
+    "p95": 636,
+    "p99": 864,
+    "totalRequests": 32,
+    "failed": 2,
+    "slowCalls": 0,
+    "totalSizeBytes": 2727731,
+    "throughput": 0.57,
+    "successRate": 93.8,
+    "jsErrors": 0,
+    "consoleErrors": 11,
+    "networkFailures": 5,
+    "redundantCalls": 0,
+    "billsPassed": 0,
+    "billsFailed": 0,
+    "authVulnerabilities": 1,
+    "regressions": []
+  },
+  "endpointStats": [
+    {
+      "method": "POST",
+      "path": "/auth/local/newLogin",
+      "count": 1,
+      "avg": 582,
+      "p95": 582,
+      "failures": 0,
+      "totalSize": 192,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "count": 5,
+      "avg": 568,
+      "p95": 864,
+      "failures": 0,
+      "totalSize": 4793,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/tabs",
+      "count": 1,
+      "avg": 305,
+      "p95": 305,
+      "failures": 0,
+      "totalSize": 1615793,
+      "redundantCount": 0
+    },
+    {
+      "method": "POST",
+      "path": "/rwLogs",
+      "count": 1,
+      "avg": 252,
+      "p95": 252,
+      "failures": 1,
+      "totalSize": 45,
+      "redundantCount": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/deployments/getEnterpriseDeployments",
+      "count": 1,
+      "avg": 231,
+      "p95": 231,
+      "failures": 0,
+      "totalSize": 89248,
+      "redundantCount": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/partners/getSavedMenu",
+      "count": 1,
+      "avg": 228,
+      "p95": 228,
+      "failures": 0,
+      "totalSize": 683,
+      "redundantCount": 0
+    },
+    {
+      "method": "POST",
+      "path": "/socket.io/",
+      "count": 1,
+      "avg": 184,
+      "p95": 184,
+      "failures": 0,
+      "totalSize": 2,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/languages/getTranslation",
+      "count": 1,
+      "avg": 176,
+      "p95": 176,
+      "failures": 0,
+      "totalSize": 283020,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/brands",
+      "count": 3,
+      "avg": 165,
+      "p95": 338,
+      "failures": 0,
+      "totalSize": 679002,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "count": 1,
+      "avg": 123,
+      "p95": 123,
+      "failures": 1,
+      "totalSize": 32,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/partners/getSettings",
+      "count": 2,
+      "avg": 51,
+      "p95": 83,
+      "failures": 0,
+      "totalSize": 1456,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/partners/findAllTags",
+      "count": 1,
+      "avg": 41,
+      "p95": 41,
+      "failures": 0,
+      "totalSize": 1283,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/subbrands",
+      "count": 2,
+      "avg": 40,
+      "p95": 68,
+      "failures": 0,
+      "totalSize": 2282,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/tenants/5a420029d2325a6166db5207",
+      "count": 1,
+      "avg": 39,
+      "p95": 39,
+      "failures": 0,
+      "totalSize": 751,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "count": 1,
+      "avg": 38,
+      "p95": 38,
+      "failures": 0,
+      "totalSize": 1616,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/clusters",
+      "count": 1,
+      "avg": 37,
+      "p95": 37,
+      "failures": 0,
+      "totalSize": 6971,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/cx/fetch_tenant_settings",
+      "count": 1,
+      "avg": 28,
+      "p95": 28,
+      "failures": 0,
+      "totalSize": 53,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/settles",
+      "count": 1,
+      "avg": 21,
+      "p95": 21,
+      "failures": 0,
+      "totalSize": 32742,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/languages/getAvailableLanguages",
+      "count": 1,
+      "avg": 18,
+      "p95": 18,
+      "failures": 0,
+      "totalSize": 1069,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/settles/getBank",
+      "count": 1,
+      "avg": 15,
+      "p95": 15,
+      "failures": 0,
+      "totalSize": 2152,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/settles/getCoupon",
+      "count": 1,
+      "avg": 12,
+      "p95": 12,
+      "failures": 0,
+      "totalSize": 280,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/maps/api/mapsjs/gen_204",
+      "count": 1,
+      "avg": 10,
+      "p95": 10,
+      "failures": 0,
+      "totalSize": 3,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/widgets/widgetData",
+      "count": 1,
+      "avg": 10,
+      "p95": 10,
+      "failures": 0,
+      "totalSize": 205,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/cycles/checkForUpdate",
+      "count": 1,
+      "avg": 5,
+      "p95": 5,
+      "failures": 0,
+      "totalSize": 4058,
+      "redundantCount": 0
+    }
+  ],
+  "failedCalls": [
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "status": 403,
+      "duration": 123,
+      "stepName": "/",
+      "requestPayload": null,
+      "responsePayload": "\"Bot not published on this site\""
+    },
+    {
+      "method": "POST",
+      "path": "/rwLogs",
+      "status": 404,
+      "duration": 252,
+      "stepName": "/enterprise/brands",
+      "requestPayload": "{\"user\":{\"username\":\"posistentp_posistentp\",\"email\":\"abhishekmehta765@gmail.com\",\"role\":\"superadmin\",\"tenant_id\":\"5a420029d2325a6166db5207\",\"deployment_id\":\"\"},\"fromUrl\":\"/login\",\"toUrl\":\"/enterprise/brands\",\"fromRoutePattern\":\"/login?redirect&module&operation&identifier\",\"toRoutePattern\":\"/brands\",",
+      "responsePayload": "{\"success\":false,\"message\":\"Route not found\"}"
+    }
+  ],
+  "slowCalls": [
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "duration": 864,
+      "status": 200,
+      "stepName": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "duration": 636,
+      "status": 200,
+      "stepName": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "duration": 591,
+      "status": 200,
+      "stepName": "/"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/local/newLogin",
+      "duration": 582,
+      "status": 200,
+      "stepName": "/login"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "duration": 491,
+      "status": 200,
+      "stepName": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/brands",
+      "duration": 338,
+      "status": 200,
+      "stepName": "/enterprise/brands"
+    },
+    {
+      "method": "GET",
+      "path": "/api/tabs",
+      "duration": 305,
+      "status": 200,
+      "stepName": "/enterprise/integrations"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "duration": 257,
+      "status": 200,
+      "stepName": "/"
+    },
+    {
+      "method": "POST",
+      "path": "/rwLogs",
+      "duration": 252,
+      "status": 404,
+      "stepName": "/enterprise/brands"
+    },
+    {
+      "method": "POST",
+      "path": "/api/deployments/getEnterpriseDeployments",
+      "duration": 231,
+      "status": 200,
+      "stepName": "/login"
+    },
+    {
+      "method": "POST",
+      "path": "/api/partners/getSavedMenu",
+      "duration": 228,
+      "status": 200,
+      "stepName": "/enterprise/integrations"
+    },
+    {
+      "method": "POST",
+      "path": "/socket.io/",
+      "duration": 184,
+      "status": 200,
+      "stepName": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/languages/getTranslation",
+      "duration": 176,
+      "status": 200,
+      "stepName": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "duration": 123,
+      "status": 403,
+      "stepName": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/brands",
+      "duration": 107,
+      "status": 200,
+      "stepName": "/enterprise/integrations"
+    }
+  ],
+  "vulnerableApis": [
+    {
+      "method": "GET",
+      "path": "/api/tabs",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    }
+  ],
+  "jsErrorsList": [],
+  "networkFailuresList": [
+    {
+      "method": "POST",
+      "path": "/rwLogs",
+      "errorText": "net::ERR_ABORTED",
+      "stepName": "/enterprise/integrations"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/enterprise/integrations"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/enterprise/integrations"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/enterprise/integrations"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/enterprise/integrations"
+    }
+  ],
+  "pageBreakdown": [
+    {
+      "name": "/",
+      "calls": 15,
+      "avg": 228,
+      "p95": 864,
+      "failed": 1,
+      "redundant": 0
+    },
+    {
+      "name": "/enterprise/integrations",
+      "calls": 11,
+      "avg": 89,
+      "p95": 305,
+      "failed": 0,
+      "redundant": 0
+    },
+    {
+      "name": "/login",
+      "calls": 4,
+      "avg": 223,
+      "p95": 582,
+      "failed": 0,
+      "redundant": 0
+    },
+    {
+      "name": "/enterprise/brands",
+      "calls": 2,
+      "avg": 295,
+      "p95": 338,
+      "failed": 1,
+      "redundant": 0
+    }
+  ],
+  "stepTimings": [],
+  "stepScreenshots": [],
+  "consoleErrorsFull": [
+    "[7:51:22 pm] ReferenceError: openDatabase is not defined\n    at Object.openDatabase (http://172.16.16.92:6789/app/67f847f9.app.js:2:2777)\n    at http://172.16.16.92:6789/app/67f847f9.app.js:12:26932\n    at Object.e [as invoke] (http://172.16.16.92:6789/app/b014384c.vendor.js:4:7478)\n    at http://172.16.16.92:6789/app/b014384c.vendor.js:4:8089\n    at f (http://172.16.16.92:6789/app/b014384c.vendor.js:3:22516)\n    at Ra (http://172.16.16.92:6789/app/b014384c.vendor.js:4:8068)\n    at h (http://172.16.16.92:6789/app/b014384c.vendor.js:3:28093)\n    at $ (http://172.16.16.92:6789/app/b014384c.vendor.js:3:28403)\n    at Z (http://172.16.16.92:6789/app/b014384c.vendor.js:3:27652)\n    at HTMLDocument.<anonymous> (http://172.16.16.92:6789/app/b014384c.vendor.js:7:24905)",
+    "[7:51:22 pm] Failed to load resource: the server responded with a status of 403 ()",
+    "[7:51:23 pm] The script has an unsupported MIME type ('text/html').",
+    "[7:51:23 pm] Error during service worker registration: SecurityError: Failed to register a ServiceWorker for scope ('http://172.16.16.92:6789/') with script ('http://172.16.16.92:6789/service-worker.js'): The script has an unsupported MIME type ('text/html').",
+    "[7:51:36 pm] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[7:51:36 pm] Log error: {data: Object, status: 404, headers: , config: Object, statusText: Not Found}",
+    "[7:51:38 pm] Log error: {data: null, status: 0, headers: , config: Object, statusText: }",
+    "[7:51:43 pm] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT",
+    "[7:51:43 pm] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT",
+    "[7:52:03 pm] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT",
+    "[7:52:09 pm] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT"
+  ],
+  "consoleWarningsFull": [
+    "[7:51:16 pm] The key \"max-scale\" is not recognized and ignored.",
+    "[7:51:22 pm] Google Maps JavaScript API has been loaded directly without loading=async. This can result in suboptimal performance. For best-practice loading patterns please see https://goo.gle/js-api-loading",
+    "[7:51:22 pm] pascalprecht.translate.$translateSanitization: No sanitization strategy has been configured. This can have serious security implications. See http://angular-translate.github.io/docs/#/guide/19_security for details.",
+    "[7:51:22 pm] Failed to decode downloaded font: http://172.16.16.92:6789/fonts/fontawesome-webfont.woff2?v=4.7.0",
+    "[7:51:22 pm] OTS parsing error: invalid sfntVersion: 1008821359",
+    "[7:51:22 pm] Failed to decode downloaded font: http://172.16.16.92:6789/fonts/fontawesome-webfont.woff2?v=4.7.0",
+    "[7:51:22 pm] OTS parsing error: invalid sfntVersion: 1008821359",
+    "[7:51:22 pm] Failed to decode downloaded font: http://172.16.16.92:6789/fonts/fontawesome-webfont.woff?v=4.7.0",
+    "[7:51:22 pm] OTS parsing error: invalid sfntVersion: 1008821359",
+    "[7:51:22 pm] Failed to decode downloaded font: http://172.16.16.92:6789/fonts/fontawesome-webfont.woff?v=4.7.0",
+    "[7:51:22 pm] OTS parsing error: invalid sfntVersion: 1008821359",
+    "[7:51:23 pm] Failed to decode downloaded font: http://172.16.16.92:6789/fonts/fontawesome-webfont.ttf?v=4.7.0",
+    "[7:51:23 pm] OTS parsing error: invalid sfntVersion: 1008821359",
+    "[7:51:23 pm] Failed to decode downloaded font: http://172.16.16.92:6789/fonts/fontawesome-webfont.ttf?v=4.7.0",
+    "[7:51:23 pm] OTS parsing error: invalid sfntVersion: 1008821359"
+  ],
+  "wsMessagesList": [
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "sent",
+      "payload": "2probe",
+      "timestamp": 8711,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "3probe",
+      "timestamp": 8992,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "sent",
+      "payload": "5",
+      "timestamp": 9498,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"autoSettle_save65844c71d2b483d62e8e2cec\",{\"_id\":\"69aae2e9eeb6155f7846ae23\",\"order_id\":\"P62141597\",\"order_source\":{\"name\":\"Baik-Delivery\",\"id\":\"HkUm96BFj\"},\"payment_mode\":\"Baik-Delivery\",\"deployment_id\":\"65844c71d2b483d62e8e2cec\",\"autoSettleOrder\":true,\"bill_ng_id\":\"ec7a1824-e2bc-f099-aa5f-6de432",
+      "timestamp": 10437,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"autoSettle_save664f60f27794ac521b1f837d\",{\"_id\":\"69aae2e93e5ab834c4bf158c\",\"order_id\":\"P62141692\",\"order_source\":{\"name\":\"Baik-Delivery\",\"id\":\"HkUm96BFj\"},\"payment_mode\":\"Baik-Delivery\",\"deployment_id\":\"664f60f27794ac521b1f837d\",\"autoSettleOrder\":true,\"bill_ng_id\":\"27ac7dee-7352-6421-e090-d09974",
+      "timestamp": 10437,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save65c4db9f05eee2497eca62b7\",{\"items\":[{\"id\":\"111119\",\"quantity\":3},{\"id\":\"111120\",\"quantity\":2}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_from_curator\":false,\"send_to_pos_curator\":false,\"partner_delivery\":false,\"isPriority\":false,\"_id\":\"69aae2e9364c9d6622",
+      "timestamp": 10438,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save65b3c55605fcf00743554f16\",{\"items\":[{\"id\":\"100102\",\"quantity\":1},{\"id\":\"100107\",\"quantity\":1},{\"id\":\"144501\",\"quantity\":2}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_from_curator\":false,\"send_to_pos_curator\":false,\"partner_delivery\":false,\"isPriority\":fa",
+      "timestamp": 10438,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save65b3c0fbf86489921d37c864\",{\"items\":[{\"id\":\"144102\",\"quantity\":1},{\"id\":\"100108\",\"quantity\":1},{\"id\":\"144501\",\"quantity\":1},{\"id\":\"155101\",\"quantity\":1},{\"id\":\"1528\",\"quantity\":1},{\"id\":\"144403\",\"quantity\":1},{\"id\":\"144401\",\"quantity\":1}],\"billOfferDiscount\":[],\"charges\":[],\"onlin",
+      "timestamp": 10438,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save65e57fd3c7a825d67ddbb1b8\",{\"items\":[{\"id\":\"100101\",\"quantity\":1},{\"id\":\"144102\",\"quantity\":1},{\"id\":\"144501\",\"quantity\":1},{\"id\":\"100105\",\"quantity\":2}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_from_curator\":false,\"send_to_pos_curator\":false,\"partner_de",
+      "timestamp": 10438,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save6687e1a70bf9c30e0425cf59\",{\"items\":[{\"id\":\"100101\",\"quantity\":3},{\"id\":\"100102\",\"quantity\":3}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_from_curator\":false,\"send_to_pos_curator\":false,\"partner_delivery\":false,\"isPriority\":false,\"_id\":\"69aae2e91a0b6a3339",
+      "timestamp": 10439,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save65bf6f86c490243a5f141537\",{\"items\":[{\"id\":\"100107\",\"quantity\":2},{\"id\":\"100303\",\"quantity\":1},{\"id\":\"144202\",\"quantity\":2}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_from_curator\":false,\"send_to_pos_curator\":false,\"partner_delivery\":false,\"isPriority\":fa",
+      "timestamp": 10440,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save65e57e0d01c979ef524a184c\",{\"items\":[{\"id\":\"100105\",\"quantity\":1},{\"id\":\"100101\",\"quantity\":1},{\"id\":\"100102\",\"quantity\":1},{\"id\":\"100107\",\"quantity\":3},{\"id\":\"144205\",\"quantity\":2}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_from_curator\":false,\"send_to_p",
+      "timestamp": 10440,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save660015a3b4a2b4411c3d014f\",{\"items\":[{\"id\":\"100102\",\"quantity\":3},{\"id\":\"111121\",\"quantity\":1,\"addons\":[{\"_id\":\"177403\",\"quantity\":1}]},{\"id\":\"144204\",\"quantity\":1},{\"id\":\"144206\",\"quantity\":1},{\"id\":\"144401\",\"quantity\":1},{\"id\":\"100201\",\"quantity\":1}],\"billOfferDiscount\":[],\"char",
+      "timestamp": 10440,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save65e86d407ea04de62a6204a0\",{\"items\":[{\"id\":\"100107\",\"quantity\":1}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_from_curator\":false,\"send_to_pos_curator\":false,\"partner_delivery\":false,\"isPriority\":false,\"_id\":\"69aae2e958629366389ea225\",\"source\":{\"name\":\"Bai",
+      "timestamp": 10440,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save664f60f27794ac521b1f837d\",{\"items\":[{\"id\":\"100107\",\"quantity\":1},{\"id\":\"144402\",\"quantity\":1},{\"id\":\"111115\",\"quantity\":4},{\"id\":\"144205\",\"quantity\":1},{\"id\":\"100303\",\"quantity\":1},{\"id\":\"144501\",\"quantity\":1}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_f",
+      "timestamp": 10440,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save659429f93ae389fc12842c9f\",{\"items\":[{\"id\":\"100102\",\"quantity\":3},{\"id\":\"100106\",\"quantity\":3},{\"id\":\"155105\",\"quantity\":3},{\"id\":\"144101\",\"quantity\":1}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_from_curator\":false,\"send_to_pos_curator\":false,\"partner_de",
+      "timestamp": 10610,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save66af7947c354af3312de4455\",{\"items\":[{\"id\":\"100107\",\"quantity\":1},{\"id\":\"111105\",\"quantity\":1,\"addons\":[{\"_id\":\"177403\",\"quantity\":1}]},{\"id\":\"111303\",\"quantity\":1,\"addons\":[{\"_id\":\"177111\",\"quantity\":1}]},{\"id\":\"111124\",\"quantity\":1},{\"id\":\"133101\",\"quantity\":2},{\"id\":\"100303\",\"q",
+      "timestamp": 10610,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save663090b230891e47425800e5\",{\"items\":[{\"id\":\"100106\",\"quantity\":1},{\"id\":\"100101\",\"quantity\":1},{\"id\":\"144501\",\"quantity\":3}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_from_curator\":false,\"send_to_pos_curator\":false,\"partner_delivery\":false,\"isPriority\":fa",
+      "timestamp": 10814,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save663a55d96fc3752e7d792626\",{\"items\":[{\"id\":\"100101\",\"quantity\":3},{\"id\":\"133101\",\"quantity\":1},{\"id\":\"144101\",\"quantity\":1},{\"id\":\"100108\",\"quantity\":1},{\"id\":\"100107\",\"quantity\":1}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_from_curator\":false,\"send_to_p",
+      "timestamp": 11062,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save663a55d96fc3752e7d792626\",{\"items\":[{\"id\":\"100105\",\"quantity\":23}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_from_curator\":false,\"send_to_pos_curator\":false,\"partner_delivery\":false,\"isPriority\":false,\"_id\":\"69aae2e9d629e9331defa646\",\"source\":{\"name\":\"Ba",
+      "timestamp": 11062,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save65942b1c9c2227cc6109a738\",{\"items\":[{\"id\":\"100101\",\"quantity\":1},{\"id\":\"100102\",\"quantity\":1},{\"id\":\"100107\",\"quantity\":1},{\"id\":\"100201\",\"quantity\":1},{\"id\":\"144206\",\"quantity\":1},{\"id\":\"144501\",\"quantity\":1},{\"id\":\"144405\",\"quantity\":1},{\"id\":\"144403\",\"quantity\":1},{\"id\":\"14440",
+      "timestamp": 11336,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save65e57fd3c7a825d67ddbb1b8\",{\"items\":[{\"id\":\"100107\",\"quantity\":1},{\"id\":\"100303\",\"quantity\":1},{\"id\":\"100101\",\"quantity\":1},{\"id\":\"111121\",\"quantity\":1},{\"id\":\"144102\",\"quantity\":1},{\"id\":\"144101\",\"quantity\":1}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_f",
+      "timestamp": 11337,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save65942a2f77f770a5525da827\",{\"items\":[{\"id\":\"100102\",\"quantity\":2},{\"id\":\"100108\",\"quantity\":1},{\"id\":\"144501\",\"quantity\":2},{\"id\":\"144403\",\"quantity\":2}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_from_curator\":false,\"send_to_pos_curator\":false,\"partner_de",
+      "timestamp": 11337,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save65c4dc6e498f2c3a7e9c248d\",{\"items\":[{\"id\":\"100107\",\"quantity\":1},{\"id\":\"100102\",\"quantity\":3}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_from_curator\":false,\"send_to_pos_curator\":false,\"partner_delivery\":false,\"isPriority\":false,\"_id\":\"69aae2e9f71eaa6632",
+      "timestamp": 11337,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save657ad70cb472f3315595249b\",{\"items\":[{\"id\":\"100108\",\"quantity\":3},{\"id\":\"144204\",\"quantity\":1},{\"id\":\"144402\",\"quantity\":4}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_from_curator\":false,\"send_to_pos_curator\":false,\"partner_delivery\":false,\"isPriority\":fa",
+      "timestamp": 11636,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save6594291ab0fa0f0c137b769c\",{\"items\":[{\"id\":\"100105\",\"quantity\":1},{\"id\":\"100101\",\"quantity\":1},{\"id\":\"111119\",\"quantity\":1,\"addons\":[{\"_id\":\"144105\",\"quantity\":1}]},{\"id\":\"111201\",\"quantity\":2},{\"id\":\"155307\",\"quantity\":2}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":",
+      "timestamp": 11636,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"StockSync_5a845eb65f0575a6040cbaca\",{\"level\":\"deployment\",\"data\":{\"_id\":\"5b45a043985492801bd7695b\",\"tenant_id\":\"5a845eb65f0575a6040cbaca\",\"name\":\"TESTING DEPLOYMENT\",\"stockStatus\":\"available\",\"stockSyncDetails\":{\"lastSync\":\"2026-03-06T14:21:30.219Z\",\"lastChangeset\":\"69aae1561551ec34bb1b778f\",\"st",
+      "timestamp": 11636,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save664247491314c43d33c8c778\",{\"items\":[{\"id\":\"100107\",\"quantity\":1},{\"id\":\"100201\",\"quantity\":1},{\"id\":\"144102\",\"quantity\":1},{\"id\":\"144401\",\"quantity\":3},{\"id\":\"144402\",\"quantity\":2},{\"id\":\"144501\",\"quantity\":2},{\"id\":\"144205\",\"quantity\":1}],\"billOfferDiscount\":[],\"charges\":[],\"onl",
+      "timestamp": 11636,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"StockSync_5a845eb65f0575a6040cbaca\",{\"level\":\"deployment\",\"data\":{\"_id\":\"5a86dbaf545306256b2513ce\",\"tenant_id\":\"5a845eb65f0575a6040cbaca\",\"name\":\"Keventers Garuda Mall\",\"stockStatus\":\"available\",\"stockSyncDetails\":{\"lastSync\":\"2026-03-06T14:21:30.542Z\",\"lastChangeset\":\"69aae1561551ec34bb1b778f\",",
+      "timestamp": 11637,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"StockSync_5a845eb65f0575a6040cbaca\",{\"level\":\"deployment\",\"data\":{\"_id\":\"5badb9ffdfd9b3d966145cf5\",\"tenant_id\":\"5a845eb65f0575a6040cbaca\",\"name\":\"Wow Momos Star mall\",\"stockStatus\":\"available\",\"stockSyncDetails\":{\"lastSync\":\"2026-03-06T14:21:30.542Z\",\"lastChangeset\":\"69aae1561551ec34bb1b778f\",\"s",
+      "timestamp": 11826,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"autoSettle_save65942a2f77f770a5525da827\",{\"_id\":\"69aae2eaafb1943997bf8b82\",\"order_id\":\"P62139146\",\"order_source\":{\"name\":\"Baik-Pickup\",\"id\":\"HkUm96BFj\"},\"payment_mode\":\"Baik-Pickup\",\"deployment_id\":\"65942a2f77f770a5525da827\",\"autoSettleOrder\":true,\"bill_ng_id\":\"46a0d326-a486-2b6d-6e16-f1464b5913",
+      "timestamp": 11826,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save65e86e440fee448d414f0046\",{\"items\":[{\"id\":\"100108\",\"quantity\":2},{\"id\":\"100105\",\"quantity\":4},{\"id\":\"144102\",\"quantity\":2},{\"id\":\"144501\",\"quantity\":6},{\"id\":\"144401\",\"quantity\":6},{\"id\":\"155206\",\"quantity\":6},{\"id\":\"144204\",\"quantity\":1}],\"billOfferDiscount\":[],\"charges\":[],\"onl",
+      "timestamp": 11826,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save665f2bf6ea36982d6e80beb3\",{\"items\":[{\"id\":\"100102\",\"quantity\":1},{\"id\":\"111302\",\"quantity\":1},{\"id\":\"144202\",\"quantity\":1},{\"id\":\"144402\",\"quantity\":1},{\"id\":\"155101\",\"quantity\":1},{\"id\":\"111131\",\"quantity\":1},{\"id\":\"155307\",\"quantity\":1}],\"billOfferDiscount\":[],\"charges\":[],\"onl",
+      "timestamp": 11827,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save660015a3b4a2b4411c3d014f\",{\"items\":[{\"id\":\"100105\",\"quantity\":3},{\"id\":\"111401\",\"quantity\":1},{\"id\":\"144401\",\"quantity\":4},{\"id\":\"100107\",\"quantity\":1},{\"id\":\"144501\",\"quantity\":2}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_from_curator\":false,\"send_to_p",
+      "timestamp": 12246,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save6687e1a70bf9c30e0425cf59\",{\"items\":[{\"id\":\"100102\",\"quantity\":2},{\"id\":\"100107\",\"quantity\":1},{\"id\":\"100105\",\"quantity\":1},{\"id\":\"100106\",\"quantity\":1},{\"id\":\"100108\",\"quantity\":1},{\"id\":\"111202\",\"quantity\":1},{\"id\":\"111302\",\"quantity\":1},{\"id\":\"144205\",\"quantity\":2},{\"id\":\"14420",
+      "timestamp": 12246,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"StockSync_5a845eb65f0575a6040cbaca\",{\"level\":\"deployment\",\"data\":{\"_id\":\"5d12086d836ae36553e41112\",\"tenant_id\":\"5a845eb65f0575a6040cbaca\",\"name\":\"Copper Chimney - Koramangala\",\"stockStatus\":\"available\",\"stockSyncDetails\":{\"lastSync\":\"2026-03-06T14:21:30.549Z\",\"lastChangeset\":\"69aae1561551ec34bb1",
+      "timestamp": 12246,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save657ad70cb472f3315595249b\",{\"items\":[{\"id\":\"100102\",\"quantity\":2},{\"id\":\"100101\",\"quantity\":1},{\"id\":\"144402\",\"quantity\":6},{\"id\":\"144401\",\"quantity\":6},{\"id\":\"100107\",\"quantity\":5},{\"id\":\"100108\",\"quantity\":5},{\"id\":\"100201\",\"quantity\":1},{\"id\":\"144101\",\"quantity\":1},{\"id\":\"10030",
+      "timestamp": 12246,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"StockSync_5a845eb65f0575a6040cbaca\",{\"level\":\"deployment\",\"data\":{\"_id\":\"5baa121ea9c2e8777d933e80\",\"tenant_id\":\"5a845eb65f0575a6040cbaca\",\"name\":\"CC PMC Pune\",\"stockStatus\":\"available\",\"stockSyncDetails\":{\"status\":\"published\",\"lastChangeset\":\"69aae1561551ec34bb1b778f\",\"lastSync\":\"2026-03-06T14:2",
+      "timestamp": 12474,
+      "stepName": "/login"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"StockSync_5a845eb65f0575a6040cbaca\",{\"level\":\"deployment\",\"data\":{\"_id\":\"5a8dc16928f7b2c80d4fb2e8\",\"tenant_id\":\"5a845eb65f0575a6040cbaca\",\"name\":\"CC Kalaghoda Hari Chambers\",\"stockStatus\":\"available\",\"stockSyncDetails\":{\"status\":\"published\",\"lastChangeset\":\"69aae1561551ec34bb1b778f\",\"lastSync\":\"",
+      "timestamp": 12476,
+      "stepName": "/login"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save664f574d94c2901a7dbb338e\",{\"items\":[{\"id\":\"122282\",\"quantity\":2,\"mapComboItems\":[{\"_id\":\"111101\",\"quantity\":2}]},{\"id\":\"111124\",\"quantity\":1},{\"id\":\"100101\",\"quantity\":1},{\"id\":\"100105\",\"quantity\":2},{\"id\":\"144101\",\"quantity\":1},{\"id\":\"155205\",\"quantity\":3},{\"id\":\"155307\",\"quanti",
+      "timestamp": 12476,
+      "stepName": "/login"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"StockSync_5a845eb65f0575a6040cbaca\",{\"level\":\"deployment\",\"data\":{\"_id\":\"5b5f1bc1d85ed2ce6c61e288\",\"tenant_id\":\"5a845eb65f0575a6040cbaca\",\"name\":\"Refuel\",\"stockStatus\":\"available\",\"stockSyncDetails\":{\"lastSync\":\"2026-03-06T14:21:30.543Z\",\"lastChangeset\":\"69aae1561551ec34bb1b778f\",\"status\":\"publi",
+      "timestamp": 12476,
+      "stepName": "/login"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"autoSettle_save663a51ccb241fe847363cb82\",{\"_id\":\"69aae2ea24d60939a9aff7e7\",\"order_id\":\"P62141716\",\"order_source\":{\"name\":\"Baik-Delivery\",\"id\":\"HkUm96BFj\"},\"payment_mode\":\"Baik-Delivery\",\"deployment_id\":\"663a51ccb241fe847363cb82\",\"autoSettleOrder\":true,\"bill_ng_id\":\"b451d475-c0cf-5816-d835-e30194",
+      "timestamp": 12476,
+      "stepName": "/login"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"autoSettle_save65942a2f77f770a5525da827\",{\"_id\":\"69aae2ea3e5ab834c4bf15e8\",\"order_id\":\"P62139864\",\"order_source\":{\"name\":\"Baik-Pickup\",\"id\":\"HkUm96BFj\"},\"payment_mode\":\"Baik-Pickup\",\"deployment_id\":\"65942a2f77f770a5525da827\",\"autoSettleOrder\":true,\"bill_ng_id\":\"e67d76ec-807c-1c05-a226-6508e425a4",
+      "timestamp": 12477,
+      "stepName": "/login"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"item_stock_update_65c212bec85e70da5acb0ce5\",{\"status\":1,\"deployment_id\":\"65c212bec85e70da5acb0ce5\",\"item_id\":\"65c20ff895b4ab3558ab9d1d\",\"baseItem_id\":\"6455f187dffb983716b8e746\",\"isAddon\":false,\"addOnAsNormalItem\":false,\"tenant_id\":\"640ad6b9d812f9e96dc11e94\",\"socketUpdate\":true,\"brand_id\":\"6455f0",
+      "timestamp": 12692,
+      "stepName": "/login"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save659561f9721b89ff658f6909\",{\"items\":[{\"id\":\"6455f188960cbc387b5f555f\",\"quantity\":1,\"rate\":\"4.5\",\"addOns\":[],\"mapComboItems\":[],\"comment\":\"\",\"name\":\"Mirinda Citrus\"},{\"id\":\"6455f188960cbc387b5f5558\",\"quantity\":1,\"rate\":\"2\",\"addOns\":[],\"mapComboItems\":[],\"comment\":\"\",\"name\":\"Garlic ",
+      "timestamp": 12896,
+      "stepName": "/login"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save663a5609f87eb1b25e30a5d7\",{\"items\":[{\"id\":\"6455f187dffb983716b8e746\",\"quantity\":1,\"rate\":\"22\",\"addOns\":[],\"mapComboItems\":[],\"comment\":\"\",\"name\":\"Albaik 4 Piece Spicy Chicken Meal\"},{\"id\":\"6455f187dffb983716b8e74f\",\"quantity\":1,\"rate\":\"30.5\",\"addOns\":[],\"mapComboItems\":[],\"commen",
+      "timestamp": 12897,
+      "stepName": "/login"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"EntpSync_62fb022a7cfdb4806790f0c6\",{\"level\":\"brand\",\"data\":{\"_id\":\"62fb022a7cfdb4806790f0c6\"},\"event\":\"update\"}]",
+      "timestamp": 12897,
+      "stepName": "/login"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"StockSync_5a845eb65f0575a6040cbaca\",{\"level\":\"deployment\",\"data\":{\"_id\":\"5b5f153e76eeb7b7334c35d9\",\"tenant_id\":\"5a845eb65f0575a6040cbaca\",\"name\":\"CC PMC Bangalore\",\"stockStatus\":\"available\",\"stockSyncDetails\":{\"status\":\"published\",\"lastChangeset\":\"69aae1561551ec34bb1b778f\",\"lastSync\":\"2026-03-06",
+      "timestamp": 13181,
+      "stepName": "/login"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save663a5895fef5b2311da826ba\",{\"items\":[{\"id\":\"100105\",\"quantity\":2},{\"id\":\"111101\",\"quantity\":3},{\"id\":\"111102\",\"quantity\":3},{\"id\":\"144402\",\"quantity\":5},{\"id\":\"155502\",\"quantity\":4},{\"id\":\"155101\",\"quantity\":1}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_f",
+      "timestamp": 13182,
+      "stepName": "/login"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=-YLjL3v3UXI8dqtJJwJI",
+      "direction": "received",
+      "payload": "42[\"autoSettle_save65844c71d2b483d62e8e2cec\",{\"_id\":\"69aae2eb8daa8e34aee74769\",\"order_id\":\"P62141643\",\"order_source\":{\"name\":\"Baik-Delivery\",\"id\":\"HkUm96BFj\"},\"payment_mode\":\"Baik-Delivery\",\"deployment_id\":\"65844c71d2b483d62e8e2cec\",\"autoSettleOrder\":true,\"bill_ng_id\":\"63441989-be6d-a932-bccc-a59218",
+      "timestamp": 13182,
+      "stepName": "/login"
+    }
+  ],
+  "localStorageData": {
+    "before": {
+      "ls.selectedLanguage": "{\"_id\":\"5f6d9034ce627e7111159001\",\"name\":\"Eng\",\"code\":\"en\",\"timestamp\":1753789840151}",
+      "test-application-browser-tab": "{\"guid\":\"a24996ee-e6db-4875-b76f-f798da1832a4\",\"timestamp\":1772806880140}",
+      "ls.whatsNew": "2018-09-30T18:30:00.000Z",
+      "ls.availableLanguages": "[{\"_id\":\"5e0f204c46b0311d8b162add\",\"name\":\"ไทย\",\"code\":\"th\",\"timestamp\":1710402933125},{\"_id\":\"5e0f22cc46b0311d8b162ae5\",\"name\":\"Turkçe\",\"code\":\"tr\",\"timestamp\":1601379573714},{\"_id\":\"5e17494722cffc684fc5d319\",\"name\":\"Ger\",\"code\":\"ger\",\"timestamp\":1666157810959},{\"_id\":\"5f6d900dce627e7111159000\",\"name\":\"Español\",\"code\":\"es\",\"timestamp\":1666254734619},{\"_id\":\"5f6d9034ce627e7111159001\",\"name\":\"Eng\",\"code\":\"en\",\"timestamp\":1753789840151},{\"_id\":\"5f97f9b257eef80778084c71\",\"name\":\"Eng\",\"code\":\"en\",\"t",
+      "debug": "undefined"
+    },
+    "after": {},
+    "diffs": [
+      {
+        "key": "ls.selectedLanguage",
+        "status": "removed",
+        "before": "{\"_id\":\"5f6d9034ce627e7111159001\",\"name\":\"Eng\",\"code\":\"en\",\"timestamp\":1753789840151}"
+      },
+      {
+        "key": "test-application-browser-tab",
+        "status": "removed",
+        "before": "{\"guid\":\"a24996ee-e6db-4875-b76f-f798da1832a4\",\"timestamp\":1772806880140}"
+      },
+      {
+        "key": "ls.whatsNew",
+        "status": "removed",
+        "before": "2018-09-30T18:30:00.000Z"
+      },
+      {
+        "key": "ls.availableLanguages",
+        "status": "removed",
+        "before": "[{\"_id\":\"5e0f204c46b0311d8b162add\",\"name\":\"ไทย\",\"code\":\"th\",\"timestamp\":1710402933125},{\"_id\":\"5e0f22cc46b0311d8b162ae5\",\"name\":\"Turkçe\",\"code\":\"tr\",\"timestamp\":1601379573714},{\"_id\":\"5e17494722cffc684fc5d319\",\"name\":\"Ger\",\"code\":\"ger\",\"timestamp\":1666157810959},{\"_id\":\"5f6d900dce627e7111159000\",\"na"
+      },
+      {
+        "key": "debug",
+        "status": "removed",
+        "before": "undefined"
+      }
+    ]
+  },
+  "indexedDB": null
+}

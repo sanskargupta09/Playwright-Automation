@@ -1,0 +1,676 @@
+{
+  "machineId": "SANKSAR",
+  "testerName": "SANSKAR",
+  "platform": "win32",
+  "timestamp": 1772801894943,
+  "trend": {
+    "timestamp": "2026-03-06T12:58:14.911Z",
+    "healthScore": 89,
+    "avgDuration": 320,
+    "p95": 1052,
+    "p99": 3373,
+    "totalRequests": 214,
+    "failed": 10,
+    "slowCalls": 11,
+    "totalSizeBytes": 9072849,
+    "throughput": 1.63,
+    "successRate": 95.3,
+    "jsErrors": 0,
+    "consoleErrors": 38,
+    "networkFailures": 12,
+    "redundantCalls": 2,
+    "billsPassed": 2,
+    "billsFailed": 0,
+    "authVulnerabilities": 0,
+    "regressions": []
+  },
+  "endpointStats": [
+    {
+      "method": "POST",
+      "path": "/api/deploymentitems/getDeploymentItemsPageWise",
+      "count": 2,
+      "avg": 4236,
+      "p95": 5099,
+      "failures": 0,
+      "totalSize": 1752057,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/getAllUniversalUser",
+      "count": 2,
+      "avg": 3716,
+      "p95": 7319,
+      "failures": 0,
+      "totalSize": 2,
+      "redundantCount": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/unsettledAmount",
+      "count": 1,
+      "avg": 1504,
+      "p95": 1504,
+      "failures": 0,
+      "totalSize": 188,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/tabs/getTenantTabs",
+      "count": 1,
+      "avg": 1226,
+      "p95": 1226,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/deployments/getDeploymentInfoForFindBill",
+      "count": 1,
+      "avg": 1220,
+      "p95": 1220,
+      "failures": 0,
+      "totalSize": 606547,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/onlineorders",
+      "count": 1,
+      "avg": 964,
+      "p95": 964,
+      "failures": 0,
+      "totalSize": 2966,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/getUserIds",
+      "count": 1,
+      "avg": 732,
+      "p95": 732,
+      "failures": 0,
+      "totalSize": 14596,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/locations",
+      "count": 2,
+      "avg": 653,
+      "p95": 766,
+      "failures": 0,
+      "totalSize": 536,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/predefinedDiscounts/getPredefinedDiscountByDeployment",
+      "count": 2,
+      "avg": 652,
+      "p95": 765,
+      "failures": 0,
+      "totalSize": 354,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/deployments/getCustomTip",
+      "count": 2,
+      "avg": 646,
+      "p95": 755,
+      "failures": 0,
+      "totalSize": 970,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/defineBarcode/getDefineBarcodeByDeployment",
+      "count": 2,
+      "avg": 645,
+      "p95": 766,
+      "failures": 0,
+      "totalSize": 310,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/deployments/getMultiCurrency",
+      "count": 2,
+      "avg": 641,
+      "p95": 759,
+      "failures": 0,
+      "totalSize": 4,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/predefinedComments/getPredefinedCommentByDeployment",
+      "count": 2,
+      "avg": 640,
+      "p95": 757,
+      "failures": 0,
+      "totalSize": 5858,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/onlineOrderSettings/633e7c8f3e3dcb9d666fd800",
+      "count": 2,
+      "avg": 635,
+      "p95": 748,
+      "failures": 0,
+      "totalSize": 1324,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/tabs/tabPartners",
+      "count": 2,
+      "avg": 634,
+      "p95": 750,
+      "failures": 0,
+      "totalSize": 2464,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/charges",
+      "count": 2,
+      "avg": 629,
+      "p95": 741,
+      "failures": 0,
+      "totalSize": 1346,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/complementaryHead",
+      "count": 2,
+      "avg": 626,
+      "p95": 735,
+      "failures": 0,
+      "totalSize": 4,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/stations/master",
+      "count": 2,
+      "avg": 623,
+      "p95": 742,
+      "failures": 0,
+      "totalSize": 826,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/deployments/getInstanceStationsPrintNew",
+      "count": 2,
+      "avg": 619,
+      "p95": 737,
+      "failures": 0,
+      "totalSize": 8198,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/deployments/getInstancePrint",
+      "count": 2,
+      "avg": 614,
+      "p95": 724,
+      "failures": 0,
+      "totalSize": 1022,
+      "redundantCount": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/bills/updateBillSet",
+      "count": 1,
+      "avg": 569,
+      "p95": 569,
+      "failures": 0,
+      "totalSize": 24,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/languages/getTranslation",
+      "count": 3,
+      "avg": 546,
+      "p95": 1053,
+      "failures": 0,
+      "totalSize": 283034,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "count": 4,
+      "avg": 505,
+      "p95": 1117,
+      "failures": 4,
+      "totalSize": 128,
+      "redundantCount": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/notifications/createNMessage",
+      "count": 1,
+      "avg": 467,
+      "p95": 467,
+      "failures": 0,
+      "totalSize": 2,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/bills/getTinyURL",
+      "count": 3,
+      "avg": 417,
+      "p95": 901,
+      "failures": 0,
+      "totalSize": 84,
+      "redundantCount": 0
+    }
+  ],
+  "failedCalls": [
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "status": 403,
+      "duration": 334,
+      "stepName": "/login",
+      "requestPayload": null,
+      "responsePayload": "\"Bot not published on this site\""
+    },
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "status": 403,
+      "duration": 309,
+      "stepName": "Select Instance",
+      "requestPayload": null,
+      "responsePayload": "\"Bot not published on this site\""
+    },
+    {
+      "method": "GET",
+      "path": "/api/agg/entp/highest_selling_items_billing",
+      "status": 402,
+      "duration": 58,
+      "stepName": "Select Instance",
+      "requestPayload": null,
+      "responsePayload": "Invalid query string parameters"
+    },
+    {
+      "method": "POST",
+      "path": "/rwLogs",
+      "status": 404,
+      "duration": 148,
+      "stepName": "/billing",
+      "requestPayload": "{\"user\":{\"username\":\"posistentp_sanskar2500\",\"email\":\"1d7b@a2b2da2a.com\",\"role\":\"user\",\"tenant_id\":\"5a420029d2325a6166db5207\",\"deployment_id\":\"633e7c8f3e3dcb9d666fd800\"},\"fromUrl\":\"/login\",\"toUrl\":\"/billing\",\"fromRoutePattern\":\"/login?redirect&module&operation&identifier\",\"toRoutePattern\":\"/billing\"",
+      "responsePayload": "{\"success\":false,\"message\":\"Route not found\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/synckots/getByBillId",
+      "status": 404,
+      "duration": 67,
+      "stepName": "Navigate to Table Tab",
+      "requestPayload": null,
+      "responsePayload": "Not Found"
+    },
+    {
+      "method": "GET",
+      "path": "/api/synckots/getByBillId",
+      "status": 404,
+      "duration": 25,
+      "stepName": "Fire Selected Items",
+      "requestPayload": null,
+      "responsePayload": "Not Found"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "status": 403,
+      "duration": 1117,
+      "stepName": "/findbill",
+      "requestPayload": null,
+      "responsePayload": "\"Bot not published on this site\""
+    },
+    {
+      "method": "POST",
+      "path": "/rwLogs",
+      "status": 404,
+      "duration": 103,
+      "stepName": "/findbill",
+      "requestPayload": "{\"user\":{\"username\":\"posistentp_sanskar2500\",\"email\":\"1d7b@a2b2da2a.com\",\"role\":\"user\",\"tenant_id\":\"5a420029d2325a6166db5207\",\"deployment_id\":\"633e7c8f3e3dcb9d666fd800\"},\"fromUrl\":null,\"toUrl\":\"/findbill\",\"fromRoutePattern\":\"\",\"toRoutePattern\":\"/findbill\",\"fromState\":\"\",\"toState\":\"findBill\"}",
+      "responsePayload": "{\"success\":false,\"message\":\"Route not found\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "status": 403,
+      "duration": 258,
+      "stepName": "/billing",
+      "requestPayload": null,
+      "responsePayload": "\"Bot not published on this site\""
+    },
+    {
+      "method": "POST",
+      "path": "/rwLogs",
+      "status": 404,
+      "duration": 100,
+      "stepName": "/billing",
+      "requestPayload": "{\"user\":{\"username\":\"posistentp_sanskar2500\",\"email\":\"1d7b@a2b2da2a.com\",\"role\":\"user\",\"tenant_id\":\"5a420029d2325a6166db5207\",\"deployment_id\":\"633e7c8f3e3dcb9d666fd800\"},\"fromUrl\":null,\"toUrl\":\"/billing\",\"fromRoutePattern\":\"\",\"toRoutePattern\":\"/billing\",\"fromState\":\"\",\"toState\":\"billing\"}",
+      "responsePayload": "{\"success\":false,\"message\":\"Route not found\"}"
+    }
+  ],
+  "slowCalls": [
+    {
+      "method": "GET",
+      "path": "/api/users/getAllUniversalUser",
+      "duration": 7319,
+      "status": 200,
+      "stepName": "Select Instance"
+    },
+    {
+      "method": "POST",
+      "path": "/api/deploymentitems/getDeploymentItemsPageWise",
+      "duration": 5099,
+      "status": 200,
+      "stepName": "Select Instance"
+    },
+    {
+      "method": "POST",
+      "path": "/api/deploymentitems/getDeploymentItemsPageWise",
+      "duration": 3373,
+      "status": 200,
+      "stepName": "Select Instance"
+    },
+    {
+      "method": "POST",
+      "path": "/api/unsettledAmount",
+      "duration": 1504,
+      "status": 200,
+      "stepName": "Select Take Away"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "duration": 1252,
+      "status": 200,
+      "stepName": "/findbill"
+    },
+    {
+      "method": "GET",
+      "path": "/api/synckots/getOnlineBills",
+      "duration": 1243,
+      "status": 200,
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/api/tabs/getTenantTabs",
+      "duration": 1226,
+      "status": 200,
+      "stepName": "/findbill"
+    },
+    {
+      "method": "GET",
+      "path": "/api/deployments/getDeploymentInfoForFindBill",
+      "duration": 1220,
+      "status": 200,
+      "stepName": "/findbill"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "duration": 1117,
+      "status": 403,
+      "stepName": "/findbill"
+    },
+    {
+      "method": "GET",
+      "path": "/api/languages/getTranslation",
+      "duration": 1053,
+      "status": 200,
+      "stepName": "/findbill"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "duration": 1052,
+      "status": 200,
+      "stepName": "/findbill"
+    },
+    {
+      "method": "GET",
+      "path": "/api/onlineorders",
+      "duration": 964,
+      "status": 200,
+      "stepName": "Sync Bill"
+    },
+    {
+      "method": "GET",
+      "path": "/api/bills/getTinyURL",
+      "duration": 901,
+      "status": 200,
+      "stepName": "Sync Bill"
+    },
+    {
+      "method": "GET",
+      "path": "/api/defineBarcode/getDefineBarcodeByDeployment",
+      "duration": 766,
+      "status": 200,
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/api/locations",
+      "duration": 766,
+      "status": 200,
+      "stepName": "/billing"
+    }
+  ],
+  "vulnerableApis": [],
+  "jsErrorsList": [],
+  "networkFailuresList": [
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "Select Instance"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "Add Items to Order"
+    },
+    {
+      "method": "POST",
+      "path": "/api/printer",
+      "errorText": "net::ERR_CONNECTION_REFUSED",
+      "stepName": "Navigate to Table Tab"
+    },
+    {
+      "method": "POST",
+      "path": "/api/printer",
+      "errorText": "net::ERR_CONNECTION_REFUSED",
+      "stepName": "Navigate to Table Tab"
+    },
+    {
+      "method": "POST",
+      "path": "/api/printer",
+      "errorText": "net::ERR_CONNECTION_REFUSED",
+      "stepName": "Navigate to Table Tab"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "Open Empty Table"
+    },
+    {
+      "method": "POST",
+      "path": "/api/printer",
+      "errorText": "net::ERR_CONNECTION_REFUSED",
+      "stepName": "Fire Selected Items"
+    },
+    {
+      "method": "POST",
+      "path": "/api/printer",
+      "errorText": "net::ERR_CONNECTION_REFUSED",
+      "stepName": "Fire Selected Items"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "Re-open Table 1000"
+    },
+    {
+      "method": "POST",
+      "path": "/api/printer",
+      "errorText": "net::ERR_CONNECTION_REFUSED",
+      "stepName": "Sync Bill"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_ABORTED",
+      "stepName": "Navigate to Find Bill"
+    },
+    {
+      "method": "GET",
+      "path": "/api/bills/getTinyURL",
+      "errorText": "net::ERR_ABORTED",
+      "stepName": "Return to Billing"
+    }
+  ],
+  "pageBreakdown": [
+    {
+      "name": "/billing",
+      "calls": 79,
+      "avg": 313,
+      "p95": 765,
+      "failed": 3,
+      "redundant": 0
+    },
+    {
+      "name": "Select Instance",
+      "calls": 39,
+      "avg": 563,
+      "p95": 5099,
+      "failed": 2,
+      "redundant": 2
+    },
+    {
+      "name": "/findbill",
+      "calls": 24,
+      "avg": 402,
+      "p95": 1226,
+      "failed": 2,
+      "redundant": 0
+    },
+    {
+      "name": "Sync Bill",
+      "calls": 10,
+      "avg": 274,
+      "p95": 964,
+      "failed": 0,
+      "redundant": 0
+    },
+    {
+      "name": "Select Take Away",
+      "calls": 5,
+      "avg": 367,
+      "p95": 1504,
+      "failed": 0,
+      "redundant": 0
+    },
+    {
+      "name": "/login",
+      "calls": 5,
+      "avg": 334,
+      "p95": 514,
+      "failed": 1,
+      "redundant": 0
+    },
+    {
+      "name": "Load Bills and Void",
+      "calls": 9,
+      "avg": 173,
+      "p95": 569,
+      "failed": 0,
+      "redundant": 0
+    },
+    {
+      "name": "/",
+      "calls": 8,
+      "avg": 161,
+      "p95": 487,
+      "failed": 0,
+      "redundant": 0
+    },
+    {
+      "name": "Navigate to Table Tab",
+      "calls": 15,
+      "avg": 68,
+      "p95": 343,
+      "failed": 1,
+      "redundant": 0
+    },
+    {
+      "name": "Apply Offers",
+      "calls": 2,
+      "avg": 327,
+      "p95": 467,
+      "failed": 0,
+      "redundant": 0
+    },
+    {
+      "name": "Re-open Table 1000",
+      "calls": 6,
+      "avg": 96,
+      "p95": 331,
+      "failed": 0,
+      "redundant": 0
+    },
+    {
+      "name": "Fire Selected Items",
+      "calls": 7,
+      "avg": 72,
+      "p95": 155,
+      "failed": 1,
+      "redundant": 0
+    },
+    {
+      "name": "Add Items to Table Order",
+      "calls": 3,
+      "avg": 73,
+      "p95": 120,
+      "failed": 0,
+      "redundant": 0
+    },
+    {
+      "name": "Print Bill & Settle with Card",
+      "calls": 1,
+      "avg": 12,
+      "p95": 12,
+      "failed": 0,
+      "redundant": 0
+    },
+    {
+      "name": "Print Bill & Settle (Takeaway Cash)",
+      "calls": 1,
+      "avg": 2,
+      "p95": 2,
+      "failed": 0,
+      "redundant": 0
+    }
+  ]
+}
