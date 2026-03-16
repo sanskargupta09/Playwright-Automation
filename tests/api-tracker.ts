@@ -161,6 +161,7 @@ export interface ApiTracker {
   capturedReceipts: string[];
   capturedKots: string[];
   capturedMasterKots: string[];
+  capturedBillPayloads: Array<{ path: string; payload: string; timestamp: number }>;
   getCurrentStep: () => string;
   setCurrentStep: (name: string) => void;
 }
@@ -213,6 +214,7 @@ export function createApiTracker(page: Page, testStartTime: number): ApiTracker 
   const capturedReceipts: string[] = [];
   const capturedKots: string[] = [];
   const capturedMasterKots: string[] = [];
+  const capturedBillPayloads: Array<{ path: string; payload: string; timestamp: number }> = [];
 
   let currentStep = '/';
 
@@ -226,8 +228,59 @@ export function createApiTracker(page: Page, testStartTime: number): ApiTracker 
     }
   });
 
-  // ── Console: split errors/warnings from receipts ──
-  page.on('console', (msg) => {
+  // ── Shared print classifier — used by console, request, and response handlers ──
+  const classifyAndCapturePrint = (printData: string, source: string) => {
+    if (printData.length < 50) return;
+    // Strip HTML tags for text-based matching
+    const cleanText = printData.replace(/<[^>]+>/g, ' ');
+
+    // Bill detection: payment/invoice/total patterns
+    const isBill = /bill\s*no[.:]|invoice\s*(?:no\.?|:)|total\s*invoice\s*value|payment\s*detail|sub\s*total|PAY\s*:|net\s*amount|total\s*amount|SubTotal|grand\s*total|payable\s*amount/i.test(cleanText) &&
+      // Require at least a total or amount pattern alongside the bill identifier
+      /total|amount|subtotal|pay\b/i.test(cleanText);
+
+    // Master KOT: require "MASTER KOT" as a title/heading, not just any mention
+    // Check both raw HTML (in headings/bold) and clean text (at start of line or standalone)
+    const isMasterKot = !isBill && (
+      // "MASTER KOT" directly inside any HTML tag (div, p, span, headings, bold, etc.)
+      /<(?:h[1-6]|b|strong|th|td|div|p|span)[^>]*>\s*master\s*kot\b/i.test(printData) ||
+      // At start of line in clean text (after stripping HTML)
+      /^\s*master\s*kot\b/im.test(cleanText) ||
+      // After a separator line (===, ---)
+      /[-=]{3,}\s*\n\s*master\s*kot\b/im.test(cleanText) ||
+      // Bold or centered "MASTER KOT" in HTML
+      /(?:text-align:\s*center|font-weight:\s*bold)[^>]*>[\s\S]{0,20}master\s*kot/i.test(printData) ||
+      // "MASTER KOT" as direct text content between HTML tags: >MASTER KOT<
+      (/<[^>]+>/.test(printData) && />\s*master\s+kot\s*</i.test(printData))
+    );
+
+    // Normal KOT: has kot-related keywords but is NOT a bill or master KOT
+    const isKot = !isBill && !isMasterKot && (
+      /kot\s*(number|no)[.:]?/i.test(cleanText) ||
+      /bill\s*number/i.test(cleanText) ||
+      /\bkot\b/i.test(cleanText) ||
+      // Item list pattern: "Qty  Item" header or numbered items with names
+      (/qty\s+item|item\s+qty/i.test(cleanText) && cleanText.length > 80)
+    );
+
+    const printType = isBill ? 'BILL' : isMasterKot ? 'MASTER-KOT' : isKot ? 'KOT' : 'UNKNOWN';
+    console.log(`  🖨️ Print classified: ${printType} (${printData.length} chars) from ${source}`);
+
+    if (isBill) {
+      capturedReceipts.push(printData);
+    } else if (isMasterKot) {
+      capturedMasterKots.push(printData);
+    } else if (isKot) {
+      capturedKots.push(printData);
+    } else if (/qty\s+item|item\s+qty/i.test(cleanText) && cleanText.length > 80) {
+      // Fallback: UNKNOWN print with item-list header → treat as KOT
+      capturedKots.push(printData);
+      console.log(`  🖨️ ↳ Reclassified UNKNOWN → KOT (has item list)`);
+    }
+  };
+
+  // ── Console: split errors/warnings, capture receipts/KOTs/bills ──
+  page.on('console', async (msg) => {
     const text = msg.text();
     const type = msg.type();
     if (type === 'error') {
@@ -235,21 +288,81 @@ export function createApiTracker(page: Page, testStartTime: number): ApiTracker 
     } else if (type === 'warning') {
       consoleWarnings.push(`[${new Date().toLocaleTimeString()}] ${text}`);
     }
-    // Broadened receipt detection: catch various POS receipt formats
-    const isReceiptLike =
-      // Original strict patterns
-      (text.includes('Total Amount:') && text.includes('Product Value:')) ||
-      (text.includes('Invoice No.:') && text.includes('Item') && text.includes('Qty')) ||
-      // Broader patterns for different POS receipt log formats
-      (text.includes('Invoice No') && (text.includes('Total') || text.includes('Amount'))) ||
-      (text.includes('Bill No') && (text.includes('Total') || text.includes('Amount'))) ||
-      (/invoice\s*(no\.?|number)/i.test(text) && /total/i.test(text)) ||
-      (/receipt/i.test(text) && /total\s*(amount)?/i.test(text) && text.length > 100) ||
-      // Receipt-like content with line separators and monetary values (₹ or Rs)
-      ((text.includes('─') || text.includes('═') || text.includes('====')) &&
-        (/₹|Rs\.?\s*\d|total/i.test(text)) && text.length > 80);
-    if (isReceiptLike) {
-      capturedReceipts.push(text);
+
+    // Skip short messages and our own logging
+    if (text.length < 50 || text.startsWith('  🖨️') || text.startsWith('  💰') || text.startsWith('  🧾')) return;
+
+    // 1. Check for bill JSON data in console (POS may log bill payloads)
+    if (text.length > 100 && /billData|"_kots"|billNumber|aggregation/i.test(text)) {
+      try {
+        // Try parsing as JSON directly
+        const parsed = JSON.parse(text);
+        if (parsed && (parsed.billData || parsed._kots || parsed.billNumber)) {
+          capturedBillPayloads.push({ path: 'console', payload: text, timestamp: Date.now() - testStartTime });
+          console.log(`  💰 Console bill payload captured (${text.length} chars)`);
+        }
+      } catch {
+        // Try extracting JSON from the console text (e.g., "billUpdate: {...}")
+        const jsonMatch = text.match(/\{[\s\S]*"(?:billData|_kots|billNumber)"[\s\S]*\}/);
+        if (jsonMatch) {
+          try {
+            JSON.parse(jsonMatch[0]); // validate it's valid JSON
+            capturedBillPayloads.push({ path: 'console', payload: jsonMatch[0], timestamp: Date.now() - testStartTime });
+            console.log(`  💰 Console bill payload extracted (${jsonMatch[0].length} chars)`);
+          } catch { /* not valid JSON */ }
+        }
+      }
+    }
+
+    // 2. Check for KOT-related structured console messages (POS logs kot objects)
+    // When POS logs objects like {type: "MASTER KOT", dataSend: <HTML>}, extract the actual print data from args
+    if (/(?:type:\s*(?:MASTER\s+)?KOT|dataSend|checkAndPrint.*[Kk]ot|Master.*Print.*For.*[Kk]ot)/i.test(text) && !/<[^>]+>/.test(text)) {
+      // This is a POS debug/log message, not actual print data — try extracting from args
+      try {
+        const args = msg.args();
+        for (const arg of args) {
+          try {
+            const val = await arg.jsonValue();
+            if (typeof val === 'object' && val !== null) {
+              // Look for print HTML in common properties
+              const candidates = [val.dataSend, val.printData, val.data, val.html, val.content, val.receiptHtml];
+              for (const c of candidates) {
+                if (typeof c === 'string' && c.length > 50) {
+                  classifyAndCapturePrint(c, 'console (kot-arg)');
+                  break;
+                }
+                // dataSend could be a nested object with its own data/html property
+                if (typeof c === 'object' && c !== null) {
+                  const nested = c.data || c.html || c.content || c.printData;
+                  if (typeof nested === 'string' && nested.length > 50) {
+                    classifyAndCapturePrint(nested, 'console (kot-arg-nested)');
+                    break;
+                  }
+                }
+              }
+            }
+          } catch { /* arg not serializable or page navigated */ }
+        }
+      } catch { /* args not available */ }
+      return; // Don't process the text representation of debug messages as print data
+    }
+
+    // 3. Check for print-like content (HTML or text receipts/KOTs)
+    if (text.length > 80) {
+      const hasHtml = /<[^>]+>/.test(text);
+      const hasPrintIndicators = /bill\s*no|invoice|total\s*amount|payment\s*detail|\bkot\b|master\s*kot|subtotal|sub\s*total/i.test(text);
+      const hasReceiptStructure =
+        (text.includes('─') || text.includes('═') || text.includes('====') || /^-{3,}/m.test(text)) &&
+        (/₹|Rs\.?\s*\d|total|amount/i.test(text));
+
+      if (hasHtml && hasPrintIndicators) {
+        classifyAndCapturePrint(text, 'console (HTML)');
+      } else if (hasReceiptStructure) {
+        classifyAndCapturePrint(text, 'console (text)');
+      } else if (hasPrintIndicators && text.length > 150) {
+        // Longer console message with bill/KOT keywords — likely a print
+        classifyAndCapturePrint(text, 'console');
+      }
     }
   });
 
@@ -264,25 +377,97 @@ export function createApiTracker(page: Page, testStartTime: number): ApiTracker 
   });
 
   // ── WebSocket frame tracking ──
+  // Socket.IO message format: "42["eventName", {data}]" where 42 = MESSAGE type
+  const parseSocketIOBillData = (raw: string, direction: string) => {
+    try {
+      // Socket.IO message frames start with "42" (message type)
+      if (!raw.startsWith('42')) return;
+      const jsonPart = raw.substring(2);
+      const parsed = JSON.parse(jsonPart);
+      if (!Array.isArray(parsed) || parsed.length < 2) return;
+      const eventName = parsed[0];
+      const data = parsed[1];
+      if (typeof data !== 'object' || !data) return;
+
+      // Check if this WS frame contains bill data
+      const hasBillData = data.billData || data._kots || data.billNumber ||
+        (data.aggregation && data.aggregation.totalAmount) ||
+        (typeof data === 'object' && JSON.stringify(data).includes('"billData"'));
+      if (hasBillData) {
+        const fullPayload = JSON.stringify(data);
+        capturedBillPayloads.push({ path: `ws:${eventName}`, payload: fullPayload, timestamp: Date.now() - testStartTime });
+        console.log(`  💰 WS bill payload captured: event="${eventName}" (${direction}, ${fullPayload.length} chars)`);
+      }
+
+      // Check nested: data might wrap billData inside a property
+      for (const key of Object.keys(data)) {
+        const val = data[key];
+        if (typeof val === 'object' && val && (val.billData || val._kots || val.aggregation)) {
+          const fullPayload = JSON.stringify(val);
+          capturedBillPayloads.push({ path: `ws:${eventName}/${key}`, payload: fullPayload, timestamp: Date.now() - testStartTime });
+          console.log(`  💰 WS nested bill payload: event="${eventName}/${key}" (${direction}, ${fullPayload.length} chars)`);
+        }
+      }
+    } catch { /* not parseable Socket.IO frame */ }
+  };
+
   page.on('websocket', (ws) => {
     ws.on('framesent', (frame) => {
+      const raw = String(frame.payload);
       wsMessages.push({
         url: ws.url(),
         direction: 'sent',
-        payload: String(frame.payload).substring(0, 500),
+        payload: raw.substring(0, 500),
         timestamp: Date.now() - testStartTime,
         stepName: currentStep,
       });
+      parseSocketIOBillData(raw, 'sent');
     });
     ws.on('framereceived', (frame) => {
+      const raw = String(frame.payload);
       wsMessages.push({
         url: ws.url(),
         direction: 'received',
-        payload: String(frame.payload).substring(0, 500),
+        payload: raw.substring(0, 500),
         timestamp: Date.now() - testStartTime,
         stepName: currentStep,
       });
+      parseSocketIOBillData(raw, 'received');
     });
+  });
+
+  // ── Helper to extract print data from JSON payload (printer API or any POST) ──
+  const extractPrintFromJson = (jsonStr: string, source: string) => {
+    try {
+      const parsed = JSON.parse(jsonStr);
+      const candidates = [parsed.data, parsed.printData, parsed.content, parsed.body, parsed.html, parsed.receiptHtml, parsed.printHtml, parsed.template];
+      for (const c of candidates) {
+        if (typeof c === 'string' && c.length > 50) {
+          classifyAndCapturePrint(c, source);
+          return true;
+        }
+      }
+    } catch { /* not JSON */ }
+    return false;
+  };
+
+  // ── Capture prints at REQUEST time (before response) ──
+  // The POS sends print data to a local printer service (e.g., localhost:65505/api/printer)
+  // These requests may fail (CORS/connection) and never reach the response handler,
+  // so we capture the print data from the request body directly.
+  page.on('request', (req) => {
+    if (req.method() !== 'POST') return;
+    const url = req.url();
+    const postData = req.postData();
+    if (!postData || postData.length < 50) return;
+
+    // Match printer service endpoints: localhost with high port, or any /printer or /print path
+    const isPrinterUrl = /localhost:\d{4,5}.*\/(?:api\/)?printer/i.test(url) ||
+      /\/api\/printer|\/printer\b/i.test(url);
+
+    if (isPrinterUrl) {
+      extractPrintFromJson(postData, `printer-req:${url.substring(url.lastIndexOf('/'))}`);
+    }
   });
 
   // ── Request start timing ──
@@ -347,17 +532,18 @@ export function createApiTracker(page: Page, testStartTime: number): ApiTracker 
     const status = response.status();
     const failed = status >= 400;
 
+    const parsedUrl = new URL(url);
+    const apiPath = parsedUrl.pathname;
+
     try {
-      if (failed) {
+      const isBillOrPrinterApi = /billUpdate|bill.*update|order.*update|settle|printer|print\b/i.test(apiPath);
+      if (failed || isBillOrPrinterApi) {
         const text = await response.text();
-        responsePayload = text.substring(0, 2000);
+        responsePayload = text.substring(0, 4000);
       }
       const body = await response.body();
       size = body.length;
     } catch { size = 0; }
-
-    const parsedUrl = new URL(url);
-    const apiPath = parsedUrl.pathname;
 
     const headers = response.headers();
     const securityHeaders: Record<string, string> = {};
@@ -396,31 +582,51 @@ export function createApiTracker(page: Page, testStartTime: number): ApiTracker 
     };
     apiTimeline.push(entry);
 
-    // ── Capture prints from printer API ──
-    // POST /api/printer sends print data in the payload's `data` field
-    // 3 types: normal KOT, master KOT, and bill receipt
-    if (startInfo.method === 'POST' && /\/api\/printer/i.test(apiPath) && startInfo.postData) {
+    // ── Capture prints from printer API (using shared classifier) ──
+    if (startInfo.method === 'POST' && startInfo.postData) {
       try {
-        const printerPayload = JSON.parse(startInfo.postData);
-        const printData: string = printerPayload.data || '';
-        if (printData.length > 50) {
-          // Classify: bill has payment/total info, master KOT has "MASTER KOT" header
-          const isBill = /bill\s*no[.:]|total\s*invoice\s*value|payment\s*detail|sub\s*total|PAY\s*:/i.test(printData);
-          const isMasterKot = /master\s*kot/i.test(printData);
-          const isKot = !isBill && !isMasterKot && /kot\s*(number|no)|bill\s*number/i.test(printData);
-
-          const printType = isBill ? 'BILL' : isMasterKot ? 'MASTER-KOT' : isKot ? 'KOT' : 'UNKNOWN';
-          console.log(`  🖨️ Printer API captured: ${printType} (${printData.length} chars)`);
-
-          if (isBill) {
-            capturedReceipts.push(printData);
-          } else if (isMasterKot) {
-            capturedMasterKots.push(printData);
-          } else if (isKot) {
-            capturedKots.push(printData);
+        // Method 1: Dedicated printer endpoints
+        if (/\/printer|\/print\b|\/api\/printer/i.test(apiPath)) {
+          extractPrintFromJson(startInfo.postData, apiPath);
+        }
+        // Method 2: Any POST body containing HTML with receipt/KOT-like content
+        if (startInfo.postData.length > 200) {
+          const raw = startInfo.postData;
+          const hasPrintHtml = /<[^>]+>/.test(raw) && (/bill\s*no|total\s*amount|invoice|payment\s*detail|kot\b|master\s*kot/i.test(raw));
+          if (hasPrintHtml) {
+            if (!extractPrintFromJson(raw, `${apiPath} (json field)`)) {
+              if (/<[^>]+>/.test(raw) && raw.length > 100) {
+                classifyAndCapturePrint(raw, `${apiPath} (raw body)`);
+              }
+            }
           }
         }
       } catch { /* not JSON or malformed — skip */ }
+    }
+
+    // ── Scan response payload for print-like content ──
+    if (responsePayload && responsePayload.length > 200) {
+      try {
+        const hasPrintContent = /<[^>]+>/.test(responsePayload) &&
+          (/bill\s*no|total\s*amount|invoice|payment\s*detail/i.test(responsePayload) ||
+           /kot\b|master\s*kot/i.test(responsePayload));
+        if (hasPrintContent) {
+          if (!extractPrintFromJson(responsePayload, `${apiPath} (response)`)) {
+            classifyAndCapturePrint(responsePayload, `${apiPath} (response raw)`);
+          }
+        }
+      } catch { /* skip */ }
+    }
+
+    // ── Capture bill payloads from any POST containing billData ──
+    // Broadened: catch bill-related data from any API path, not just billUpdate
+    if (startInfo.method === 'POST' && startInfo.postData && startInfo.postData.length > 100) {
+      try {
+        if (/billData|"_kots"|billNumber|aggregation.*totalAmount/i.test(startInfo.postData)) {
+          capturedBillPayloads.push({ path: apiPath, payload: startInfo.postData, timestamp: Date.now() - testStartTime });
+          console.log(`  💰 Bill payload captured from: ${apiPath} (${startInfo.postData.length} chars)`);
+        }
+      } catch { /* skip */ }
     }
 
     const statKey = `${startInfo.method} ${apiPath}`;
@@ -445,7 +651,7 @@ export function createApiTracker(page: Page, testStartTime: number): ApiTracker 
 
   return {
     apiTimeline, apiStats, networkFailures, jsErrors, wsMessages,
-    consoleErrors, consoleWarnings, capturedReceipts, capturedKots, capturedMasterKots,
+    consoleErrors, consoleWarnings, capturedReceipts, capturedKots, capturedMasterKots, capturedBillPayloads,
     getCurrentStep: () => currentStep,
     setCurrentStep: (name: string) => { currentStep = name; },
   };

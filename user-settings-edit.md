@@ -1,0 +1,2457 @@
+- generic [active] [ref=e1]:
+  - text: 100%
+  - generic [ref=e4]:
+    - navigation [ref=e5]:
+      - generic [ref=e6]:
+        - link [ref=e8] [cursor=pointer]:
+          - /url: /
+          - img [ref=e9]
+        - generic [ref=e10]:
+          - list [ref=e11]:
+            - listitem [ref=e12]:
+              - link " Reports" [ref=e13] [cursor=pointer]:
+                - /url: /reports
+                - generic [ref=e14]: 
+                - text: Reports
+            - text: 
+          - list [ref=e15]:
+            - listitem [ref=e16]:
+              - link "SanskarTesting" [ref=e17] [cursor=pointer]:
+                - /url: "#"
+                - text: SanskarTesting
+              - text:         
+          - list
+    - generic [ref=e20]:
+      - navigation [ref=e21]:
+        - list [ref=e24] [cursor=pointer]:
+          - generic [ref=e25]:
+            - listitem [ref=e26]:
+              - generic [ref=e27]:
+                - generic [ref=e28]: 
+                - text: Search Settings
+            - listitem [ref=e29]:
+              - generic [ref=e30]:
+                - generic [ref=e31]: 
+                - text: Deployment
+            - listitem [ref=e32]:
+              - link " Menu Management " [ref=e33]:
+                - /url: "#"
+                - generic [ref=e34]: 
+                - text: Menu Management
+                - generic: 
+            - listitem [ref=e35]:
+              - link " Billing Settings " [ref=e36]:
+                - /url: "#"
+                - generic [ref=e37]: 
+                - text: Billing Settings
+                - generic: 
+            - listitem [ref=e38]:
+              - link " Print Kds " [ref=e39]:
+                - /url: "#"
+                - generic [ref=e40]: 
+                - text: Print Kds
+                - generic: 
+            - listitem [ref=e41]:
+              - generic [ref=e42]:
+                - generic [ref=e43]: 
+                - text: User Settings
+            - listitem [ref=e44]:
+              - link " Online Order " [ref=e45]:
+                - /url: "#"
+                - generic [ref=e46]: 
+                - text: Online Order
+                - generic: 
+            - list [ref=e506]:
+              - listitem [ref=e507]: Settings
+              - listitem [ref=e508]:
+                - link "Configuration" [ref=e509]:
+                  - /url: "#"
+              - listitem [ref=e510]:
+                - link "Order Tab" [ref=e511]:
+                  - /url: "#"
+              - listitem [ref=e512]:
+                - link "Sync Settings" [ref=e513]:
+                  - /url: "#"
+              - listitem [ref=e514]:
+                - link "Zomato V2 Settings" [ref=e515]:
+                  - /url: "#"
+              - listitem [ref=e516]:
+                - link "Zomato V3 Settings" [ref=e517]:
+                  - /url: "#"
+              - listitem [ref=e518]:
+                - link "Swiggy Settings" [ref=e519]:
+                  - /url: "#"
+              - listitem [ref=e520]:
+                - link "Urban Piper Hub" [ref=e521]:
+                  - /url: "#"
+              - listitem [ref=e522]:
+                - link "Hunger Station Settings" [ref=e523]:
+                  - /url: "#"
+              - listitem [ref=e524]:
+                - link "QR Menu" [ref=e525]:
+                  - /url: "#"
+              - listitem [ref=e526]:
+                - link "Deliverect" [ref=e527]:
+                  - /url: "#"
+            - listitem [ref=e47]:
+              - generic [ref=e48]:
+                - generic [ref=e49]: 
+                - text: Other Integrations
+                - generic: 
+            - listitem [ref=e50]:
+              - generic [ref=e51]:
+                - generic [ref=e52]: 
+                - text: Prepaid Card Settings
+                - generic: 
+            - listitem [ref=e53]:
+              - generic [ref=e54]:
+                - generic [ref=e55]: 
+                - text: SMS Settings
+            - listitem [ref=e56]:
+              - generic [ref=e57]:
+                - generic [ref=e58]: 
+                - text: WhatsApp Settings
+            - listitem [ref=e59]:
+              - generic [ref=e60]:
+                - generic [ref=e61]: 
+                - text: Currency/Country Code
+            - listitem [ref=e62]:
+              - generic [ref=e63]:
+                - generic [ref=e64]: 
+                - text: Table
+            - listitem [ref=e65]:
+              - generic [ref=e66]:
+                - generic [ref=e67]: 
+                - text: Feedback Settings
+                - generic: 
+            - listitem [ref=e68]:
+              - generic [ref=e69]:
+                - generic [ref=e70]: 
+                - text: TabWise Settings
+                - generic: 
+            - listitem [ref=e71]:
+              - generic [ref=e72]:
+                - generic [ref=e73]: 
+                - text: QMS Settings
+                - generic: 
+            - listitem [ref=e74]:
+              - generic [ref=e75]:
+                - generic [ref=e76]: 
+                - text: Support
+            - listitem [ref=e77]:
+              - generic [ref=e78]:
+                - generic [ref=e79]: 
+                - text: Reporting Settings
+                - generic: 
+            - listitem [ref=e80]:
+              - generic [ref=e81]:
+                - generic [ref=e82]: 
+                - text: Instance Wise Setting
+            - listitem [ref=e83]:
+              - generic [ref=e84]:
+                - generic [ref=e85]: 
+                - text: CCP Setting
+            - listitem [ref=e86]:
+              - generic [ref=e87]:
+                - generic [ref=e88]: 
+                - text: PPS
+            - listitem [ref=e89]:
+              - generic [ref=e90]:
+                - generic [ref=e91]: 
+                - text: Tip Management
+            - listitem [ref=e92]:
+              - generic [ref=e93]:
+                - generic [ref=e94]: 
+                - text: Create Table Layout
+            - listitem [ref=e95]:
+              - generic [ref=e96]:
+                - generic [ref=e97]: 
+                - text: Zatca 2
+            - listitem [ref=e98]:
+              - generic [ref=e99]:
+                - generic [ref=e100]: 
+                - text: Zatca Invoice Push Panel
+            - listitem [ref=e101]:
+              - generic [ref=e102]:
+                - generic [ref=e103]: 
+                - text: CX Panel
+            - listitem [ref=e104]:
+              - generic [ref=e105]:
+                - generic [ref=e106]: 
+                - text: kds_screen
+            - listitem [ref=e107]:
+              - generic [ref=e108]:
+                - generic [ref=e109]: 
+                - text: kitchen_flows
+            - listitem [ref=e110]:
+              - generic [ref=e111]:
+                - generic [ref=e112]: 
+                - text: kitchen_summary
+            - listitem [ref=e113]:
+              - generic [ref=e114]:
+                - generic [ref=e115]: 
+                - text: Kitchen mirror Group
+            - listitem [ref=e116]:
+              - generic [ref=e117]:
+                - generic [ref=e118]: 
+                - text: custom_tips
+      - generic [ref=e122]:
+        - list [ref=e123]:
+          - listitem [ref=e124]:
+            - link "" [ref=e125] [cursor=pointer]:
+              - /url: /enterprise/brands
+              - generic [ref=e126]: 
+          - listitem [ref=e127]:
+            - text: ❭
+            - link "Sanskar_Outlet_25k" [ref=e128] [cursor=pointer]:
+              - /url: /enterprise/brands/633e70d43143473e307107ca
+          - listitem [ref=e129]:
+            - text: ❭
+            - link "DINE INN" [ref=e130] [cursor=pointer]:
+              - /url: /enterprise/brands/633e70d43143473e307107ca/633e73ea3143473e307107ff
+          - listitem [ref=e131]:
+            - text: ❭
+            - link "Delhi" [ref=e132] [cursor=pointer]:
+              - /url: /enterprise/brands/633e70d43143473e307107ca/633e73ea3143473e307107ff/633e76fe3143473e3071080a
+        - heading "BRUBO FOODS" [level=3] [ref=e133]
+        - text: 
+        - generic [ref=e591]:
+          - generic [ref=e593]:
+            - generic [ref=e594]: "Activity for last:"
+            - combobox [ref=e595]:
+              - option "7" [selected]
+              - option "14"
+              - option "30"
+              - option "180"
+              - option "360"
+            - generic [ref=e596]: days
+            - generic [ref=e597] [cursor=pointer]: Export all users login activity
+          - generic [ref=e598]:
+            - generic [ref=e599]: "Finger Print Machine :"
+            - combobox [ref=e601]:
+              - option "Digital Persona" [selected]
+              - option "Fortuna"
+          - alert [ref=e602]:
+            - generic [ref=e603]:
+              - button "Import Users" [ref=e604] [cursor=pointer]
+              - button "User Import Sample" [ref=e605] [cursor=pointer]
+          - generic [ref=e606]:
+            - generic [ref=e607]:
+              - text: Users
+              - button "Export Users" [ref=e609] [cursor=pointer]
+              - button "sync_fingerprint_data" [ref=e611] [cursor=pointer]
+            - generic [ref=e612]:
+              - table [ref=e616]:
+                - rowgroup [ref=e617]:
+                  - row "# First Name Last Name Username Last Updated/Password Roles Permissions Mark User Inactive/Active" [ref=e618]:
+                    - columnheader "#" [ref=e619]
+                    - columnheader "First Name" [ref=e620]
+                    - columnheader "Last Name" [ref=e621]
+                    - columnheader "Username" [ref=e622]
+                    - columnheader "Last Updated/Password" [ref=e623]
+                    - columnheader "Roles Permissions" [ref=e624]
+                    - columnheader [ref=e625]
+                    - columnheader "Mark User Inactive/Active" [ref=e626]
+                - rowgroup [ref=e627]:
+                  - row "me Sanskar Testing posistentp_sanskar2500 19-12-2025 Show Permissions" [ref=e628]:
+                    - cell "me" [ref=e629]
+                    - cell "Sanskar" [ref=e630]: Sanskar
+                    - cell "Testing" [ref=e631]
+                    - cell "posistentp_sanskar2500" [ref=e632]
+                    - cell "19-12-2025" [ref=e633]
+                    - cell "Show Permissions" [ref=e634]:
+                      - generic [ref=e635] [cursor=pointer]: Show Permissions
+                    - cell [ref=e636]:
+                      - group [ref=e637]:
+                        - generic [ref=e639] [cursor=pointer]: 
+                        - img "finger print" [ref=e641] [cursor=pointer]
+                        - generic [ref=e643] [cursor=pointer]: 
+                  - row "1 Cashier 12 posistentp_cashier2500 14-10-2025 Show Premissions " [ref=e644]:
+                    - cell "1" [ref=e645]
+                    - cell "Cashier" [ref=e646]: Cashier
+                    - cell "12" [ref=e647]
+                    - cell "posistentp_cashier2500" [ref=e648]: posistentp_cashier2500
+                    - cell "14-10-2025" [ref=e650]
+                    - cell "Show Premissions" [ref=e651]:
+                      - generic [ref=e652] [cursor=pointer]: Show Premissions
+                    - cell [ref=e653]:
+                      - group [ref=e654]:
+                        - generic [ref=e656] [cursor=pointer]: 
+                        - generic [ref=e658] [cursor=pointer]: 
+                        - img "finger print" [ref=e660] [cursor=pointer]
+                        - generic [ref=e662] [cursor=pointer]: 
+                    - cell "" [ref=e663]:
+                      - generic [ref=e666] [cursor=pointer]: 
+                  - row "2 Waiter 12 posistentp_waiter2500 13-01-2025 Show Premissions " [ref=e667]:
+                    - cell "2" [ref=e668]
+                    - cell "Waiter" [ref=e669]: Waiter
+                    - cell "12" [ref=e670]
+                    - cell "posistentp_waiter2500" [ref=e671]: posistentp_waiter2500
+                    - cell "13-01-2025" [ref=e673]
+                    - cell "Show Premissions" [ref=e674]:
+                      - generic [ref=e675] [cursor=pointer]: Show Premissions
+                    - cell [ref=e676]:
+                      - group [ref=e677]:
+                        - generic [ref=e679] [cursor=pointer]: 
+                        - generic [ref=e681] [cursor=pointer]: 
+                        - img "finger print" [ref=e683] [cursor=pointer]
+                        - generic [ref=e685] [cursor=pointer]: 
+                    - cell "" [ref=e686]:
+                      - generic [ref=e689] [cursor=pointer]: 
+                  - 'row "3 node createdBy: sanskar2500 user posistentp_naughtynode 03-03-2026 Show Premissions " [ref=e690]':
+                    - cell "3" [ref=e691]
+                    - 'cell "node createdBy: sanskar2500" [ref=e692]':
+                      - text: node
+                      - text: "createdBy: sanskar2500"
+                    - cell "user" [ref=e693]
+                    - cell "posistentp_naughtynode" [ref=e694]: posistentp_naughtynode
+                    - cell "03-03-2026" [ref=e696]
+                    - cell "Show Premissions" [ref=e697]:
+                      - generic [ref=e698] [cursor=pointer]: Show Premissions
+                    - cell [ref=e699]:
+                      - group [ref=e700]:
+                        - generic [ref=e702] [cursor=pointer]: 
+                        - generic [ref=e704] [cursor=pointer]: 
+                        - img "finger print" [ref=e706] [cursor=pointer]
+                        - generic [ref=e708] [cursor=pointer]: 
+                    - cell "" [ref=e709]:
+                      - generic [ref=e712] [cursor=pointer]: 
+                  - 'row "4 AutoTest createdBy: sanskar2500 User posistentp_autotest_user_99 09-03-2026 Show Premissions " [ref=e3028]':
+                    - cell "4" [ref=e3029]
+                    - 'cell "AutoTest createdBy: sanskar2500" [ref=e3030]':
+                      - text: AutoTest
+                      - text: "createdBy: sanskar2500"
+                    - cell "User" [ref=e3031]
+                    - cell "posistentp_autotest_user_99" [ref=e3032]: posistentp_autotest_user_99
+                    - cell "09-03-2026" [ref=e3034]
+                    - cell "Show Premissions" [ref=e3035]:
+                      - generic [ref=e3036] [cursor=pointer]: Show Premissions
+                    - cell [ref=e3037]:
+                      - group [ref=e3038]:
+                        - generic [ref=e3040] [cursor=pointer]: 
+                        - generic [ref=e3042] [cursor=pointer]: 
+                        - img "finger print" [ref=e3044] [cursor=pointer]
+                        - generic [ref=e3046] [cursor=pointer]: 
+                    - cell "" [ref=e3047]:
+                      - generic [ref=e3050] [cursor=pointer]: 
+              - generic [ref=e715]:
+                - generic [ref=e716]:
+                  - generic [ref=e717]: "* Full Name"
+                  - textbox "Firstname" [ref=e719]: AutoTest
+                  - textbox "Lastname" [ref=e721]: User
+                - generic [ref=e722]:
+                  - generic [ref=e723]: "* Username"
+                  - textbox "Username" [ref=e725]: posistentp_autotest_user_99
+                  - paragraph [ref=e726]: Don't Use Special Characters (. and $)
+                - generic [ref=e727]:
+                  - generic [ref=e728]: Email
+                  - textbox "Email" [ref=e730]
+                - generic [ref=e731]:
+                  - generic [ref=e732]: Organisation Role
+                  - generic [ref=e734]:
+                    - generic "Select box activate" [ref=e736] [cursor=pointer]:
+                      - text: selectRoleInOrganisation...
+                      - text: 
+                    - button "Select box focus" [ref=e738] [cursor=pointer]
+                - generic [ref=e739]:
+                  - generic [ref=e740]: "* Passcode"
+                  - textbox "Passcode" [ref=e742]: "123456"
+                  - button "Auto Generate Passcode" [ref=e744] [cursor=pointer]
+                - generic [ref=e745]:
+                  - generic [ref=e746]: "* Password"
+                  - textbox "Password" [ref=e748]
+                  - generic [ref=e749]:
+                    - generic [ref=e750]: Password length should be equal or more than 8 character
+                    - generic [ref=e751]: "Mandatory Atleast 1 Special Character(!, @, #, $, %, ^, &, *)"
+                    - generic [ref=e752]: Mandatory Atleast 1 Capital Letter(A-Z)
+                    - generic [ref=e753]: Mandatory Atleast 1 Small Letter(a-z)
+                    - generic [ref=e754]: Mandatory Atleast 1 Digit(0-9)
+                - generic [ref=e755]:
+                  - generic [ref=e756]: "* Confirm Password"
+                  - textbox "Confirm Password" [ref=e758]
+                - generic [ref=e759]:
+                  - generic [ref=e760]: Privilege Level
+                  - combobox [ref=e762]:
+                    - option "Select Privilege Level" [selected]
+                    - option "1"
+                    - option "2"
+                    - option "3"
+                    - option "4"
+                    - option "5"
+                - generic [ref=e763]:
+                  - generic [ref=e764]: Mobile Number
+                  - textbox "Mobile Number" [ref=e766]
+                - generic [ref=e767]:
+                  - generic [ref=e768]: Employee Code
+                  - textbox "Employee Code" [ref=e770]
+                - generic [ref=e771]:
+                  - generic [ref=e772]: maxShiftHours
+                  - textbox "maxShiftHours" [ref=e774]
+                - generic [ref=e775]:
+                  - generic [ref=e776]: Time Restricted User
+                  - checkbox [ref=e778]
+                - generic [ref=e781] [cursor=pointer]:
+                  - heading "Callcenter User" [level=4] [ref=e783]:
+                    - checkbox "Callcenter User" [ref=e784]
+                    - text: Callcenter User
+                  - heading "Production User" [level=4] [ref=e786]:
+                    - checkbox "Production User" [ref=e787]
+                    - text: Production User
+                - generic [ref=e790]:
+                  - heading "* Roles" [level=4] [ref=e791]
+                  - generic [ref=e792]:
+                    - heading "Manager" [level=4] [ref=e795]:
+                      - checkbox "Manager" [ref=e796]
+                      - text: Manager
+                    - heading "Waiter" [level=4] [ref=e799]:
+                      - checkbox "Waiter" [checked] [ref=e800]
+                      - text: Waiter
+                    - heading "Delivery" [level=4] [ref=e803]:
+                      - checkbox "Delivery" [ref=e804]
+                      - text: Delivery
+                    - heading "Cashier" [level=4] [ref=e807]:
+                      - checkbox "Cashier" [ref=e808]
+                      - text: Cashier
+                    - heading "Manager New" [level=4] [ref=e811]:
+                      - checkbox "Manager New" [ref=e812]
+                      - text: Manager New
+                    - heading "CCP" [level=4] [ref=e815]:
+                      - checkbox "CCP" [ref=e816]
+                      - text: CCP
+                    - heading "ticket_creator" [level=4] [ref=e819]:
+                      - checkbox "ticket_creator" [ref=e820]
+                      - text: ticket_creator
+                    - heading "Test" [level=4] [ref=e823]:
+                      - checkbox "Test" [ref=e824]
+                      - text: Test
+                    - heading "Bartender" [level=4] [ref=e827]:
+                      - checkbox "Bartender" [ref=e828]
+                      - text: Bartender
+                    - heading "Aman Role" [level=4] [ref=e831]:
+                      - checkbox "Aman Role" [ref=e832]
+                      - text: Aman Role
+                    - heading "StockAll" [level=4] [ref=e835]:
+                      - checkbox "StockAll" [ref=e836]
+                      - text: StockAll
+                    - heading "Saiteja's Billing" [level=4] [ref=e839]:
+                      - checkbox "Saiteja's Billing" [ref=e840]
+                      - text: Saiteja's Billing
+                    - heading "Server" [level=4] [ref=e843]:
+                      - checkbox "Server" [ref=e844]
+                      - text: Server
+                    - heading "Chicken chef" [level=4] [ref=e847]:
+                      - checkbox "Chicken chef" [ref=e848]
+                      - text: Chicken chef
+                    - heading "Veg chef" [level=4] [ref=e851]:
+                      - checkbox "Veg chef" [ref=e852]
+                      - text: Veg chef
+                    - heading "Bartender 1" [level=4] [ref=e855]:
+                      - checkbox "Bartender 1" [ref=e856]
+                      - text: Bartender 1
+                    - heading "Bartender 2" [level=4] [ref=e859]:
+                      - checkbox "Bartender 2" [ref=e860]
+                      - text: Bartender 2
+                    - heading "Food runner" [level=4] [ref=e863]:
+                      - checkbox "Food runner" [ref=e864]
+                      - text: Food runner
+                    - heading "New Tester" [level=4] [ref=e867]:
+                      - checkbox "New Tester" [ref=e868]
+                      - text: New Tester
+                    - heading "Final Test" [level=4] [ref=e871]:
+                      - checkbox "Final Test" [ref=e872]
+                      - text: Final Test
+                    - heading "9000 Test" [level=4] [ref=e875]:
+                      - checkbox "9000 Test" [ref=e876]
+                      - text: 9000 Test
+                    - heading "Lets Test" [level=4] [ref=e879]:
+                      - checkbox "Lets Test" [ref=e880]
+                      - text: Lets Test
+                  - generic [ref=e3063]:
+                    - heading "Permissions" [level=4] [ref=e3064]
+                    - generic [ref=e3065]:
+                      - generic [ref=e3068]:
+                        - generic [ref=e3070]:
+                          - checkbox "Banquet" [ref=e3071]
+                          - text: Banquet
+                        - generic [ref=e3073] [cursor=pointer]:
+                          - checkbox "Create Reservation" [ref=e3074]
+                          - text: Create Reservation
+                        - generic [ref=e3076] [cursor=pointer]:
+                          - checkbox "Edit Reservation" [ref=e3077]
+                          - text: Edit Reservation
+                        - generic [ref=e3079] [cursor=pointer]:
+                          - checkbox "Make Reservations Live" [ref=e3080]
+                          - text: Make Reservations Live
+                        - generic [ref=e3082] [cursor=pointer]:
+                          - checkbox "Delete Reservation" [ref=e3083]
+                          - text: Delete Reservation
+                      - generic [ref=e3086]:
+                        - generic [ref=e3088]:
+                          - checkbox "Billing" [ref=e3089]
+                          - text: Billing
+                        - generic [ref=e3091] [cursor=pointer]:
+                          - checkbox "Allow Billing" [checked] [ref=e3092]
+                          - text: Allow Billing
+                        - generic [ref=e3094] [cursor=pointer]:
+                          - checkbox "Allow Offer" [checked] [ref=e3095]
+                          - text: Allow Offer
+                        - generic [ref=e3097] [cursor=pointer]:
+                          - checkbox "Allow Print KOT" [checked] [ref=e3098]
+                          - text: Allow Print KOT
+                        - generic [ref=e3100] [cursor=pointer]:
+                          - checkbox "View Open Bills" [checked] [ref=e3101]
+                          - text: View Open Bills
+                        - generic [ref=e3103] [cursor=pointer]:
+                          - checkbox "View Past Bills" [checked] [ref=e3104]
+                          - text: View Past Bills
+                        - generic [ref=e3106] [cursor=pointer]:
+                          - checkbox "Edit Past Bills" [checked] [ref=e3107]
+                          - text: Edit Past Bills
+                        - generic [ref=e3109] [cursor=pointer]:
+                          - checkbox "Create Table Layout" [ref=e3110]
+                          - text: Create Table Layout
+                        - generic [ref=e3112] [cursor=pointer]:
+                          - checkbox "Allow Settle Bills" [checked] [ref=e3113]
+                          - text: Allow Settle Bills
+                        - generic [ref=e3115] [cursor=pointer]:
+                          - checkbox "Allow Split Bill" [ref=e3116]
+                          - text: Allow Split Bill
+                        - generic [ref=e3118] [cursor=pointer]:
+                          - checkbox "Allow Table Transfer" [ref=e3119]
+                          - text: Allow Table Transfer
+                        - generic [ref=e3121] [cursor=pointer]:
+                          - checkbox "Accounts Management" [checked] [ref=e3122]
+                          - text: Accounts Management
+                        - generic [ref=e3124] [cursor=pointer]:
+                          - checkbox "Cash Out" [checked] [ref=e3125]
+                          - text: Cash Out
+                        - generic [ref=e3127] [cursor=pointer]:
+                          - checkbox "Envelope Cash Out" [checked] [ref=e3128]
+                          - text: Envelope Cash Out
+                        - generic [ref=e3130] [cursor=pointer]:
+                          - checkbox "Disable Item Discount for Current User" [ref=e3131]
+                          - text: Disable Item Discount for Current User
+                        - generic [ref=e3133] [cursor=pointer]:
+                          - checkbox "Remove Taxes Manually" [ref=e3134]
+                          - text: Remove Taxes Manually
+                        - generic [ref=e3136] [cursor=pointer]:
+                          - checkbox "Disable Remove Charges Manually" [ref=e3137]
+                          - text: Disable Remove Charges Manually
+                        - generic [ref=e3139] [cursor=pointer]:
+                          - checkbox "Allow Sales Return" [ref=e3140]
+                          - text: Allow Sales Return
+                        - generic [ref=e3142] [cursor=pointer]:
+                          - checkbox "Allow Bulk Settlement [BTC]" [ref=e3143]
+                          - text: Allow Bulk Settlement [BTC]
+                        - generic [ref=e3145] [cursor=pointer]:
+                          - checkbox "Allow Tax invoice print via Find Bill" [ref=e3146]
+                          - text: Allow Tax invoice print via Find Bill
+                        - generic [ref=e3148] [cursor=pointer]:
+                          - checkbox "Allow Passcode Overwrite for Fingerprint" [ref=e3149]
+                          - text: Allow Passcode Overwrite for Fingerprint
+                      - generic [ref=e3152]:
+                        - generic [ref=e3154]:
+                          - checkbox "Billing Operation" [ref=e3155]
+                          - text: Billing Operation
+                        - generic [ref=e3157] [cursor=pointer]:
+                          - checkbox "Allow Print Bill" [ref=e3158]
+                          - text: Allow Print Bill
+                        - generic [ref=e3160] [cursor=pointer]:
+                          - checkbox "Allow Settle Bill" [ref=e3161]
+                          - text: Allow Settle Bill
+                        - generic [ref=e3163] [cursor=pointer]:
+                          - checkbox "Allow Re-Print Bill" [ref=e3164]
+                          - text: Allow Re-Print Bill
+                        - generic [ref=e3166] [cursor=pointer]:
+                          - checkbox "Allow Edit Open Bill" [ref=e3167]
+                          - text: Allow Edit Open Bill
+                        - generic [ref=e3169] [cursor=pointer]:
+                          - checkbox "Allow Void Open Bill" [ref=e3170]
+                          - text: Allow Void Open Bill
+                      - generic [ref=e3173]:
+                        - generic [ref=e3175]:
+                          - checkbox "Billing Operation (Advance Order)" [ref=e3176]
+                          - text: Billing Operation (Advance Order)
+                        - generic [ref=e3178] [cursor=pointer]:
+                          - checkbox "Disable Advance Order" [ref=e3179]
+                          - text: Disable Advance Order
+                        - generic [ref=e3181] [cursor=pointer]:
+                          - checkbox "Advance Order Indent" [ref=e3182]
+                          - text: Advance Order Indent
+                        - generic [ref=e3184] [cursor=pointer]:
+                          - checkbox "Advance Order Accept/Reject" [ref=e3185]
+                          - text: Advance Order Accept/Reject
+                      - generic [ref=e3188]:
+                        - generic [ref=e3190]:
+                          - checkbox "CCP Operations" [ref=e3191]
+                          - text: CCP Operations
+                        - generic [ref=e3193] [cursor=pointer]:
+                          - checkbox "Access CCP" [ref=e3194]
+                          - text: Access CCP
+                        - generic [ref=e3196] [cursor=pointer]:
+                          - checkbox "Access Live Dashboard" [ref=e3197]
+                          - text: Access Live Dashboard
+                        - generic [ref=e3199] [cursor=pointer]:
+                          - checkbox "Access Order Tracking" [checked] [ref=e3200]
+                          - text: Access Order Tracking
+                        - generic [ref=e3202] [cursor=pointer]:
+                          - checkbox "Access Feedback" [checked] [ref=e3203]
+                          - text: Access Feedback
+                        - generic [ref=e3205] [cursor=pointer]:
+                          - checkbox "Access Track By Mobile" [ref=e3206]
+                          - text: Access Track By Mobile
+                        - generic [ref=e3208] [cursor=pointer]:
+                          - checkbox "Access Order Summary" [ref=e3209]
+                          - text: Access Order Summary
+                        - generic [ref=e3211] [cursor=pointer]:
+                          - checkbox "Access Advance Orders Panel" [ref=e3212]
+                          - text: Access Advance Orders Panel
+                        - generic [ref=e3214] [cursor=pointer]:
+                          - checkbox "Allow Advance Booking [CCP]" [ref=e3215]
+                          - text: Allow Advance Booking [CCP]
+                        - generic [ref=e3217] [cursor=pointer]:
+                          - checkbox "Allow Edit Bill [CCP]" [ref=e3218]
+                          - text: Allow Edit Bill [CCP]
+                        - generic [ref=e3220] [cursor=pointer]:
+                          - checkbox "Allow Offer [CCP]" [ref=e3221]
+                          - text: Allow Offer [CCP]
+                        - generic [ref=e3223] [cursor=pointer]:
+                          - checkbox "Allow Express offer [CCP]" [ref=e3224]
+                          - text: Allow Express offer [CCP]
+                        - generic [ref=e3226] [cursor=pointer]:
+                          - checkbox "Allow Item Express Discount [CCP]" [ref=e3227]
+                          - text: Allow Item Express Discount [CCP]
+                      - generic [ref=e3230]:
+                        - generic [ref=e3232]:
+                          - checkbox "CRM" [ref=e3233]
+                          - text: CRM
+                        - generic [ref=e3235] [cursor=pointer]:
+                          - checkbox "View Customer Details" [checked] [ref=e3236]
+                          - text: View Customer Details
+                        - generic [ref=e3238] [cursor=pointer]:
+                          - checkbox "Edit Customer Details" [checked] [ref=e3239]
+                          - text: Edit Customer Details
+                        - generic [ref=e3241] [cursor=pointer]:
+                          - checkbox "Delete Customer Details" [ref=e3242]
+                          - text: Delete Customer Details
+                      - generic [ref=e3245]:
+                        - generic [ref=e3247]:
+                          - checkbox "Cards" [ref=e3248]
+                          - text: Cards
+                        - generic [ref=e3250] [cursor=pointer]:
+                          - checkbox "Load Card" [checked] [ref=e3251]
+                          - text: Load Card
+                        - generic [ref=e3253] [cursor=pointer]:
+                          - checkbox "New Registration" [checked] [ref=e3254]
+                          - text: New Registration
+                        - generic [ref=e3256] [cursor=pointer]:
+                          - checkbox "Refund" [checked] [ref=e3257]
+                          - text: Refund
+                        - generic [ref=e3259] [cursor=pointer]:
+                          - checkbox "Create Card User" [ref=e3260]
+                          - text: Create Card User
+                        - generic [ref=e3262] [cursor=pointer]:
+                          - checkbox "Update Card User" [ref=e3263]
+                          - text: Update Card User
+                      - generic [ref=e3266]:
+                        - generic [ref=e3268]:
+                          - checkbox "Cockpit" [ref=e3269]
+                          - text: Cockpit
+                        - generic [ref=e3271] [cursor=pointer]:
+                          - checkbox "Disable Cockpit Access" [ref=e3272]
+                          - text: Disable Cockpit Access
+                      - generic [ref=e3275]:
+                        - generic [ref=e3277]:
+                          - checkbox "Configuration" [ref=e3278]
+                          - text: Configuration
+                        - generic [ref=e3280] [cursor=pointer]:
+                          - checkbox "Table Setting" [ref=e3281]
+                          - text: Table Setting
+                        - generic [ref=e3283] [cursor=pointer]:
+                          - checkbox "Tab Disable" [ref=e3284]
+                          - text: Tab Disable
+                        - generic [ref=e3286] [cursor=pointer]:
+                          - checkbox "Default Currency" [ref=e3287]
+                          - text: Default Currency
+                        - generic [ref=e3289] [cursor=pointer]:
+                          - checkbox "Create Dynamic Currency Denominations" [ref=e3290]
+                          - text: Create Dynamic Currency Denominations
+                        - generic [ref=e3292] [cursor=pointer]:
+                          - checkbox "Create Custom Tips" [ref=e3293]
+                          - text: Create Custom Tips
+                        - generic [ref=e3295] [cursor=pointer]:
+                          - checkbox "Charges" [ref=e3296]
+                          - text: Charges
+                        - generic [ref=e3298] [cursor=pointer]:
+                          - checkbox "Pre Defined Comments" [ref=e3299]
+                          - text: Pre Defined Comments
+                        - generic [ref=e3301] [cursor=pointer]:
+                          - checkbox "Complimentary Head" [ref=e3302]
+                          - text: Complimentary Head
+                        - generic [ref=e3304] [cursor=pointer]:
+                          - checkbox "BTC" [ref=e3305]
+                          - text: BTC
+                        - generic [ref=e3307] [cursor=pointer]:
+                          - checkbox "Ledger Mapping" [ref=e3308]
+                          - text: Ledger Mapping
+                        - generic [ref=e3310] [cursor=pointer]:
+                          - checkbox "Discount Ledger Mapping" [ref=e3311]
+                          - text: Discount Ledger Mapping
+                        - generic [ref=e3313] [cursor=pointer]:
+                          - checkbox "Third Party Int." [ref=e3314]
+                          - text: Third Party Int.
+                        - generic [ref=e3316] [cursor=pointer]:
+                          - checkbox "Define Barcode" [ref=e3317]
+                          - text: Define Barcode
+                        - generic [ref=e3319] [cursor=pointer]:
+                          - checkbox "KDS Color Codes" [ref=e3320]
+                          - text: KDS Color Codes
+                        - generic [ref=e3322] [cursor=pointer]:
+                          - checkbox "KDS Stages" [ref=e3323]
+                          - text: KDS Stages
+                        - generic [ref=e3325] [cursor=pointer]:
+                          - checkbox "QMS Config" [ref=e3326]
+                          - text: QMS Config
+                        - generic [ref=e3328] [cursor=pointer]:
+                          - checkbox "Employees" [ref=e3329]
+                          - text: Employees
+                        - generic [ref=e3331] [cursor=pointer]:
+                          - checkbox "Posist Loyalty" [ref=e3332]
+                          - text: Posist Loyalty
+                        - generic [ref=e3334] [cursor=pointer]:
+                          - checkbox "Tabwise Settings" [ref=e3335]
+                          - text: Tabwise Settings
+                        - generic [ref=e3337] [cursor=pointer]:
+                          - checkbox "Instance Wise Settings" [ref=e3338]
+                          - text: Instance Wise Settings
+                        - generic [ref=e3340] [cursor=pointer]:
+                          - checkbox "CCP Settings" [ref=e3341]
+                          - text: CCP Settings
+                      - generic [ref=e3344]:
+                        - generic [ref=e3346]:
+                          - checkbox "Deployment Details" [ref=e3347]
+                          - text: Deployment Details
+                        - generic [ref=e3349] [cursor=pointer]:
+                          - checkbox "Edit Deployment Details" [ref=e3350]
+                          - text: Edit Deployment Details
+                      - generic [ref=e3353]:
+                        - generic [ref=e3355]:
+                          - checkbox "Disable Settings" [ref=e3356]
+                          - text: Disable Settings
+                        - generic [ref=e3358] [cursor=pointer]:
+                          - checkbox "Hide Zomato Settings" [ref=e3359]
+                          - text: Hide Zomato Settings
+                        - generic [ref=e3361] [cursor=pointer]:
+                          - checkbox "Only allow item out of stock for Zomato" [ref=e3362]
+                          - text: Only allow item out of stock for Zomato
+                      - generic [ref=e3365]:
+                        - generic [ref=e3367]:
+                          - checkbox "Expenses" [ref=e3368]
+                          - text: Expenses
+                        - generic [ref=e3370] [cursor=pointer]:
+                          - checkbox "Create expense category" [checked] [ref=e3371]
+                          - text: Create expense category
+                        - generic [ref=e3373] [cursor=pointer]:
+                          - checkbox "Feed in expenses" [checked] [ref=e3374]
+                          - text: Feed in expenses
+                        - generic [ref=e3376] [cursor=pointer]:
+                          - checkbox "Edit expenses" [ref=e3377]
+                          - text: Edit expenses
+                        - generic [ref=e3379] [cursor=pointer]:
+                          - checkbox "Expense Report" [ref=e3380]
+                          - text: Expense Report
+                      - generic [ref=e3383]:
+                        - generic [ref=e3385]:
+                          - checkbox "Feedback" [ref=e3386]
+                          - text: Feedback
+                        - generic [ref=e3388] [cursor=pointer]:
+                          - checkbox "Feedback Design" [ref=e3389]
+                          - text: Feedback Design
+                        - generic [ref=e3391] [cursor=pointer]:
+                          - checkbox "Feedback Escalation" [ref=e3392]
+                          - text: Feedback Escalation
+                      - generic [ref=e3395]:
+                        - generic [ref=e3397]:
+                          - checkbox "Find Bill" [ref=e3398]
+                          - text: Find Bill
+                        - generic [ref=e3400] [cursor=pointer]:
+                          - checkbox "Disable Reprint Past Bills" [ref=e3401]
+                          - text: Disable Reprint Past Bills
+                        - generic [ref=e3403] [cursor=pointer]:
+                          - checkbox "Disable Void Past Bills" [ref=e3404]
+                          - text: Disable Void Past Bills
+                        - generic [ref=e3406] [cursor=pointer]:
+                          - checkbox "Enable Action Button" [ref=e3407]
+                          - text: Enable Action Button
+                      - generic [ref=e3410]:
+                        - generic [ref=e3412]:
+                          - checkbox "Franchise" [ref=e3413]
+                          - text: Franchise
+                        - generic [ref=e3415] [cursor=pointer]:
+                          - checkbox "Debit Request" [ref=e3416]
+                          - text: Debit Request
+                        - generic [ref=e3418] [cursor=pointer]:
+                          - checkbox "Requirement Request" [ref=e3419]
+                          - text: Requirement Request
+                      - generic [ref=e3422]:
+                        - generic [ref=e3424]:
+                          - checkbox "Integration" [ref=e3425]
+                          - text: Integration
+                        - generic [ref=e3427] [cursor=pointer]:
+                          - checkbox "Aggregator Out Of Stock" [ref=e3428]
+                          - text: Aggregator Out Of Stock
+                        - generic [ref=e3430] [cursor=pointer]:
+                          - checkbox "Aggregator Out/In Stock" [ref=e3431]
+                          - text: Aggregator Out/In Stock
+                        - generic [ref=e3433] [cursor=pointer]:
+                          - checkbox "Customer Complaints Panel" [ref=e3434]
+                          - text: Customer Complaints Panel
+                        - generic [ref=e3436] [cursor=pointer]:
+                          - checkbox "Hide Aggregator Status" [ref=e3437]
+                          - text: Hide Aggregator Status
+                        - generic [ref=e3439] [cursor=pointer]:
+                          - checkbox "Show QR in Aggregator OOS Panel" [ref=e3440]
+                          - text: Show QR in Aggregator OOS Panel
+                        - generic [ref=e3442] [cursor=pointer]:
+                          - checkbox "Show Kiosk in Aggregator OOS Panel" [ref=e3443]
+                          - text: Show Kiosk in Aggregator OOS Panel
+                        - generic [ref=e3445] [cursor=pointer]:
+                          - checkbox "Show RestroWEB in Aggregator OOS/Status Panel" [ref=e3446]
+                          - text: Show RestroWEB in Aggregator OOS/Status Panel
+                        - generic [ref=e3448] [cursor=pointer]:
+                          - checkbox "Show Mobile App" [ref=e3449]
+                          - text: Show Mobile App
+                      - generic [ref=e3452]:
+                        - generic [ref=e3454]:
+                          - checkbox "Loyalty" [ref=e3455]
+                          - text: Loyalty
+                        - generic [ref=e3457] [cursor=pointer]:
+                          - checkbox "Allow Card Reload" [ref=e3458]
+                          - text: Allow Card Reload
+                      - generic [ref=e3461]:
+                        - generic [ref=e3463]:
+                          - checkbox "Menu" [ref=e3464]
+                          - text: Menu
+                        - generic [ref=e3466] [cursor=pointer]:
+                          - checkbox "Show Menu Item" [checked] [ref=e3467]
+                          - text: Show Menu Item
+                        - generic [ref=e3469] [cursor=pointer]:
+                          - checkbox "Dynamic Pricing" [ref=e3470]
+                          - text: Dynamic Pricing
+                        - generic [ref=e3472] [cursor=pointer]:
+                          - checkbox "Add Menu Item" [checked] [ref=e3473]
+                          - text: Add Menu Item
+                        - generic [ref=e3475] [cursor=pointer]:
+                          - checkbox "Edit Menu Item" [checked] [ref=e3476]
+                          - text: Edit Menu Item
+                        - generic [ref=e3478] [cursor=pointer]:
+                          - checkbox "Delete Menu Item" [checked] [ref=e3479]
+                          - text: Delete Menu Item
+                      - generic [ref=e3482]:
+                        - generic [ref=e3484]:
+                          - checkbox "Offers" [ref=e3485]
+                          - text: Offers
+                        - generic [ref=e3487] [cursor=pointer]:
+                          - checkbox "Show Offers" [checked] [ref=e3488]
+                          - text: Show Offers
+                        - generic [ref=e3490] [cursor=pointer]:
+                          - checkbox "Create Offers" [checked] [ref=e3491]
+                          - text: Create Offers
+                        - generic [ref=e3493] [cursor=pointer]:
+                          - checkbox "Edit Offers" [checked] [ref=e3494]
+                          - text: Edit Offers
+                        - generic [ref=e3496] [cursor=pointer]:
+                          - checkbox "Delete Offers" [ref=e3497]
+                          - text: Delete Offers
+                        - generic [ref=e3499] [cursor=pointer]:
+                          - checkbox "Show Datelists" [checked] [ref=e3500]
+                          - text: Show Datelists
+                        - generic [ref=e3502] [cursor=pointer]:
+                          - checkbox "Create Datelists" [checked] [ref=e3503]
+                          - text: Create Datelists
+                        - generic [ref=e3505] [cursor=pointer]:
+                          - checkbox "Edit Datelists" [checked] [ref=e3506]
+                          - text: Edit Datelists
+                        - generic [ref=e3508] [cursor=pointer]:
+                          - checkbox "Delete Datelist" [checked] [ref=e3509]
+                          - text: Delete Datelist
+                        - generic [ref=e3511] [cursor=pointer]:
+                          - checkbox "Show Codes" [ref=e3512]
+                          - text: Show Codes
+                        - generic [ref=e3514] [cursor=pointer]:
+                          - checkbox "Create Codes" [ref=e3515]
+                          - text: Create Codes
+                        - generic [ref=e3517] [cursor=pointer]:
+                          - checkbox "Edit Codes" [ref=e3518]
+                          - text: Edit Codes
+                        - generic [ref=e3520] [cursor=pointer]:
+                          - checkbox "Delete Codes" [ref=e3521]
+                          - text: Delete Codes
+                        - generic [ref=e3523] [cursor=pointer]:
+                          - checkbox "Default Offer" [ref=e3524]
+                          - text: Default Offer
+                        - generic [ref=e3526] [cursor=pointer]:
+                          - checkbox "Offer Points" [ref=e3527]
+                          - text: Offer Points
+                      - generic [ref=e3530]:
+                        - generic [ref=e3532]:
+                          - checkbox "Offline" [ref=e3533]
+                          - text: Offline
+                        - generic [ref=e3535] [cursor=pointer]:
+                          - checkbox "Show Offline Sales" [ref=e3536]
+                          - text: Show Offline Sales
+                      - generic [ref=e3539]:
+                        - generic [ref=e3541]:
+                          - checkbox "Online Order" [ref=e3542]
+                          - text: Online Order
+                        - generic [ref=e3544] [cursor=pointer]:
+                          - checkbox "Online Order Config" [ref=e3545]
+                          - text: Online Order Config
+                        - generic [ref=e3547] [cursor=pointer]:
+                          - checkbox "Online Order Sync" [ref=e3548]
+                          - text: Online Order Sync
+                        - generic [ref=e3550] [cursor=pointer]:
+                          - checkbox "Online Order Tab Mapping" [ref=e3551]
+                          - text: Online Order Tab Mapping
+                        - generic [ref=e3553] [cursor=pointer]:
+                          - checkbox "Test Order Pushing" [ref=e3554]
+                          - text: Test Order Pushing
+                      - generic [ref=e3557]:
+                        - generic [ref=e3559]:
+                          - checkbox "Open Bills/Shift" [ref=e3560]
+                          - text: Open Bills/Shift
+                        - generic [ref=e3562] [cursor=pointer]:
+                          - checkbox "Allow Open Bills Panel" [ref=e3563]
+                          - text: Allow Open Bills Panel
+                        - generic [ref=e3565] [cursor=pointer]:
+                          - checkbox "Allow Open Shifts Panel" [ref=e3566]
+                          - text: Allow Open Shifts Panel
+                      - generic [ref=e3569]:
+                        - generic [ref=e3571]:
+                          - checkbox "PPS Panel" [ref=e3572]
+                          - text: PPS Panel
+                        - generic [ref=e3574] [cursor=pointer]:
+                          - checkbox "Disable PPS Panel" [ref=e3575]
+                          - text: Disable PPS Panel
+                      - generic [ref=e3578]:
+                        - generic [ref=e3580]:
+                          - checkbox "Petty Cash" [ref=e3581]
+                          - text: Petty Cash
+                        - generic [ref=e3583] [cursor=pointer]:
+                          - checkbox "Open Day" [ref=e3584]
+                          - text: Open Day
+                        - generic [ref=e3586] [cursor=pointer]:
+                          - checkbox "Close Day" [ref=e3587]
+                          - text: Close Day
+                        - generic [ref=e3589] [cursor=pointer]:
+                          - checkbox "Verify Shift" [ref=e3590]
+                          - text: Verify Shift
+                        - generic [ref=e3592] [cursor=pointer]:
+                          - checkbox "Open Cash Drawer" [ref=e3593]
+                          - text: Open Cash Drawer
+                        - generic [ref=e3595] [cursor=pointer]:
+                          - checkbox "Shift Assignment" [ref=e3596]
+                          - text: Shift Assignment
+                        - generic [ref=e3598] [cursor=pointer]:
+                          - checkbox "Print Shift Details" [ref=e3599]
+                          - text: Print Shift Details
+                        - generic [ref=e3601] [cursor=pointer]:
+                          - checkbox "Print All Shift Details" [ref=e3602]
+                          - text: Print All Shift Details
+                        - generic [ref=e3604] [cursor=pointer]:
+                          - checkbox "Disable Shift Open" [ref=e3605]
+                          - text: Disable Shift Open
+                        - generic [ref=e3607] [cursor=pointer]:
+                          - checkbox "Disable CashIn" [ref=e3608]
+                          - text: Disable CashIn
+                        - generic [ref=e3610] [cursor=pointer]:
+                          - checkbox "Spot Check" [ref=e3611]
+                          - text: Spot Check
+                        - generic [ref=e3613] [cursor=pointer]:
+                          - checkbox "Hide user from Shift Transfer/Shift Assignment" [ref=e3614]
+                          - text: Hide user from Shift Transfer/Shift Assignment
+                      - generic [ref=e3617]:
+                        - generic [ref=e3619]:
+                          - checkbox "QMS" [ref=e3620]
+                          - text: QMS
+                        - generic [ref=e3622] [cursor=pointer]:
+                          - checkbox "Allow Take Reservatons [QMS]" [ref=e3623]
+                          - text: Allow Take Reservatons [QMS]
+                        - generic [ref=e3625] [cursor=pointer]:
+                          - checkbox "Access Slot Configuration" [ref=e3626]
+                          - text: Access Slot Configuration
+                      - generic [ref=e3629]:
+                        - generic [ref=e3631]:
+                          - checkbox "Reports" [ref=e3632]
+                          - text: Reports
+                        - generic [ref=e3634] [cursor=pointer]:
+                          - checkbox "View Charity Report" [ref=e3635]
+                          - text: View Charity Report
+                        - generic [ref=e3637] [cursor=pointer]:
+                          - checkbox "View Custom Group Report" [ref=e3638]
+                          - text: View Custom Group Report
+                        - generic [ref=e3640] [cursor=pointer]:
+                          - checkbox "View Bill Logs Report" [ref=e3641]
+                          - text: View Bill Logs Report
+                        - generic [ref=e3643] [cursor=pointer]:
+                          - checkbox "View Bill Transfer Logs Report" [ref=e3644]
+                          - text: View Bill Transfer Logs Report
+                        - generic [ref=e3646] [cursor=pointer]:
+                          - checkbox "View Daily Sales Revenue" [ref=e3647]
+                          - text: View Daily Sales Revenue
+                        - generic [ref=e3649] [cursor=pointer]:
+                          - checkbox "View DSR Item Breakup" [ref=e3650]
+                          - text: View DSR Item Breakup
+                        - generic [ref=e3652] [cursor=pointer]:
+                          - checkbox "Happy Hour Report" [ref=e3653]
+                          - text: Happy Hour Report
+                        - generic [ref=e3655] [cursor=pointer]:
+                          - checkbox "Multi Currency Report" [ref=e3656]
+                          - text: Multi Currency Report
+                        - generic [ref=e3658] [cursor=pointer]:
+                          - checkbox "Item Based Offer Report" [ref=e3659]
+                          - text: Item Based Offer Report
+                        - generic [ref=e3661] [cursor=pointer]:
+                          - checkbox "Virtual User Report" [ref=e3662]
+                          - text: Virtual User Report
+                        - generic [ref=e3664] [cursor=pointer]:
+                          - checkbox "QMS Report Detail" [ref=e3665]
+                          - text: QMS Report Detail
+                        - generic [ref=e3667] [cursor=pointer]:
+                          - checkbox "Gross Net Margin Report" [ref=e3668]
+                          - text: Gross Net Margin Report
+                        - generic [ref=e3670] [cursor=pointer]:
+                          - checkbox "Call Center Report" [ref=e3671]
+                          - text: Call Center Report
+                        - generic [ref=e3673] [cursor=pointer]:
+                          - checkbox "View Online Orders Time Log" [ref=e3674]
+                          - text: View Online Orders Time Log
+                        - generic [ref=e3676] [cursor=pointer]:
+                          - checkbox "View Master Dashboard" [ref=e3677]
+                          - text: View Master Dashboard
+                        - generic [ref=e3679] [cursor=pointer]:
+                          - checkbox "View Food Bills Void List Report" [ref=e3680]
+                          - text: View Food Bills Void List Report
+                        - generic [ref=e3682] [cursor=pointer]:
+                          - checkbox "View Edited Bills Report" [ref=e3683]
+                          - text: View Edited Bills Report
+                        - generic [ref=e3685] [cursor=pointer]:
+                          - checkbox "View Category Wise Sales Report" [ref=e3686]
+                          - text: View Category Wise Sales Report
+                        - generic [ref=e3688] [cursor=pointer]:
+                          - checkbox "View Payments Breakup" [ref=e3689]
+                          - text: View Payments Breakup
+                        - generic [ref=e3691] [cursor=pointer]:
+                          - checkbox "View Invoice Details" [ref=e3692]
+                          - text: View Invoice Details
+                        - generic [ref=e3694] [cursor=pointer]:
+                          - checkbox "View Sale By Item Category" [ref=e3695]
+                          - text: View Sale By Item Category
+                        - generic [ref=e3697] [cursor=pointer]:
+                          - checkbox "View Items Detail" [ref=e3698]
+                          - text: View Items Detail
+                        - generic [ref=e3700] [cursor=pointer]:
+                          - checkbox "View Tax Summary" [ref=e3701]
+                          - text: View Tax Summary
+                        - generic [ref=e3703] [cursor=pointer]:
+                          - checkbox "View Tab User Waiter" [ref=e3704]
+                          - text: View Tab User Waiter
+                        - generic [ref=e3706] [cursor=pointer]:
+                          - checkbox "View Kot Detail" [ref=e3707]
+                          - text: View Kot Detail
+                        - generic [ref=e3709] [cursor=pointer]:
+                          - checkbox "View Audit Report" [ref=e3710]
+                          - text: View Audit Report
+                        - generic [ref=e3712] [cursor=pointer]:
+                          - checkbox "View No Sale Audit Report" [ref=e3713]
+                          - text: View No Sale Audit Report
+                        - generic [ref=e3715] [cursor=pointer]:
+                          - checkbox "View Item Incidence Report" [ref=e3716]
+                          - text: View Item Incidence Report
+                        - generic [ref=e3718] [cursor=pointer]:
+                          - checkbox "View Kot Delete History" [ref=e3719]
+                          - text: View Kot Delete History
+                        - generic [ref=e3721] [cursor=pointer]:
+                          - checkbox "View Average Bill" [ref=e3722]
+                          - text: View Average Bill
+                        - generic [ref=e3724] [cursor=pointer]:
+                          - checkbox "View Item Wise Enterprise" [ref=e3725]
+                          - text: View Item Wise Enterprise
+                        - generic [ref=e3727] [cursor=pointer]:
+                          - checkbox "View Hourly Sales" [ref=e3728]
+                          - text: View Hourly Sales
+                        - generic [ref=e3730] [cursor=pointer]:
+                          - checkbox "View Half Hourly Sales" [ref=e3731]
+                          - text: View Half Hourly Sales
+                        - generic [ref=e3733] [cursor=pointer]:
+                          - checkbox "View Hourly Sales By Category" [ref=e3734]
+                          - text: View Hourly Sales By Category
+                        - generic [ref=e3736] [cursor=pointer]:
+                          - checkbox "View Growth Report" [ref=e3737]
+                          - text: View Growth Report
+                        - generic [ref=e3739] [cursor=pointer]:
+                          - checkbox "View User Attendance Report" [ref=e3740]
+                          - text: View User Attendance Report
+                        - generic [ref=e3742] [cursor=pointer]:
+                          - checkbox "View Single User Attendance Report" [ref=e3743]
+                          - text: View Single User Attendance Report
+                        - generic [ref=e3745] [cursor=pointer]:
+                          - checkbox "View Complimentary" [ref=e3746]
+                          - text: View Complimentary
+                        - generic [ref=e3748] [cursor=pointer]:
+                          - checkbox "View Complimentary Headwise" [ref=e3749]
+                          - text: View Complimentary Headwise
+                        - generic [ref=e3751] [cursor=pointer]:
+                          - checkbox "View Discount Report" [ref=e3752]
+                          - text: View Discount Report
+                        - generic [ref=e3754] [cursor=pointer]:
+                          - checkbox "View Offers Report" [ref=e3755]
+                          - text: View Offers Report
+                        - generic [ref=e3757] [cursor=pointer]:
+                          - checkbox "View Discount Complimentary Report" [ref=e3758]
+                          - text: View Discount Complimentary Report
+                        - generic [ref=e3760] [cursor=pointer]:
+                          - checkbox "View Reprint Report" [ref=e3761]
+                          - text: View Reprint Report
+                        - generic [ref=e3763] [cursor=pointer]:
+                          - checkbox "View KOT Tracking" [ref=e3764]
+                          - text: View KOT Tracking
+                        - generic [ref=e3766] [cursor=pointer]:
+                          - checkbox "View Kot Reprint Report" [ref=e3767]
+                          - text: View Kot Reprint Report
+                        - generic [ref=e3769] [cursor=pointer]:
+                          - checkbox "View Removed Taxes/Charges" [ref=e3770]
+                          - text: View Removed Taxes/Charges
+                        - generic [ref=e3772] [cursor=pointer]:
+                          - checkbox "View Report By Time" [ref=e3773]
+                          - text: View Report By Time
+                        - generic [ref=e3775] [cursor=pointer]:
+                          - checkbox "View Feedback Report" [ref=e3776]
+                          - text: View Feedback Report
+                        - generic [ref=e3778] [cursor=pointer]:
+                          - checkbox "View Consolidate Item Wise" [ref=e3779]
+                          - text: View Consolidate Item Wise
+                        - generic [ref=e3781] [cursor=pointer]:
+                          - checkbox "View Section Category Wise" [ref=e3782]
+                          - text: View Section Category Wise
+                        - generic [ref=e3784] [cursor=pointer]:
+                          - checkbox "View Item Wise Profit" [ref=e3785]
+                          - text: View Item Wise Profit
+                        - generic [ref=e3787] [cursor=pointer]:
+                          - checkbox "Credit Note Issued" [ref=e3788]
+                          - text: Credit Note Issued
+                        - generic [ref=e3790] [cursor=pointer]:
+                          - checkbox "Discount And Voucher Report" [ref=e3791]
+                          - text: Discount And Voucher Report
+                        - generic [ref=e3793] [cursor=pointer]:
+                          - checkbox "Day Part Daily Sales" [ref=e3794]
+                          - text: Day Part Daily Sales
+                        - generic [ref=e3796] [cursor=pointer]:
+                          - checkbox "BIR Sales Summary Report" [ref=e3797]
+                          - text: BIR Sales Summary Report
+                        - generic [ref=e3799] [cursor=pointer]:
+                          - checkbox "BIR Z Report" [ref=e3800]
+                          - text: BIR Z Report
+                        - generic [ref=e3802] [cursor=pointer]:
+                          - checkbox "Payments Breakup Detailed" [ref=e3803]
+                          - text: Payments Breakup Detailed
+                        - generic [ref=e3805] [cursor=pointer]:
+                          - checkbox "View Menu Mix" [ref=e3806]
+                          - text: View Menu Mix
+                        - generic [ref=e3808] [cursor=pointer]:
+                          - checkbox "View Session Wise Item Sales" [ref=e3809]
+                          - text: View Session Wise Item Sales
+                        - generic [ref=e3811] [cursor=pointer]:
+                          - checkbox "View CRM Report" [ref=e3812]
+                          - text: View CRM Report
+                        - generic [ref=e3814] [cursor=pointer]:
+                          - checkbox "View Bill And Customer Consolidate" [ref=e3815]
+                          - text: View Bill And Customer Consolidate
+                        - generic [ref=e3817] [cursor=pointer]:
+                          - checkbox "View Call Details Report" [ref=e3818]
+                          - text: View Call Details Report
+                        - generic [ref=e3820] [cursor=pointer]:
+                          - checkbox "View Card Report" [ref=e3821]
+                          - text: View Card Report
+                        - generic [ref=e3823] [cursor=pointer]:
+                          - checkbox "View Taxation Report" [ref=e3824]
+                          - text: View Taxation Report
+                        - generic [ref=e3826] [cursor=pointer]:
+                          - checkbox "View Settlement Report" [ref=e3827]
+                          - text: View Settlement Report
+                        - generic [ref=e3829] [cursor=pointer]:
+                          - checkbox "View Online/Others Payments Detailed" [ref=e3830]
+                          - text: View Online/Others Payments Detailed
+                        - generic [ref=e3832] [cursor=pointer]:
+                          - checkbox "View Online/Others Payments Consolidated" [ref=e3833]
+                          - text: View Online/Others Payments Consolidated
+                        - generic [ref=e3835] [cursor=pointer]:
+                          - checkbox "View Coupon Report" [ref=e3836]
+                          - text: View Coupon Report
+                        - generic [ref=e3838] [cursor=pointer]:
+                          - checkbox "View Instance Wise" [ref=e3839]
+                          - text: View Instance Wise
+                        - generic [ref=e3841] [cursor=pointer]:
+                          - checkbox "View Delivery Report" [ref=e3842]
+                          - text: View Delivery Report
+                        - generic [ref=e3844] [cursor=pointer]:
+                          - checkbox "View Daily Sales" [ref=e3845]
+                          - text: View Daily Sales
+                        - generic [ref=e3847] [cursor=pointer]:
+                          - checkbox "View Daily Sales Summary" [ref=e3848]
+                          - text: View Daily Sales Summary
+                        - generic [ref=e3850] [cursor=pointer]:
+                          - checkbox "View Day Wise Sales Report" [ref=e3851]
+                          - text: View Day Wise Sales Report
+                        - generic [ref=e3853] [cursor=pointer]:
+                          - checkbox "View Source Wise Analysis Report" [ref=e3854]
+                          - text: View Source Wise Analysis Report
+                        - generic [ref=e3856] [cursor=pointer]:
+                          - checkbox "View Daily Sales Report Detailed" [ref=e3857]
+                          - text: View Daily Sales Report Detailed
+                        - generic [ref=e3859] [cursor=pointer]:
+                          - checkbox "View Day Closing Report" [ref=e3860]
+                          - text: View Day Closing Report
+                        - generic [ref=e3862] [cursor=pointer]:
+                          - checkbox "View Meal Count Report" [ref=e3863]
+                          - text: View Meal Count Report
+                        - generic [ref=e3865] [cursor=pointer]:
+                          - checkbox "MSR Card Reload Report" [ref=e3866]
+                          - text: MSR Card Reload Report
+                        - generic [ref=e3868] [cursor=pointer]:
+                          - checkbox "View KPS Log Report" [ref=e3869]
+                          - text: View KPS Log Report
+                        - generic [ref=e3871] [cursor=pointer]:
+                          - checkbox "View Day Opening Report" [ref=e3872]
+                          - text: View Day Opening Report
+                        - generic [ref=e3874] [cursor=pointer]:
+                          - checkbox "View Wis Report" [ref=e3875]
+                          - text: View Wis Report
+                        - generic [ref=e3877] [cursor=pointer]:
+                          - checkbox "View Source Analysis Summary" [ref=e3878]
+                          - text: View Source Analysis Summary
+                        - generic [ref=e3880] [cursor=pointer]:
+                          - checkbox "View Bill On Hold" [ref=e3881]
+                          - text: View Bill On Hold
+                        - generic [ref=e3883] [cursor=pointer]:
+                          - checkbox "View Bill Wise Sales" [ref=e3884]
+                          - text: View Bill Wise Sales
+                        - generic [ref=e3886] [cursor=pointer]:
+                          - checkbox "View Advanced Booking" [ref=e3887]
+                          - text: View Advanced Booking
+                        - generic [ref=e3889] [cursor=pointer]:
+                          - checkbox "View Day Check Close" [ref=e3890]
+                          - text: View Day Check Close
+                        - generic [ref=e3892] [cursor=pointer]:
+                          - checkbox "View Enterprise Settlement Report" [ref=e3893]
+                          - text: View Enterprise Settlement Report
+                        - generic [ref=e3895] [cursor=pointer]:
+                          - checkbox "View Waiter Report Card" [ref=e3896]
+                          - text: View Waiter Report Card
+                        - generic [ref=e3898] [cursor=pointer]:
+                          - checkbox "View Compare Waiter" [ref=e3899]
+                          - text: View Compare Waiter
+                        - generic [ref=e3901] [cursor=pointer]:
+                          - checkbox "View Delivery Boy Report" [ref=e3902]
+                          - text: View Delivery Boy Report
+                        - generic [ref=e3904] [cursor=pointer]:
+                          - checkbox "View Employee Performance By Categories" [ref=e3905]
+                          - text: View Employee Performance By Categories
+                        - generic [ref=e3907] [cursor=pointer]:
+                          - checkbox "View Petty Cash" [ref=e3908]
+                          - text: View Petty Cash
+                        - generic [ref=e3910] [cursor=pointer]:
+                          - checkbox "View Shift Report" [ref=e3911]
+                          - text: View Shift Report
+                        - generic [ref=e3913] [cursor=pointer]:
+                          - checkbox "View No Feedback Report" [ref=e3914]
+                          - text: View No Feedback Report
+                        - generic [ref=e3916] [cursor=pointer]:
+                          - checkbox "View Revenue Report" [ref=e3917]
+                          - text: View Revenue Report
+                        - generic [ref=e3919] [cursor=pointer]:
+                          - checkbox "View Delivery Audit Report" [ref=e3920]
+                          - text: View Delivery Audit Report
+                        - generic [ref=e3922] [cursor=pointer]:
+                          - checkbox "View Product Report" [ref=e3923]
+                          - text: View Product Report
+                        - generic [ref=e3925] [cursor=pointer]:
+                          - checkbox "View Online Orders Report" [ref=e3926]
+                          - text: View Online Orders Report
+                        - generic [ref=e3928] [cursor=pointer]:
+                          - checkbox "View TTR Settlement Report" [ref=e3929]
+                          - text: View TTR Settlement Report
+                        - generic [ref=e3931] [cursor=pointer]:
+                          - checkbox "View BTC Settlement Report" [ref=e3932]
+                          - text: View BTC Settlement Report
+                        - generic [ref=e3934] [cursor=pointer]:
+                          - checkbox "View Rejected Online Orders Report" [ref=e3935]
+                          - text: View Rejected Online Orders Report
+                        - generic [ref=e3937] [cursor=pointer]:
+                          - checkbox "View Daily Sales Breakup" [ref=e3938]
+                          - text: View Daily Sales Breakup
+                        - generic [ref=e3940] [cursor=pointer]:
+                          - checkbox "View Food And Liquor Report" [ref=e3941]
+                          - text: View Food And Liquor Report
+                        - generic [ref=e3943] [cursor=pointer]:
+                          - checkbox "View Itemwise GST Report" [ref=e3944]
+                          - text: View Itemwise GST Report
+                        - generic [ref=e3946] [cursor=pointer]:
+                          - checkbox "View GSTwise Report" [ref=e3947]
+                          - text: View GSTwise Report
+                        - generic [ref=e3949] [cursor=pointer]:
+                          - checkbox "View Hsn Report" [ref=e3950]
+                          - text: View Hsn Report
+                        - generic [ref=e3952] [cursor=pointer]:
+                          - checkbox "View Items Per Bill Count" [ref=e3953]
+                          - text: View Items Per Bill Count
+                        - generic [ref=e3955] [cursor=pointer]:
+                          - checkbox "View Non-GSTwise Report" [ref=e3956]
+                          - text: View Non-GSTwise Report
+                        - generic [ref=e3958] [cursor=pointer]:
+                          - checkbox "View Sessions Covers Report" [ref=e3959]
+                          - text: View Sessions Covers Report
+                        - generic [ref=e3961] [cursor=pointer]:
+                          - checkbox "View Tips Report" [ref=e3962]
+                          - text: View Tips Report
+                        - generic [ref=e3964] [cursor=pointer]:
+                          - checkbox "View Items By Source" [ref=e3965]
+                          - text: View Items By Source
+                        - generic [ref=e3967] [cursor=pointer]:
+                          - checkbox "View Combo Report" [ref=e3968]
+                          - text: View Combo Report
+                        - generic [ref=e3970] [cursor=pointer]:
+                          - checkbox "View AddOn Report" [ref=e3971]
+                          - text: View AddOn Report
+                        - generic [ref=e3973] [cursor=pointer]:
+                          - checkbox "View BTS ItemWise Report" [ref=e3974]
+                          - text: View BTS ItemWise Report
+                        - generic [ref=e3976] [cursor=pointer]:
+                          - checkbox "View Product Price Variation Report" [ref=e3977]
+                          - text: View Product Price Variation Report
+                        - generic [ref=e3979] [cursor=pointer]:
+                          - checkbox "View Non Taxable Items" [ref=e3980]
+                          - text: View Non Taxable Items
+                        - generic [ref=e3982] [cursor=pointer]:
+                          - checkbox "View Bill Wise Sales With GST Breakup" [ref=e3983]
+                          - text: View Bill Wise Sales With GST Breakup
+                        - generic [ref=e3985] [cursor=pointer]:
+                          - checkbox "View Download Reports" [ref=e3986]
+                          - text: View Download Reports
+                        - generic [ref=e3988] [cursor=pointer]:
+                          - checkbox "Income Analysis" [ref=e3989]
+                          - text: Income Analysis
+                        - generic [ref=e3991] [cursor=pointer]:
+                          - checkbox "Forecast Comparison" [ref=e3992]
+                          - text: Forecast Comparison
+                        - generic [ref=e3994] [cursor=pointer]:
+                          - checkbox "MTD DSR Comparison" [ref=e3995]
+                          - text: MTD DSR Comparison
+                        - generic [ref=e3997] [cursor=pointer]:
+                          - checkbox "Hourly Item Detail Billwise With Settlement Mode" [ref=e3998]
+                          - text: Hourly Item Detail Billwise With Settlement Mode
+                        - generic [ref=e4000] [cursor=pointer]:
+                          - checkbox "View Item Stock Status" [ref=e4001]
+                          - text: View Item Stock Status
+                        - generic [ref=e4003] [cursor=pointer]:
+                          - checkbox "Food Cost Report" [ref=e4004]
+                          - text: Food Cost Report
+                        - generic [ref=e4006] [cursor=pointer]:
+                          - checkbox "KDS Report" [ref=e4007]
+                          - text: KDS Report
+                        - generic [ref=e4009] [cursor=pointer]:
+                          - checkbox "Tax Invoice Report" [ref=e4010]
+                          - text: Tax Invoice Report
+                        - generic [ref=e4012] [cursor=pointer]:
+                          - checkbox "Online Order Payment Details Report" [ref=e4013]
+                          - text: Online Order Payment Details Report
+                        - generic [ref=e4015] [cursor=pointer]:
+                          - checkbox "Banquet Function List Report" [ref=e4016]
+                          - text: Banquet Function List Report
+                        - generic [ref=e4018] [cursor=pointer]:
+                          - checkbox "Banquet Sales Register" [ref=e4019]
+                          - text: Banquet Sales Register
+                        - generic [ref=e4021] [cursor=pointer]:
+                          - checkbox "PMS Error Logs Report" [ref=e4022]
+                          - text: PMS Error Logs Report
+                        - generic [ref=e4024] [cursor=pointer]:
+                          - checkbox "Offline Logs Report" [ref=e4025]
+                          - text: Offline Logs Report
+                        - generic [ref=e4027] [cursor=pointer]:
+                          - checkbox "Aggregator Status Report" [ref=e4028]
+                          - text: Aggregator Status Report
+                        - generic [ref=e4030] [cursor=pointer]:
+                          - checkbox "Day Wise Sales Register" [ref=e4031]
+                          - text: Day Wise Sales Register
+                        - generic [ref=e4033] [cursor=pointer]:
+                          - checkbox "Advance Booking Itemwise Consolidated" [ref=e4034]
+                          - text: Advance Booking Itemwise Consolidated
+                        - generic [ref=e4036] [cursor=pointer]:
+                          - checkbox "Section Tabwise Sales" [ref=e4037]
+                          - text: Section Tabwise Sales
+                        - generic [ref=e4039] [cursor=pointer]:
+                          - checkbox "Instance Wise GST" [ref=e4040]
+                          - text: Instance Wise GST
+                        - generic [ref=e4042] [cursor=pointer]:
+                          - checkbox "Refund Item Detail" [ref=e4043]
+                          - text: Refund Item Detail
+                        - generic [ref=e4045] [cursor=pointer]:
+                          - checkbox "Staff Meal Report" [ref=e4046]
+                          - text: Staff Meal Report
+                        - generic [ref=e4048] [cursor=pointer]:
+                          - checkbox "Item Comment Wise Consolidated Report" [ref=e4049]
+                          - text: Item Comment Wise Consolidated Report
+                        - generic [ref=e4051] [cursor=pointer]:
+                          - checkbox "Location Wise Sales Report" [ref=e4052]
+                          - text: Location Wise Sales Report
+                        - generic [ref=e4054] [cursor=pointer]:
+                          - checkbox "Source Wise Consolidated Report" [ref=e4055]
+                          - text: Source Wise Consolidated Report
+                        - generic [ref=e4057] [cursor=pointer]:
+                          - checkbox "Day Wise Revenue Report" [ref=e4058]
+                          - text: Day Wise Revenue Report
+                        - generic [ref=e4060] [cursor=pointer]:
+                          - checkbox "GSTR Report" [ref=e4061]
+                          - text: GSTR Report
+                        - generic [ref=e4063] [cursor=pointer]:
+                          - checkbox "Tab-wise GST Report" [ref=e4064]
+                          - text: Tab-wise GST Report
+                        - generic [ref=e4066] [cursor=pointer]:
+                          - checkbox "Billwise HSN GST" [ref=e4067]
+                          - text: Billwise HSN GST
+                        - generic [ref=e4069] [cursor=pointer]:
+                          - checkbox "CashierWise X-Report" [ref=e4070]
+                          - text: CashierWise X-Report
+                        - generic [ref=e4072] [cursor=pointer]:
+                          - checkbox "Bir Audit Log Report" [ref=e4073]
+                          - text: Bir Audit Log Report
+                        - generic [ref=e4075] [cursor=pointer]:
+                          - checkbox "NAAC Report" [ref=e4076]
+                          - text: NAAC Report
+                        - generic [ref=e4078] [cursor=pointer]:
+                          - checkbox "Solo Parent Report" [ref=e4079]
+                          - text: Solo Parent Report
+                        - generic [ref=e4081] [cursor=pointer]:
+                          - checkbox "PWD Sales Report" [ref=e4082]
+                          - text: PWD Sales Report
+                        - generic [ref=e4084] [cursor=pointer]:
+                          - checkbox "Senior Citizen Sales Report" [ref=e4085]
+                          - text: Senior Citizen Sales Report
+                        - generic [ref=e4087] [cursor=pointer]:
+                          - checkbox "20 E Journal Report" [ref=e4088]
+                          - text: 20 E Journal Report
+                      - generic [ref=e4091]:
+                        - generic [ref=e4093]:
+                          - checkbox "SMS Dashboard" [ref=e4094]
+                          - text: SMS Dashboard
+                        - generic [ref=e4096] [cursor=pointer]:
+                          - checkbox "View SMS Dashboard" [ref=e4097]
+                          - text: View SMS Dashboard
+                      - generic [ref=e4100]:
+                        - generic [ref=e4102]:
+                          - checkbox "Settings" [ref=e4103]
+                          - text: Settings
+                        - generic [ref=e4105] [cursor=pointer]:
+                          - checkbox "General Settings" [checked] [ref=e4106]
+                          - text: General Settings
+                        - generic [ref=e4108] [cursor=pointer]:
+                          - checkbox "SMS Settings" [checked] [ref=e4109]
+                          - text: SMS Settings
+                        - generic [ref=e4111] [cursor=pointer]:
+                          - checkbox "WhatsApp Settings" [ref=e4112]
+                          - text: WhatsApp Settings
+                        - generic [ref=e4114] [cursor=pointer]:
+                          - checkbox "Taxation Settings" [ref=e4115]
+                          - text: Taxation Settings
+                        - generic [ref=e4117] [cursor=pointer]:
+                          - checkbox "Card Settings" [ref=e4118]
+                          - text: Card Settings
+                        - generic [ref=e4120] [cursor=pointer]:
+                          - checkbox "Offer Settings" [checked] [ref=e4121]
+                          - text: Offer Settings
+                        - generic [ref=e4123] [cursor=pointer]:
+                          - checkbox "Print Station Settings" [checked] [ref=e4124]
+                          - text: Print Station Settings
+                        - generic [ref=e4126] [cursor=pointer]:
+                          - checkbox "Enable PPS" [ref=e4127]
+                          - text: Enable PPS
+                      - generic [ref=e4130]:
+                        - generic [ref=e4132]:
+                          - checkbox "Staff Meal Settings" [ref=e4133]
+                          - text: Staff Meal Settings
+                        - generic [ref=e4135] [cursor=pointer]:
+                          - checkbox "Allow Staff Meal" [ref=e4136]
+                          - text: Allow Staff Meal
+                      - generic [ref=e4141]:
+                        - generic [ref=e4143]:
+                          - checkbox "Table Management" [ref=e4144]
+                          - text: Table Management
+                        - generic [ref=e4146] [cursor=pointer]:
+                          - checkbox "Disable Begin Table" [ref=e4147]
+                          - text: Disable Begin Table
+                        - generic [ref=e4149] [cursor=pointer]:
+                          - checkbox "Disable Pickup Table" [ref=e4150]
+                          - text: Disable Pickup Table
+                      - generic [ref=e4153]:
+                        - generic [ref=e4155]:
+                          - checkbox "Tip Management" [ref=e4156]
+                          - text: Tip Management
+                        - generic [ref=e4158] [cursor=pointer]:
+                          - checkbox "Enable Tip Management Panel" [ref=e4159]
+                          - text: Enable Tip Management Panel
+                      - generic [ref=e4162]:
+                        - generic [ref=e4164]:
+                          - checkbox "Users" [ref=e4165]
+                          - text: Users
+                        - generic [ref=e4167] [cursor=pointer]:
+                          - checkbox "Create User" [ref=e4168]
+                          - text: Create User
+                        - generic [ref=e4170] [cursor=pointer]:
+                          - checkbox "View Users" [ref=e4171]
+                          - text: View Users
+                        - generic [ref=e4173] [cursor=pointer]:
+                          - checkbox "Edit User" [ref=e4174]
+                          - text: Edit User
+                        - generic [ref=e4176] [cursor=pointer]:
+                          - checkbox "Delete User" [ref=e4177]
+                          - text: Delete User
+                      - generic [ref=e4180]:
+                        - generic [ref=e4182]:
+                          - checkbox "Vouchers" [ref=e4183]
+                          - text: Vouchers
+                        - generic [ref=e4185] [cursor=pointer]:
+                          - checkbox "Sell Voucher" [ref=e4186]
+                          - text: Sell Voucher
+                      - generic [ref=e4189]:
+                        - generic [ref=e4191]:
+                          - checkbox "Zatca Phase 2" [ref=e4192]
+                          - text: Zatca Phase 2
+                        - generic [ref=e4194] [cursor=pointer]:
+                          - checkbox "Zatca Phase 2 Authorization" [ref=e4195]
+                          - text: Zatca Phase 2 Authorization
+                        - generic [ref=e4197] [cursor=pointer]:
+                          - checkbox "Zatca Invoice Panel" [ref=e4198]
+                          - text: Zatca Invoice Panel
+                    - generic [ref=e4199]:
+                      - heading "Enterprise Stock Permissions" [level=3] [ref=e4201]:
+                        - generic [ref=e4202]: Enterprise Stock Permissions
+                      - generic [ref=e4205]:
+                        - generic [ref=e4207]:
+                          - checkbox "Publish" [ref=e4208]
+                          - text: Publish
+                        - generic [ref=e4210] [cursor=pointer]:
+                          - checkbox "Publish Deployment Stock" [checked] [ref=e4211]
+                          - text: Publish Deployment Stock
+                      - generic [ref=e4214]:
+                        - generic [ref=e4216]:
+                          - checkbox "Bill Passing" [ref=e4217]
+                          - text: Bill Passing
+                        - generic [ref=e4219] [cursor=pointer]:
+                          - checkbox "Disallow Bill passing" [ref=e4220]
+                          - text: Disallow Bill passing
+                      - generic [ref=e4223]:
+                        - generic [ref=e4225]:
+                          - checkbox "Deployment Items" [ref=e4226]
+                          - text: Deployment Items
+                        - generic [ref=e4228] [cursor=pointer]:
+                          - checkbox "Activate/Deactivate Items" [checked] [ref=e4229]
+                          - text: Activate/Deactivate Items
+                        - generic [ref=e4231] [cursor=pointer]:
+                          - checkbox "Disable Items Editable Fields" [ref=e4232]
+                          - text: Disable Items Editable Fields
+                      - generic [ref=e4235]:
+                        - generic [ref=e4237]:
+                          - checkbox "Data Replication" [ref=e4238]
+                          - text: Data Replication
+                        - generic [ref=e4240] [cursor=pointer]:
+                          - checkbox "Allow Data Replication" [ref=e4241]
+                          - text: Allow Data Replication
+                      - generic [ref=e4244]:
+                        - generic [ref=e4246]:
+                          - checkbox "Indent Pricing" [ref=e4247]
+                          - text: Indent Pricing
+                        - generic [ref=e4249] [cursor=pointer]:
+                          - checkbox "Change Indent Pricing" [checked] [ref=e4250]
+                          - text: Change Indent Pricing
+                      - generic [ref=e4253]:
+                        - generic [ref=e4255]:
+                          - checkbox "Store" [ref=e4256]
+                          - text: Store
+                        - generic [ref=e4258] [cursor=pointer]:
+                          - checkbox "Create Store" [checked] [ref=e4259]
+                          - text: Create Store
+                        - generic [ref=e4261] [cursor=pointer]:
+                          - checkbox "Delete Store" [checked] [ref=e4262]
+                          - text: Delete Store
+                        - generic [ref=e4264] [cursor=pointer]:
+                          - checkbox "Edit Store" [checked] [ref=e4265]
+                          - text: Edit Store
+                      - generic [ref=e4268]:
+                        - generic [ref=e4270]:
+                          - checkbox "Kitchen" [ref=e4271]
+                          - text: Kitchen
+                        - generic [ref=e4273] [cursor=pointer]:
+                          - checkbox "Assign Item To Kitchen" [checked] [ref=e4274]
+                          - text: Assign Item To Kitchen
+                        - generic [ref=e4276] [cursor=pointer]:
+                          - checkbox "Create Kitchen" [checked] [ref=e4277]
+                          - text: Create Kitchen
+                        - generic [ref=e4279] [cursor=pointer]:
+                          - checkbox "Delete Kitchen" [checked] [ref=e4280]
+                          - text: Delete Kitchen
+                        - generic [ref=e4282] [cursor=pointer]:
+                          - checkbox "Edit Kitchen" [checked] [ref=e4283]
+                          - text: Edit Kitchen
+                        - generic [ref=e4285] [cursor=pointer]:
+                          - checkbox "Use Kitchen Item Tab Mapping" [ref=e4286]
+                          - text: Use Kitchen Item Tab Mapping
+                      - generic [ref=e4289]:
+                        - generic [ref=e4291]:
+                          - checkbox "Vendor" [ref=e4292]
+                          - text: Vendor
+                        - generic [ref=e4294] [cursor=pointer]:
+                          - checkbox "Create Vendor" [checked] [ref=e4295]
+                          - text: Create Vendor
+                        - generic [ref=e4297] [cursor=pointer]:
+                          - checkbox "Delete Vendor" [checked] [ref=e4298]
+                          - text: Delete Vendor
+                        - generic [ref=e4300] [cursor=pointer]:
+                          - checkbox "Edit Vendor" [checked] [ref=e4301]
+                          - text: Edit Vendor
+                      - generic [ref=e4304]:
+                        - generic [ref=e4306]:
+                          - checkbox "Receiver" [ref=e4307]
+                          - text: Receiver
+                        - generic [ref=e4309] [cursor=pointer]:
+                          - checkbox "Create Receiver" [ref=e4310]
+                          - text: Create Receiver
+                        - generic [ref=e4312] [cursor=pointer]:
+                          - checkbox "Delete Receiver" [ref=e4313]
+                          - text: Delete Receiver
+                        - generic [ref=e4315] [cursor=pointer]:
+                          - checkbox "Edit Receiver" [ref=e4316]
+                          - text: Edit Receiver
+                      - generic [ref=e4319]:
+                        - generic [ref=e4321]:
+                          - checkbox "Item->Store" [ref=e4322]
+                          - text: Item->Store
+                        - generic [ref=e4324] [cursor=pointer]:
+                          - checkbox "Assign Items to Store" [checked] [ref=e4325]
+                          - text: Assign Items to Store
+                        - generic [ref=e4327] [cursor=pointer]:
+                          - checkbox "Change Re-Order Level" [checked] [ref=e4328]
+                          - text: Change Re-Order Level
+                        - generic [ref=e4330] [cursor=pointer]:
+                          - checkbox "Unassign Items to Store" [checked] [ref=e4331]
+                          - text: Unassign Items to Store
+                      - generic [ref=e4334]:
+                        - generic [ref=e4336]:
+                          - checkbox "Item->Vendor" [ref=e4337]
+                          - text: Item->Vendor
+                        - generic [ref=e4339] [cursor=pointer]:
+                          - checkbox "Assign Items to Vendor" [checked] [ref=e4340]
+                          - text: Assign Items to Vendor
+                        - generic [ref=e4342] [cursor=pointer]:
+                          - checkbox "Edit Pricing" [checked] [ref=e4343]
+                          - text: Edit Pricing
+                        - generic [ref=e4345] [cursor=pointer]:
+                          - checkbox "Map Taxes" [ref=e4346]
+                          - text: Map Taxes
+                        - generic [ref=e4348] [cursor=pointer]:
+                          - checkbox "Unassign Items to Vendor" [checked] [ref=e4349]
+                          - text: Unassign Items to Vendor
+                      - generic [ref=e4352]:
+                        - generic [ref=e4354]:
+                          - checkbox "Item->Receiver" [ref=e4355]
+                          - text: Item->Receiver
+                        - generic [ref=e4357] [cursor=pointer]:
+                          - checkbox "Assign Items to Receiver" [checked] [ref=e4358]
+                          - text: Assign Items to Receiver
+                        - generic [ref=e4360] [cursor=pointer]:
+                          - checkbox "Edit Pricing" [checked] [ref=e4361]
+                          - text: Edit Pricing
+                        - generic [ref=e4363] [cursor=pointer]:
+                          - checkbox "Unassign Items to Receiver" [checked] [ref=e4364]
+                          - text: Unassign Items to Receiver
+                      - generic [ref=e4367]:
+                        - generic [ref=e4369]:
+                          - checkbox "Deployment Brand Item" [ref=e4370]
+                          - text: Deployment Brand Item
+                        - generic [ref=e4372] [cursor=pointer]:
+                          - checkbox "Change Portion" [checked] [ref=e4373]
+                          - text: Change Portion
+                      - generic [ref=e4376]:
+                        - generic [ref=e4378]:
+                          - checkbox "Deployment Print" [ref=e4379]
+                          - text: Deployment Print
+                        - generic [ref=e4381] [cursor=pointer]:
+                          - checkbox "Edit Print" [checked] [ref=e4382]
+                          - text: Edit Print
+                      - generic [ref=e4385]:
+                        - generic [ref=e4387]:
+                          - checkbox "Deployment Settings" [ref=e4388]
+                          - text: Deployment Settings
+                        - generic [ref=e4390] [cursor=pointer]:
+                          - checkbox "Allow User Assignment" [checked] [ref=e4391]
+                          - text: Allow User Assignment
+                        - generic [ref=e4393] [cursor=pointer]:
+                          - checkbox "Edit Settings" [checked] [ref=e4394]
+                          - text: Edit Settings
+                        - generic [ref=e4396] [cursor=pointer]:
+                          - checkbox "Enable Budget Assignment" [ref=e4397]
+                          - text: Enable Budget Assignment
+                        - generic [ref=e4399] [cursor=pointer]:
+                          - checkbox "Hide Automation Tab" [ref=e4400]
+                          - text: Hide Automation Tab
+                        - generic [ref=e4402] [cursor=pointer]:
+                          - checkbox "Hide Default Costing Tab" [ref=e4403]
+                          - text: Hide Default Costing Tab
+                        - generic [ref=e4405] [cursor=pointer]:
+                          - checkbox "Hide Franchise Tab" [ref=e4406]
+                          - text: Hide Franchise Tab
+                        - generic [ref=e4408] [cursor=pointer]:
+                          - checkbox "Hide Prefixes Tab" [ref=e4409]
+                          - text: Hide Prefixes Tab
+                        - generic [ref=e4411] [cursor=pointer]:
+                          - checkbox "Hide Receiver Tab" [ref=e4412]
+                          - text: Hide Receiver Tab
+                        - generic [ref=e4414] [cursor=pointer]:
+                          - checkbox "Hide Supplier Tab" [ref=e4415]
+                          - text: Hide Supplier Tab
+                      - generic [ref=e4418]:
+                        - generic [ref=e4420]:
+                          - checkbox "Item->PPGM" [ref=e4421]
+                          - text: Item->PPGM
+                        - generic [ref=e4423] [cursor=pointer]:
+                          - checkbox "Item->PPGM" [ref=e4424]
+                          - text: Item->PPGM
+                      - generic [ref=e4427]:
+                        - generic [ref=e4429]:
+                          - checkbox "Deployment Summary" [ref=e4430]
+                          - text: Deployment Summary
+                        - generic [ref=e4432] [cursor=pointer]:
+                          - checkbox "Deployment Summary" [ref=e4433]
+                          - text: Deployment Summary
+                      - generic [ref=e4436]:
+                        - generic [ref=e4438]:
+                          - checkbox "Entries" [ref=e4439]
+                          - text: Entries
+                        - generic [ref=e4441] [cursor=pointer]:
+                          - checkbox "Allow Back Date Entry" [ref=e4442]
+                          - text: Allow Back Date Entry
+                        - generic [ref=e4444] [cursor=pointer]:
+                          - checkbox "Create Template" [checked] [ref=e4445]
+                          - text: Create Template
+                        - generic [ref=e4447] [cursor=pointer]:
+                          - checkbox "delete Template" [checked] [ref=e4448]
+                          - text: delete Template
+                        - generic [ref=e4450] [cursor=pointer]:
+                          - checkbox "Edit Template" [checked] [ref=e4451]
+                          - text: Edit Template
+                        - generic [ref=e4453] [cursor=pointer]:
+                          - checkbox "Enable Opening Stock" [checked] [ref=e4454]
+                          - text: Enable Opening Stock
+                        - generic [ref=e4456] [cursor=pointer]:
+                          - checkbox "Enable Physical Stock" [checked] [ref=e4457]
+                          - text: Enable Physical Stock
+                        - generic [ref=e4459] [cursor=pointer]:
+                          - checkbox "Enable Processed Food Entry" [checked] [ref=e4460]
+                          - text: Enable Processed Food Entry
+                        - generic [ref=e4462] [cursor=pointer]:
+                          - checkbox "Enable Semi Processed Food Entry" [checked] [ref=e4463]
+                          - text: Enable Semi Processed Food Entry
+                        - generic [ref=e4465] [cursor=pointer]:
+                          - checkbox "Enable Stock Entry" [checked] [ref=e4466]
+                          - text: Enable Stock Entry
+                        - generic [ref=e4468] [cursor=pointer]:
+                          - checkbox "Enable Stock Sale" [checked] [ref=e4469]
+                          - text: Enable Stock Sale
+                        - generic [ref=e4471] [cursor=pointer]:
+                          - checkbox "Enable Stock Transfer" [checked] [ref=e4472]
+                          - text: Enable Stock Transfer
+                        - generic [ref=e4474] [cursor=pointer]:
+                          - checkbox "Enable Wastage" [checked] [ref=e4475]
+                          - text: Enable Wastage
+                      - generic [ref=e4478]:
+                        - generic [ref=e4480]:
+                          - checkbox "Edit Entries" [ref=e4481]
+                          - text: Edit Entries
+                        - generic [ref=e4483] [cursor=pointer]:
+                          - checkbox "Edit Opening Stock" [checked] [ref=e4484]
+                          - text: Edit Opening Stock
+                        - generic [ref=e4486] [cursor=pointer]:
+                          - checkbox "Edit Physical Stock" [checked] [ref=e4487]
+                          - text: Edit Physical Stock
+                        - generic [ref=e4489] [cursor=pointer]:
+                          - checkbox "Edit Processed Food Entry" [checked] [ref=e4490]
+                          - text: Edit Processed Food Entry
+                        - generic [ref=e4492] [cursor=pointer]:
+                          - checkbox "Edit Semi Processed Food Entry" [checked] [ref=e4493]
+                          - text: Edit Semi Processed Food Entry
+                        - generic [ref=e4495] [cursor=pointer]:
+                          - checkbox "Edit Stock Entry" [checked] [ref=e4496]
+                          - text: Edit Stock Entry
+                        - generic [ref=e4498] [cursor=pointer]:
+                          - checkbox "Edit Stock Sale" [checked] [ref=e4499]
+                          - text: Edit Stock Sale
+                        - generic [ref=e4501] [cursor=pointer]:
+                          - checkbox "Edit Stock Transfer" [checked] [ref=e4502]
+                          - text: Edit Stock Transfer
+                        - generic [ref=e4504] [cursor=pointer]:
+                          - checkbox "Edit Wastage" [checked] [ref=e4505]
+                          - text: Edit Wastage
+                      - generic [ref=e4508]:
+                        - generic [ref=e4510]:
+                          - checkbox "Indent" [ref=e4511]
+                          - text: Indent
+                        - generic [ref=e4513] [cursor=pointer]:
+                          - checkbox "Indent Advance Orders Tab" [ref=e4514]
+                          - text: Indent Advance Orders Tab
+                        - generic [ref=e4516] [cursor=pointer]:
+                          - checkbox "Allow Material Transfer" [ref=e4517]
+                          - text: Allow Material Transfer
+                        - generic [ref=e4519] [cursor=pointer]:
+                          - checkbox "Consolidate Indent Requirement" [ref=e4520]
+                          - text: Consolidate Indent Requirement
+                        - generic [ref=e4522] [cursor=pointer]:
+                          - checkbox "Create Template" [ref=e4523]
+                          - text: Create Template
+                        - generic [ref=e4525] [cursor=pointer]:
+                          - checkbox "Delete Indent" [checked] [ref=e4526]
+                          - text: Delete Indent
+                        - generic [ref=e4528] [cursor=pointer]:
+                          - checkbox "Delete consolidated estimate" [ref=e4529]
+                          - text: Delete consolidated estimate
+                        - generic [ref=e4531] [cursor=pointer]:
+                          - checkbox "Delete Template" [ref=e4532]
+                          - text: Delete Template
+                        - generic [ref=e4534] [cursor=pointer]:
+                          - checkbox "Indent Direct Dispatch" [ref=e4535]
+                          - text: Indent Direct Dispatch
+                        - generic [ref=e4537] [cursor=pointer]:
+                          - checkbox "Edit Consolidated Indent Requirement Qty" [ref=e4538]
+                          - text: Edit Consolidated Indent Requirement Qty
+                        - generic [ref=e4540] [cursor=pointer]:
+                          - checkbox "Edit Qty To Be Prepared" [ref=e4541]
+                          - text: Edit Qty To Be Prepared
+                        - generic [ref=e4543] [cursor=pointer]:
+                          - checkbox "Estimate and transfer raw materials for consolidated items" [ref=e4544]
+                          - text: Estimate and transfer raw materials for consolidated items
+                        - generic [ref=e4546] [cursor=pointer]:
+                          - checkbox "Estimate Raw Material" [ref=e4547]
+                          - text: Estimate Raw Material
+                        - generic [ref=e4549] [cursor=pointer]:
+                          - checkbox "Generate Indent" [checked] [ref=e4550]
+                          - text: Generate Indent
+                        - generic [ref=e4552] [cursor=pointer]:
+                          - checkbox "Generate Bulk Return" [ref=e4553]
+                          - text: Generate Bulk Return
+                        - generic [ref=e4555] [cursor=pointer]:
+                          - checkbox "Generate Indent Return" [checked] [ref=e4556]
+                          - text: Generate Indent Return
+                        - generic [ref=e4558] [cursor=pointer]:
+                          - checkbox "Modify Indent" [ref=e4559]
+                          - text: Modify Indent
+                        - generic [ref=e4561] [cursor=pointer]:
+                          - checkbox "View Pending Indent" [checked] [ref=e4562]
+                          - text: View Pending Indent
+                        - generic [ref=e4564] [cursor=pointer]:
+                          - checkbox "Process Bulk Return" [ref=e4565]
+                          - text: Process Bulk Return
+                        - generic [ref=e4567] [cursor=pointer]:
+                          - checkbox "Process Indent Return" [checked] [ref=e4568]
+                          - text: Process Indent Return
+                        - generic [ref=e4570] [cursor=pointer]:
+                          - checkbox "Process Suspicious" [checked] [ref=e4571]
+                          - text: Process Suspicious
+                        - generic [ref=e4573] [cursor=pointer]:
+                          - checkbox "Receive Indent" [checked] [ref=e4574]
+                          - text: Receive Indent
+                        - generic [ref=e4576] [cursor=pointer]:
+                          - checkbox "Supply Indent" [checked] [ref=e4577]
+                          - text: Supply Indent
+                      - generic [ref=e4580]:
+                        - generic [ref=e4582]:
+                          - checkbox "Sales Order" [ref=e4583]
+                          - text: Sales Order
+                        - generic [ref=e4585] [cursor=pointer]:
+                          - checkbox "Delete sales order" [ref=e4586]
+                          - text: Delete sales order
+                        - generic [ref=e4588] [cursor=pointer]:
+                          - checkbox "Generate Sales Invoice" [ref=e4589]
+                          - text: Generate Sales Invoice
+                        - generic [ref=e4591] [cursor=pointer]:
+                          - checkbox "Process production request" [ref=e4592]
+                          - text: Process production request
+                        - generic [ref=e4594] [cursor=pointer]:
+                          - checkbox "Process Open Sales Order" [ref=e4595]
+                          - text: Process Open Sales Order
+                        - generic [ref=e4597] [cursor=pointer]:
+                          - checkbox "Raise production request" [ref=e4598]
+                          - text: Raise production request
+                        - generic [ref=e4600] [cursor=pointer]:
+                          - checkbox "Reprint Sales Invoice" [ref=e4601]
+                          - text: Reprint Sales Invoice
+                        - generic [ref=e4603] [cursor=pointer]:
+                          - checkbox "Generate Sales Order" [ref=e4604]
+                          - text: Generate Sales Order
+                        - generic [ref=e4606] [cursor=pointer]:
+                          - checkbox "Open Return Sales Order" [ref=e4607]
+                          - text: Open Return Sales Order
+                        - generic [ref=e4609] [cursor=pointer]:
+                          - checkbox "Supply Sales Order" [ref=e4610]
+                          - text: Supply Sales Order
+                      - generic [ref=e4613]:
+                        - generic [ref=e4615]:
+                          - checkbox "Internal Indent" [ref=e4616]
+                          - text: Internal Indent
+                        - generic [ref=e4618] [cursor=pointer]:
+                          - checkbox "Approve Internal Indent" [ref=e4619]
+                          - text: Approve Internal Indent
+                        - generic [ref=e4621] [cursor=pointer]:
+                          - checkbox "Create Template" [ref=e4622]
+                          - text: Create Template
+                        - generic [ref=e4624] [cursor=pointer]:
+                          - checkbox "Delete Internal Indent" [checked] [ref=e4625]
+                          - text: Delete Internal Indent
+                        - generic [ref=e4627] [cursor=pointer]:
+                          - checkbox "Delete Template" [ref=e4628]
+                          - text: Delete Template
+                        - generic [ref=e4630] [cursor=pointer]:
+                          - checkbox "Direct Dispatch Internal Indent" [ref=e4631]
+                          - text: Direct Dispatch Internal Indent
+                        - generic [ref=e4633] [cursor=pointer]:
+                          - checkbox "Estimation Of Raw Materials" [ref=e4634]
+                          - text: Estimation Of Raw Materials
+                        - generic [ref=e4636] [cursor=pointer]:
+                          - checkbox "Generate Internal Indent" [checked] [ref=e4637]
+                          - text: Generate Internal Indent
+                        - generic [ref=e4639] [cursor=pointer]:
+                          - checkbox "Generate Internal Indent Return" [checked] [ref=e4640]
+                          - text: Generate Internal Indent Return
+                        - generic [ref=e4642] [cursor=pointer]:
+                          - checkbox "Modify Internal Indent" [ref=e4643]
+                          - text: Modify Internal Indent
+                        - generic [ref=e4645] [cursor=pointer]:
+                          - checkbox "Process Internal Indent Return" [checked] [ref=e4646]
+                          - text: Process Internal Indent Return
+                        - generic [ref=e4648] [cursor=pointer]:
+                          - checkbox "Process Internal Suspicious" [checked] [ref=e4649]
+                          - text: Process Internal Suspicious
+                        - generic [ref=e4651] [cursor=pointer]:
+                          - checkbox "Receive Internal Indent" [checked] [ref=e4652]
+                          - text: Receive Internal Indent
+                        - generic [ref=e4654] [cursor=pointer]:
+                          - checkbox "Supply Internal Indent" [checked] [ref=e4655]
+                          - text: Supply Internal Indent
+                        - generic [ref=e4657] [cursor=pointer]:
+                          - checkbox "Convert To Indent" [ref=e4658]
+                          - text: Convert To Indent
+                        - generic [ref=e4660] [cursor=pointer]:
+                          - checkbox "Supply Internal Indent Open" [ref=e4661]
+                          - text: Supply Internal Indent Open
+                        - generic [ref=e4663] [cursor=pointer]:
+                          - checkbox "Supply Internal Indent Settle" [ref=e4664]
+                          - text: Supply Internal Indent Settle
+                      - generic [ref=e4667]:
+                        - generic [ref=e4669]:
+                          - checkbox "Purchase Order" [ref=e4670]
+                          - text: Purchase Order
+                        - generic [ref=e4672] [cursor=pointer]:
+                          - checkbox "Entry Via Purchase Order" [ref=e4673]
+                          - text: Entry Via Purchase Order
+                        - generic [ref=e4675] [cursor=pointer]:
+                          - checkbox "Process ERP Purchase Order" [ref=e4676]
+                          - text: Process ERP Purchase Order
+                        - generic [ref=e4678] [cursor=pointer]:
+                          - checkbox "Modify Purchase Order" [ref=e4679]
+                          - text: Modify Purchase Order
+                        - generic [ref=e4681] [cursor=pointer]:
+                          - checkbox "Modify Standing Purchase Order" [checked] [ref=e4682]
+                          - text: Modify Standing Purchase Order
+                        - generic [ref=e4684] [cursor=pointer]:
+                          - checkbox "Generate Purchase Order" [checked] [ref=e4685]
+                          - text: Generate Purchase Order
+                        - generic [ref=e4687] [cursor=pointer]:
+                          - checkbox "Process Purchase Order" [checked] [ref=e4688]
+                          - text: Process Purchase Order
+                        - generic [ref=e4690] [cursor=pointer]:
+                          - checkbox "PO Settle" [checked] [ref=e4691]
+                          - text: PO Settle
+                        - generic [ref=e4693] [cursor=pointer]:
+                          - checkbox "Generate Standing Purchase Order" [ref=e4694]
+                          - text: Generate Standing Purchase Order
+                        - generic [ref=e4696] [cursor=pointer]:
+                          - checkbox "Process Standing Purchase Order" [ref=e4697]
+                          - text: Process Standing Purchase Order
+                        - generic [ref=e4699] [cursor=pointer]:
+                          - checkbox "Settle Partial SPO" [ref=e4700]
+                          - text: Settle Partial SPO
+                      - generic [ref=e4703]:
+                        - generic [ref=e4705]:
+                          - checkbox "Recipe Report" [ref=e4706]
+                          - text: Recipe Report
+                        - generic [ref=e4708] [cursor=pointer]:
+                          - checkbox "Material Estimation" [checked] [ref=e4709]
+                          - text: Material Estimation
+                        - generic [ref=e4711] [cursor=pointer]:
+                          - checkbox "Deployment Recipe Report" [checked] [ref=e4712]
+                          - text: Deployment Recipe Report
+                      - generic [ref=e4715]:
+                        - generic [ref=e4717]:
+                          - checkbox "Catering & Production" [ref=e4718]
+                          - text: Catering & Production
+                        - generic [ref=e4720] [cursor=pointer]:
+                          - checkbox "Contract" [ref=e4721]
+                          - text: Contract
+                        - generic [ref=e4723] [cursor=pointer]:
+                          - checkbox "Kitchen Production Sheet" [ref=e4724]
+                          - text: Kitchen Production Sheet
+                        - generic [ref=e4726] [cursor=pointer]:
+                          - checkbox "Ordering" [ref=e4727]
+                          - text: Ordering
+                        - generic [ref=e4729] [cursor=pointer]:
+                          - checkbox "Production And Balance" [ref=e4730]
+                          - text: Production And Balance
+                        - generic [ref=e4732] [cursor=pointer]:
+                          - checkbox "Import Catering Contracts" [ref=e4733]
+                          - text: Import Catering Contracts
+                        - generic [ref=e4735] [cursor=pointer]:
+                          - checkbox "Disable Catering" [ref=e4736]
+                          - text: Disable Catering
+                      - generic [ref=e4739]:
+                        - generic [ref=e4741]:
+                          - checkbox "Purchase Requisition" [ref=e4742]
+                          - text: Purchase Requisition
+                        - generic [ref=e4744] [cursor=pointer]:
+                          - checkbox "Purchase Order" [ref=e4745]
+                          - text: Purchase Order
+                        - generic [ref=e4747] [cursor=pointer]:
+                          - checkbox "Purchase Requisition" [ref=e4748]
+                          - text: Purchase Requisition
+                        - generic [ref=e4750] [cursor=pointer]:
+                          - checkbox "Settle Partial PR" [ref=e4751]
+                          - text: Settle Partial PR
+                      - generic [ref=e4754]:
+                        - generic [ref=e4756]:
+                          - checkbox "Payment" [ref=e4757]
+                          - text: Payment
+                        - generic [ref=e4759] [cursor=pointer]:
+                          - checkbox "Edit Payment" [checked] [ref=e4760]
+                          - text: Edit Payment
+                        - generic [ref=e4762] [cursor=pointer]:
+                          - checkbox "Make Payment" [checked] [ref=e4763]
+                          - text: Make Payment
+                        - generic [ref=e4765] [cursor=pointer]:
+                          - checkbox "View Payment" [checked] [ref=e4766]
+                          - text: View Payment
+                      - generic [ref=e4769]:
+                        - generic [ref=e4771]:
+                          - checkbox "Gate Pass" [ref=e4772]
+                          - text: Gate Pass
+                        - generic [ref=e4774] [cursor=pointer]:
+                          - checkbox "Process Gate Pass" [ref=e4775]
+                          - text: Process Gate Pass
+                        - generic [ref=e4777] [cursor=pointer]:
+                          - checkbox "Gate Pass Receive" [ref=e4778]
+                          - text: Gate Pass Receive
+                      - generic [ref=e4781]:
+                        - generic [ref=e4783]:
+                          - checkbox "Enterprise Stock Reports" [ref=e4784]
+                          - text: Enterprise Stock Reports
+                        - generic [ref=e4786] [cursor=pointer]:
+                          - checkbox "View Advance Ordering Report" [ref=e4787]
+                          - text: View Advance Ordering Report
+                        - generic [ref=e4789] [cursor=pointer]:
+                          - checkbox "View Bill Passing Report" [ref=e4790]
+                          - text: View Bill Passing Report
+                        - generic [ref=e4792] [cursor=pointer]:
+                          - checkbox "View Booking Journal Report" [ref=e4793]
+                          - text: View Booking Journal Report
+                        - generic [ref=e4795] [cursor=pointer]:
+                          - checkbox "Bulk Return Report" [ref=e4796]
+                          - text: Bulk Return Report
+                        - generic [ref=e4798] [cursor=pointer]:
+                          - checkbox "View Client wise Fqqt Session wise" [ref=e4799]
+                          - text: View Client wise Fqqt Session wise
+                        - generic [ref=e4801] [cursor=pointer]:
+                          - checkbox "View Closing Stock Report" [ref=e4802]
+                          - text: View Closing Stock Report
+                        - generic [ref=e4804] [cursor=pointer]:
+                          - checkbox "Catering COGS Report" [ref=e4805]
+                          - text: Catering COGS Report
+                        - generic [ref=e4807] [cursor=pointer]:
+                          - checkbox "Consolidated Sales Order Report Receiver Wise" [ref=e4808]
+                          - text: Consolidated Sales Order Report Receiver Wise
+                        - generic [ref=e4810] [cursor=pointer]:
+                          - checkbox "Consolidated Indent Dispatch Report Outlet Wise" [ref=e4811]
+                          - text: Consolidated Indent Dispatch Report Outlet Wise
+                        - generic [ref=e4813] [cursor=pointer]:
+                          - checkbox "View Consolidated Indent Report" [checked] [ref=e4814]
+                          - text: View Consolidated Indent Report
+                        - generic [ref=e4816] [cursor=pointer]:
+                          - checkbox "View Consumption Report" [checked] [ref=e4817]
+                          - text: View Consumption Report
+                        - generic [ref=e4819] [cursor=pointer]:
+                          - checkbox "Contract History Report" [ref=e4820]
+                          - text: Contract History Report
+                        - generic [ref=e4822] [cursor=pointer]:
+                          - checkbox "Catering Contract Invoice Report" [ref=e4823]
+                          - text: Catering Contract Invoice Report
+                        - generic [ref=e4825] [cursor=pointer]:
+                          - checkbox "Cost Margin Report" [ref=e4826]
+                          - text: Cost Margin Report
+                        - generic [ref=e4828] [cursor=pointer]:
+                          - checkbox "View Cost Percentage Report Clientwise" [ref=e4829]
+                          - text: View Cost Percentage Report Clientwise
+                        - generic [ref=e4831] [cursor=pointer]:
+                          - checkbox "View Cost Percentage Report Clientwise" [ref=e4832]
+                          - text: View Cost Percentage Report Clientwise
+                        - generic [ref=e4834] [cursor=pointer]:
+                          - checkbox "View Cut Code Report" [ref=e4835]
+                          - text: View Cut Code Report
+                        - generic [ref=e4837] [cursor=pointer]:
+                          - checkbox "View Default Cost Report" [ref=e4838]
+                          - text: View Default Cost Report
+                        - generic [ref=e4840] [cursor=pointer]:
+                          - checkbox "View Entry Report" [checked] [ref=e4841]
+                          - text: View Entry Report
+                        - generic [ref=e4843] [cursor=pointer]:
+                          - checkbox "View Entry Sync Report" [ref=e4844]
+                          - text: View Entry Sync Report
+                        - generic [ref=e4846] [cursor=pointer]:
+                          - checkbox "View ERP Vendor Invoice Report" [ref=e4847]
+                          - text: View ERP Vendor Invoice Report
+                        - generic [ref=e4849] [cursor=pointer]:
+                          - checkbox "View Expiry Report" [ref=e4850]
+                          - text: View Expiry Report
+                        - generic [ref=e4852] [cursor=pointer]:
+                          - checkbox "View FP Consumption Analysis Client Wise" [ref=e4853]
+                          - text: View FP Consumption Analysis Client Wise
+                        - generic [ref=e4855] [cursor=pointer]:
+                          - checkbox "View Finished Food Report" [checked] [ref=e4856]
+                          - text: View Finished Food Report
+                        - generic [ref=e4858] [cursor=pointer]:
+                          - checkbox "View Food Cost Contribution Client Wise" [ref=e4859]
+                          - text: View Food Cost Contribution Client Wise
+                        - generic [ref=e4861] [cursor=pointer]:
+                          - checkbox "View Food Cost Report" [ref=e4862]
+                          - text: View Food Cost Report
+                        - generic [ref=e4864] [cursor=pointer]:
+                          - checkbox "Gate Pass Report" [ref=e4865]
+                          - text: Gate Pass Report
+                        - generic [ref=e4867] [cursor=pointer]:
+                          - checkbox "View HSN Wise Summary Report" [checked] [ref=e4868]
+                          - text: View HSN Wise Summary Report
+                        - generic [ref=e4870] [cursor=pointer]:
+                          - checkbox "View Indent Report" [checked] [ref=e4871]
+                          - text: View Indent Report
+                        - generic [ref=e4873] [cursor=pointer]:
+                          - checkbox "View Intermediate Report" [checked] [ref=e4874]
+                          - text: View Intermediate Report
+                        - generic [ref=e4876] [cursor=pointer]:
+                          - checkbox "View Issue Report" [ref=e4877]
+                          - text: View Issue Report
+                        - generic [ref=e4879] [cursor=pointer]:
+                          - checkbox "View ItemWiseInflation Report" [ref=e4880]
+                          - text: View ItemWiseInflation Report
+                        - generic [ref=e4882] [cursor=pointer]:
+                          - checkbox "View Kitchen Wise Item Report" [ref=e4883]
+                          - text: View Kitchen Wise Item Report
+                        - generic [ref=e4885] [cursor=pointer]:
+                          - checkbox "View Late Delivery Report" [ref=e4886]
+                          - text: View Late Delivery Report
+                        - generic [ref=e4888] [cursor=pointer]:
+                          - checkbox "View Late Synced Report" [ref=e4889]
+                          - text: View Late Synced Report
+                        - generic [ref=e4891] [cursor=pointer]:
+                          - checkbox "View Manual Month End Report" [ref=e4892]
+                          - text: View Manual Month End Report
+                        - generic [ref=e4894] [cursor=pointer]:
+                          - checkbox "View Movement Report" [ref=e4895]
+                          - text: View Movement Report
+                        - generic [ref=e4897] [cursor=pointer]:
+                          - checkbox "View NCHead Consumption Report" [ref=e4898]
+                          - text: View NCHead Consumption Report
+                        - generic [ref=e4900] [cursor=pointer]:
+                          - checkbox "View Open Return Sales Order Report" [ref=e4901]
+                          - text: View Open Return Sales Order Report
+                        - generic [ref=e4903] [cursor=pointer]:
+                          - checkbox "View Payment Report" [checked] [ref=e4904]
+                          - text: View Payment Report
+                        - generic [ref=e4906] [cursor=pointer]:
+                          - checkbox "View Pending Requests" [ref=e4907]
+                          - text: View Pending Requests
+                        - generic [ref=e4909] [cursor=pointer]:
+                          - checkbox "View Pricing Ledger" [ref=e4910]
+                          - text: View Pricing Ledger
+                        - generic [ref=e4912] [cursor=pointer]:
+                          - checkbox "Production By Source Report" [ref=e4913]
+                          - text: Production By Source Report
+                        - generic [ref=e4915] [cursor=pointer]:
+                          - checkbox "Production Plan Report" [ref=e4916]
+                          - text: Production Plan Report
+                        - generic [ref=e4918] [cursor=pointer]:
+                          - checkbox "View Purchase Detail Report" [checked] [ref=e4919]
+                          - text: View Purchase Detail Report
+                        - generic [ref=e4921] [cursor=pointer]:
+                          - checkbox "View Purchase Order Report" [ref=e4922]
+                          - text: View Purchase Order Report
+                        - generic [ref=e4924] [cursor=pointer]:
+                          - checkbox "View Purchase Requisition Report" [ref=e4925]
+                          - text: View Purchase Requisition Report
+                        - generic [ref=e4927] [cursor=pointer]:
+                          - checkbox "View Purchase Summary Report" [checked] [ref=e4928]
+                          - text: View Purchase Summary Report
+                        - generic [ref=e4930] [cursor=pointer]:
+                          - checkbox "View RR Report" [ref=e4931]
+                          - text: View RR Report
+                        - generic [ref=e4933] [cursor=pointer]:
+                          - checkbox "View Raw Material Consumption Client Wise" [ref=e4934]
+                          - text: View Raw Material Consumption Client Wise
+                        - generic [ref=e4936] [cursor=pointer]:
+                          - checkbox "View RawMaterial Rate Comparsion Analysis" [ref=e4937]
+                          - text: View RawMaterial Rate Comparsion Analysis
+                        - generic [ref=e4939] [cursor=pointer]:
+                          - checkbox "View Re-Order Level Report" [checked] [ref=e4940]
+                          - text: View Re-Order Level Report
+                        - generic [ref=e4942] [cursor=pointer]:
+                          - checkbox "View Sales Order Delivery Challan Report" [ref=e4943]
+                          - text: View Sales Order Delivery Challan Report
+                        - generic [ref=e4945] [cursor=pointer]:
+                          - checkbox "View Sales Order Report" [ref=e4946]
+                          - text: View Sales Order Report
+                        - generic [ref=e4948] [cursor=pointer]:
+                          - checkbox "View Sales Payout Report" [ref=e4949]
+                          - text: View Sales Payout Report
+                        - generic [ref=e4951] [cursor=pointer]:
+                          - checkbox "View Standing Purchase Order Report" [ref=e4952]
+                          - text: View Standing Purchase Order Report
+                        - generic [ref=e4954] [cursor=pointer]:
+                          - checkbox "View Stock In Stock Out Report" [ref=e4955]
+                          - text: View Stock In Stock Out Report
+                        - generic [ref=e4957] [cursor=pointer]:
+                          - checkbox "View Stock Recipe Report" [ref=e4958]
+                          - text: View Stock Recipe Report
+                        - generic [ref=e4960] [cursor=pointer]:
+                          - checkbox "View Stock Return Report" [checked] [ref=e4961]
+                          - text: View Stock Return Report
+                        - generic [ref=e4963] [cursor=pointer]:
+                          - checkbox "View Suspense Report" [checked] [ref=e4964]
+                          - text: View Suspense Report
+                        - generic [ref=e4966] [cursor=pointer]:
+                          - checkbox "View Variance Report" [checked] [ref=e4967]
+                          - text: View Variance Report
+                        - generic [ref=e4969] [cursor=pointer]:
+                          - checkbox "Vendor Last 5 Purchase Price" [ref=e4970]
+                          - text: Vendor Last 5 Purchase Price
+                        - generic [ref=e4972] [cursor=pointer]:
+                          - checkbox "View Vendor Pricing Report" [ref=e4973]
+                          - text: View Vendor Pricing Report
+                        - generic [ref=e4975] [cursor=pointer]:
+                          - checkbox "Yield Analysis Report BUwise" [ref=e4976]
+                          - text: Yield Analysis Report BUwise
+                        - generic [ref=e4978] [cursor=pointer]:
+                          - checkbox "View Yield Report" [ref=e4979]
+                          - text: View Yield Report
+                      - generic [ref=e4982]:
+                        - generic [ref=e4984]:
+                          - checkbox "Enterprise Stock Reports Export Rights" [checked] [ref=e4985]
+                          - text: Enterprise Stock Reports Export Rights
+                        - generic [ref=e4987] [cursor=pointer]:
+                          - checkbox "Export As CSV" [ref=e4988]
+                          - text: Export As CSV
+                        - generic [ref=e4990] [cursor=pointer]:
+                          - checkbox "Export As Excel" [ref=e4991]
+                          - text: Export As Excel
+                        - generic [ref=e4993] [cursor=pointer]:
+                          - checkbox "Export As PDF" [ref=e4994]
+                          - text: Export As PDF
+                      - generic [ref=e4997]:
+                        - generic [ref=e4999]:
+                          - checkbox "Manual Month End" [ref=e5000]
+                          - text: Manual Month End
+                        - generic [ref=e5002] [cursor=pointer]:
+                          - checkbox "Manual Month End" [ref=e5003]
+                          - text: Manual Month End
+                      - generic [ref=e5006]:
+                        - generic [ref=e5008]:
+                          - checkbox "Cut Code Processing" [ref=e5009]
+                          - text: Cut Code Processing
+                        - generic [ref=e5011] [cursor=pointer]:
+                          - checkbox "Process Cut Codes" [ref=e5012]
+                          - text: Process Cut Codes
+                      - generic [ref=e5015]:
+                        - generic [ref=e5017]:
+                          - checkbox "Local Stock Return" [ref=e5018]
+                          - text: Local Stock Return
+                        - generic [ref=e5020] [cursor=pointer]:
+                          - checkbox "Local Stock Return" [ref=e5021]
+                          - text: Local Stock Return
+                      - generic [ref=e5024]:
+                        - generic [ref=e5026]:
+                          - checkbox "Stock Reprint" [ref=e5027]
+                          - text: Stock Reprint
+                        - generic [ref=e5029] [cursor=pointer]:
+                          - checkbox "Reprint" [ref=e5030]
+                          - text: Reprint
+                      - generic [ref=e5033]:
+                        - generic [ref=e5035]:
+                          - checkbox "Production Plan" [ref=e5036]
+                          - text: Production Plan
+                        - generic [ref=e5038] [cursor=pointer]:
+                          - checkbox "Planning" [ref=e5039]
+                          - text: Planning
+                        - generic [ref=e5041] [cursor=pointer]:
+                          - checkbox "Procurement" [ref=e5042]
+                          - text: Procurement
+                        - generic [ref=e5044] [cursor=pointer]:
+                          - checkbox "Production" [ref=e5045]
+                          - text: Production
+                      - generic [ref=e5048]:
+                        - generic [ref=e5050]:
+                          - checkbox "Disable Stock" [ref=e5051]
+                          - text: Disable Stock
+                        - generic [ref=e5053] [cursor=pointer]:
+                          - checkbox "Disable Brand Configuration" [ref=e5054]
+                          - text: Disable Brand Configuration
+                        - generic [ref=e5056] [cursor=pointer]:
+                          - checkbox "Disable Stock Administration" [ref=e5057]
+                          - text: Disable Stock Administration
+                        - generic [ref=e5059] [cursor=pointer]:
+                          - checkbox "Disable Stock Configuration" [ref=e5060]
+                          - text: Disable Stock Configuration
+                        - generic [ref=e5062] [cursor=pointer]:
+                          - checkbox "Disable Stock Master" [ref=e5063]
+                          - text: Disable Stock Master
+                      - generic [ref=e5066]:
+                        - generic [ref=e5068]:
+                          - checkbox "Escalation Matrix" [ref=e5069]
+                          - text: Escalation Matrix
+                        - generic [ref=e5071] [cursor=pointer]:
+                          - checkbox "Create Rule" [ref=e5072]
+                          - text: Create Rule
+                        - generic [ref=e5074] [cursor=pointer]:
+                          - checkbox "Delete Rule" [ref=e5075]
+                          - text: Delete Rule
+                        - generic [ref=e5077] [cursor=pointer]:
+                          - checkbox "Disbale Other Configurations" [ref=e5078]
+                          - text: Disbale Other Configurations
+                        - generic [ref=e5080] [cursor=pointer]:
+                          - checkbox "Edit Rule" [ref=e5081]
+                          - text: Edit Rule
+                        - generic [ref=e5083] [cursor=pointer]:
+                          - checkbox "Read Rule" [ref=e5084]
+                          - text: Read Rule
+                        - generic [ref=e5086] [cursor=pointer]:
+                          - checkbox "Show Escalation" [ref=e5087]
+                          - text: Show Escalation
+                      - generic [ref=e5090]:
+                        - generic [ref=e5092]:
+                          - checkbox "Stock Mobile" [ref=e5093]
+                          - text: Stock Mobile
+                        - generic [ref=e5095] [cursor=pointer]:
+                          - checkbox "Allow Available Stock Access" [ref=e5096]
+                          - text: Allow Available Stock Access
+                        - generic [ref=e5098] [cursor=pointer]:
+                          - checkbox "Allow Stock Mobile Access" [ref=e5099]
+                          - text: Allow Stock Mobile Access
+                    - generic [ref=e5100]:
+                      - heading "Hide Available Stock" [level=3] [ref=e5102]:
+                        - generic [ref=e5103]: Hide Available Stock
+                      - generic [ref=e5105]:
+                        - heading "Entries" [level=4] [ref=e5106]:
+                          - generic [ref=e5107]: Entries
+                        - generic [ref=e5108]:
+                          - heading "Enable Physical Stock" [level=5] [ref=e5109]:
+                            - generic [ref=e5110]: Enable Physical Stock
+                          - generic [ref=e5112] [cursor=pointer]:
+                            - checkbox "Hide Available" [ref=e5113]
+                            - text: Hide Available
+                        - generic [ref=e5114]:
+                          - heading "Enable Stock Sale" [level=5] [ref=e5115]:
+                            - generic [ref=e5116]: Enable Stock Sale
+                          - generic [ref=e5118] [cursor=pointer]:
+                            - checkbox "Hide Available" [ref=e5119]
+                            - text: Hide Available
+                        - generic [ref=e5120]:
+                          - heading "Enable Stock Transfer" [level=5] [ref=e5121]:
+                            - generic [ref=e5122]: Enable Stock Transfer
+                          - generic [ref=e5124] [cursor=pointer]:
+                            - checkbox "Hide Available" [ref=e5125]
+                            - text: Hide Available
+                      - generic [ref=e5127]:
+                        - heading "Indent" [level=4] [ref=e5128]:
+                          - generic [ref=e5129]: Indent
+                        - generic [ref=e5130]:
+                          - heading "Generate Indent" [level=5] [ref=e5131]:
+                            - generic [ref=e5132]: Generate Indent
+                          - generic [ref=e5134] [cursor=pointer]:
+                            - checkbox "Hide Available from Receiver" [ref=e5135]
+                            - text: Hide Available from Receiver
+                        - generic [ref=e5136]:
+                          - heading "Supply Indent" [level=5] [ref=e5137]:
+                            - generic [ref=e5138]: Supply Indent
+                          - generic [ref=e5140] [cursor=pointer]:
+                            - checkbox "Hide Available from Receiver" [ref=e5141]
+                            - text: Hide Available from Receiver
+                          - generic [ref=e5143] [cursor=pointer]:
+                            - checkbox "Hide Available from Supplier" [ref=e5144]
+                            - text: Hide Available from Supplier
+                      - generic [ref=e5146]:
+                        - heading "Internal Indent" [level=4] [ref=e5147]:
+                          - generic [ref=e5148]: Internal Indent
+                        - generic [ref=e5149]:
+                          - heading "Generate Internal Indent" [level=5] [ref=e5150]:
+                            - generic [ref=e5151]: Generate Internal Indent
+                          - generic [ref=e5153] [cursor=pointer]:
+                            - checkbox "Hide Available from Receiver" [ref=e5154]
+                            - text: Hide Available from Receiver
+                          - generic [ref=e5156] [cursor=pointer]:
+                            - checkbox "Hide Available from Supplier" [ref=e5157]
+                            - text: Hide Available from Supplier
+                        - generic [ref=e5158]:
+                          - heading "Supply Internal Indent" [level=5] [ref=e5159]:
+                            - generic [ref=e5160]: Supply Internal Indent
+                          - generic [ref=e5162] [cursor=pointer]:
+                            - checkbox "Hide Available from Receiver" [ref=e5163]
+                            - text: Hide Available from Receiver
+                          - generic [ref=e5165] [cursor=pointer]:
+                            - checkbox "Hide Available from Supplier" [ref=e5166]
+                            - text: Hide Available from Supplier
+                      - generic [ref=e5168]:
+                        - heading "Purchase Order" [level=4] [ref=e5169]:
+                          - generic [ref=e5170]: Purchase Order
+                        - generic [ref=e5171]:
+                          - heading "Generate Purchase Order" [level=5] [ref=e5172]:
+                            - generic [ref=e5173]: Generate Purchase Order
+                          - generic [ref=e5175] [cursor=pointer]:
+                            - checkbox "Hide Available" [ref=e5176]
+                            - text: Hide Available
+                    - generic [ref=e5177]:
+                      - heading "filter items for indent by type" [level=3] [ref=e5179]:
+                        - generic [ref=e5180]: filter items for indent by type
+                      - generic [ref=e5181]:
+                        - generic [ref=e5182]:
+                          - radio "Raw Material" [ref=e5183]
+                          - text: Raw Material
+                        - generic [ref=e5184]:
+                          - radio "semi finished" [ref=e5185]
+                          - text: semi finished
+                        - generic [ref=e5186]:
+                          - radio "Finished" [ref=e5187]
+                          - text: Finished
+                - generic [ref=e5189]:
+                  - heading "Personal Details " [level=2] [ref=e5191] [cursor=pointer]
+                  - text:  
+                - heading "Assign Shifts " [level=2] [ref=e5195] [cursor=pointer]
+                - generic [ref=e5197]:
+                  - heading "Biometric Settings " [level=2] [ref=e5199] [cursor=pointer]
+                  - text:    
+                - generic [ref=e883]:
+                  - text: 
+                  - button " Update" [ref=e5200] [cursor=pointer]:
+                    - generic [ref=e5201]: 
+                    - text: Update
+                  - generic [ref=e5202] [cursor=pointer]: Cancel
+  - generic [ref=e2] [cursor=pointer]: New Updates

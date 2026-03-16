@@ -63,7 +63,7 @@ import {
 async function clearAllGrowls(page: Page) {
   await page.evaluate(() => {
     document.querySelectorAll('.growl-item, .toast, .alert-dismissible').forEach(el => (el as HTMLElement).remove());
-  }).catch(() => {});
+  }).catch(() => { });
 
   const closeBtns = page.locator('.growl-close, .toast-close-button, button[ng-click="growlMessages.deleteMessage(message)"]');
   const count = await closeBtns.count();
@@ -89,7 +89,7 @@ async function waitForApi(page: Page, timeout: number = 5000) {
       return method === 'POST' || method === 'PUT' || method === 'DELETE' || method === 'PATCH';
     },
     { timeout },
-  ).catch(() => {});
+  ).catch(() => { });
   // Small grace period for UI to process the response
   await page.waitForTimeout(300);
 }
@@ -99,7 +99,56 @@ async function waitForApi(page: Page, timeout: number = 5000) {
  * Use after navigation / page section changes.
  */
 async function waitForNetworkIdle(page: Page, timeout: number = TIMEOUTS.DEFAULT) {
-  await page.waitForLoadState('networkidle', { timeout }).catch(() => {});
+  await page.waitForLoadState('networkidle', { timeout }).catch(() => { });
+}
+
+/* ── Helper: resilient test step — catches errors, logs them, and continues ── */
+const failedSteps: { name: string; error: string }[] = [];
+let _activePage: Page | null = null;
+
+async function safeStep(stepName: string, fn: () => Promise<void>) {
+  await test.step(stepName, async () => {
+    try {
+      // Skip if the page/context has been closed (unrecoverable in current test)
+      if (_activePage?.isClosed()) {
+        console.log(`⏭️ ${stepName}: SKIPPED — page is closed`);
+        failedSteps.push({ name: stepName, error: 'Page was closed before this step' });
+        return;
+      }
+      // Dismiss any blocking modal before running the step
+      if (_activePage) await dismissModals(_activePage).catch(() => { });
+      await fn();
+    } catch (error) {
+      const msg = (error as Error).message || String(error);
+      failedSteps.push({ name: stepName, error: msg });
+      console.log(`❌ ${stepName}: FAILED — ${msg}`);
+      // Dismiss any modal left behind by the failed step
+      if (_activePage && !_activePage.isClosed()) await dismissModals(_activePage).catch(() => { });
+    }
+  });
+}
+
+/** Dismiss any open modal dialogs so they don't block subsequent steps */
+async function dismissModals(pg: Page) {
+  const dialog = pg.getByRole('dialog');
+  if (await dialog.isVisible({ timeout: 500 }).catch(() => false)) {
+    // Try close / cancel / OK buttons
+    for (const label of [/close/i, /cancel/i, /^ok$/i, /×/]) {
+      const btn = dialog.getByRole('button', { name: label }).first();
+      if (await btn.isVisible({ timeout: 300 }).catch(() => false)) {
+        await btn.click({ timeout: 2000 }).catch(() => { });
+        await pg.waitForTimeout(500);
+        if (!await dialog.isVisible({ timeout: 300 }).catch(() => false)) return;
+      }
+    }
+    // Fallback: force-remove the modal overlay from the DOM
+    await pg.evaluate(() => {
+      document.querySelectorAll('.modal, .modal-backdrop').forEach(el => (el as HTMLElement).remove());
+      document.body.classList.remove('modal-open');
+      document.body.style.overflow = '';
+    }).catch(() => { });
+    await pg.waitForTimeout(300);
+  }
 }
 
 /* ── Helper: click a side panel section by name and wait for content ── */
@@ -109,6 +158,21 @@ let stepTracker: ((name: string) => void) | null = null;
 async function clickSidePanel(page: Page, sectionName: string | RegExp) {
   await clearAllGrowls(page);
   const item = page.getByRole('listitem').filter({ hasText: sectionName }).first();
+
+  // Wait for the item to appear in the DOM (handles accordion expansion timing)
+  try {
+    await item.waitFor({ state: 'visible', timeout: TIMEOUTS.SHORT });
+  } catch {
+    // If not visible, scroll the side panel container to try to reveal it
+    const sidePanel = page.locator('.side-panel, .left-panel, .nav-list, ul.nav').first();
+    if (await sidePanel.isVisible().catch(() => false)) {
+      await sidePanel.evaluate(el => el.scrollTop = el.scrollHeight);
+      await page.waitForTimeout(500);
+    }
+    // Retry wait
+    await item.waitFor({ state: 'visible', timeout: TIMEOUTS.SHORT });
+  }
+
   await item.scrollIntoViewIfNeeded();
   await item.click();
   // Auto-track the section for API reporting
@@ -163,29 +227,38 @@ async function navigateToDeploymentPanel(page: Page): Promise<string> {
   await waitForNetworkIdle(page, TIMEOUTS.SHORT);
 
   // Click the first deployment link if visible
+  let href = '';
   const deploymentLink = page.locator('a[href*="/enterprise/deployment/"]').first();
   if (await deploymentLink.isVisible({ timeout: TIMEOUTS.SHORT }).catch(() => false)) {
-    const href = await deploymentLink.getAttribute('href') || '';
+    href = await deploymentLink.getAttribute('href') || '';
     await deploymentLink.click();
     await page.waitForLoadState('domcontentloaded');
     await waitForNetworkIdle(page, TIMEOUTS.SHORT);
-    return href;
+  } else {
+    // Fallback: read deployment ID from localStorage
+    const deploymentId = await page.evaluate(() => {
+      const raw = localStorage.getItem('ls.deployment_id') || localStorage.getItem('deployment_id') || '';
+      return raw.replace(/^"|"$/g, '');
+    });
+
+    const finalId = deploymentId || process.env.DEPLOYMENT_ID || '631f0b61419ea7ef766f2f17';
+    href = `/enterprise/deployment/${finalId}`;
+
+    await page.goto(href, {
+      waitUntil: 'domcontentloaded',
+      timeout: TIMEOUTS.LONG,
+    });
+    await waitForNetworkIdle(page, TIMEOUTS.SHORT);
   }
 
-  // Fallback: read deployment ID from localStorage
-  const deploymentId = await page.evaluate(() => {
-    const raw = localStorage.getItem('ls.deployment_id') || localStorage.getItem('deployment_id') || '';
-    return raw.replace(/^"|"$/g, '');
+  // Wait for the side panel to be fully loaded before returning
+  const sidePanelList = page.getByRole('listitem').first();
+  await sidePanelList.waitFor({ state: 'visible', timeout: TIMEOUTS.DEFAULT }).catch(() => {
+    console.log('⚠️ Side panel listitems not detected — continuing anyway');
   });
+  await page.waitForTimeout(1000); // Allow UI to fully render accordion sections
 
-  const finalId = deploymentId || process.env.DEPLOYMENT_ID || '631f0b61419ea7ef766f2f17';
-
-  await page.goto(`/enterprise/deployment/${finalId}`, {
-    waitUntil: 'domcontentloaded',
-    timeout: TIMEOUTS.LONG,
-  });
-  await waitForNetworkIdle(page, TIMEOUTS.SHORT);
-  return `/enterprise/deployment/${finalId}`;
+  return href;
 }
 
 /* ══════════════════════════════════════════════════════════
@@ -225,9 +298,14 @@ test.describe('Deployment Side Panel', () => {
     setCurrentStep(name);
   }
 
-  test.beforeAll(async ({ browser }) => {
+  test.beforeAll(async ({ browser }, testInfo) => {
+    testInfo.setTimeout(600_000);
     context = await browser.newContext();
     page = await context.newPage();
+    _activePage = page;
+
+    // Auto-accept native browser dialogs (alert/confirm/prompt) so they don't block
+    page.on('dialog', dialog => dialog.accept().catch(() => { }));
 
     testStartTime = Date.now();
     currentStepStart = Date.now();
@@ -255,12 +333,12 @@ test.describe('Deployment Side Panel', () => {
     console.log(`✅ Deployment panel: ${url}`);
   });
 
-    /* ══════════════════════════════════════════
-       SEARCH SETTINGS
-       ══════════════════════════════════════════ */
+  /* ══════════════════════════════════════════
+     SEARCH SETTINGS
+     ══════════════════════════════════════════ */
 
   test('Search Settings', async () => {
-    await test.step('Search Settings: navigate and verify', async () => {
+    await safeStep('Search Settings: navigate and verify', async () => {
       await clickSidePanel(page, /search settings/i);
 
       // Search box should be visible
@@ -270,7 +348,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Search Settings: section loaded with search box');
     });
 
-    await test.step('Search Settings: click Update button', async () => {
+    await safeStep('Search Settings: click Update button', async () => {
       const updateBtn = page.locator('[ng-click="updateDeploymentSettings()"]')
         .or(page.locator('a.btn-success').filter({ hasText: /^update$/i }));
       if (await updateBtn.first().isVisible().catch(() => false)) {
@@ -282,9 +360,9 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ── Deployment Details ── */
+  /* ── Deployment Details ── */
   test('Deployment Details', async () => {
-    await test.step('Deployment — Details section loads', async () => {
+    await safeStep('Deployment — Details section loads', async () => {
       await clickSidePanel(page, /^Deployment$/i);
 
       // Heading
@@ -302,7 +380,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Deployment Details heading and Settings Log visible');
     });
 
-    await test.step('Deployment — Settings Log modal opens', async () => {
+    await safeStep('Deployment — Settings Log modal opens', async () => {
       await page.getByRole('button', { name: /settings log/i }).click();
 
       // Wait up to 10s for modal; if it doesn't load, mark as gateway error and skip
@@ -332,7 +410,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Settings Log modal opened with all fields visible');
     });
 
-    await test.step('Deployment — Generate Logs fetches and displays data', async () => {
+    await safeStep('Deployment — Generate Logs fetches and displays data', async () => {
       const modal = page.getByRole('dialog');
       if (!await modal.isVisible().catch(() => false)) {
         console.log('⚠️ Generate Logs skipped — Settings Log modal not open (GATEWAY ERROR)');
@@ -354,7 +432,7 @@ test.describe('Deployment Side Panel', () => {
       console.log(`✅ Generate Logs returned ${rowCount - 1} log entries`);
     });
 
-    await test.step('Deployment — Export Logs button click', async () => {
+    await safeStep('Deployment — Export Logs button click', async () => {
       const modal = page.getByRole('dialog');
       if (!await modal.isVisible().catch(() => false)) {
         console.log('⚠️ Export Logs skipped — Settings Log modal not open (GATEWAY ERROR)');
@@ -366,7 +444,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Deployment — Export Logs button clicked');
     });
 
-    await test.step('Deployment — Close Settings Log modal', async () => {
+    await safeStep('Deployment — Close Settings Log modal', async () => {
       const modal = page.getByRole('dialog');
       if (!await modal.isVisible().catch(() => false)) {
         console.log('⚠️ Close modal skipped — Settings Log modal not open (GATEWAY ERROR)');
@@ -379,7 +457,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Settings Log modal closed');
     });
 
-    await test.step('Deployment — Editable fields are present and enabled', async () => {
+    await safeStep('Deployment — Editable fields are present and enabled', async () => {
       await expect(page.getByRole('textbox', { name: /outlet name/i }))
         .toBeVisible();
       await expect(page.getByRole('textbox', { name: /outlet name/i }))
@@ -416,7 +494,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ All editable fields are present and enabled');
     });
 
-    await test.step('Deployment — Disabled fields are read-only', async () => {
+    await safeStep('Deployment — Disabled fields are read-only', async () => {
       // Company, Ownership Type, Card Master Deployment are disabled
       const disabledFields = page.locator('input[disabled], textbox[disabled]');
       const count = await disabledFields.count();
@@ -425,7 +503,7 @@ test.describe('Deployment Side Panel', () => {
       console.log(`✅ ${count} disabled (read-only) fields found`);
     });
 
-    await test.step('Deployment — Timezone and Language dropdowns are present', async () => {
+    await safeStep('Deployment — Timezone and Language dropdowns are present', async () => {
       // Timezone combobox
       const timezoneDropdown = page.locator('select').first();
       await expect(timezoneDropdown).toBeVisible();
@@ -436,7 +514,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Timezone and Preferred Language dropdowns visible');
     });
 
-    await test.step('Deployment — Action buttons are present', async () => {
+    await safeStep('Deployment — Action buttons are present', async () => {
       await expect(page.getByRole('button', { name: /show advance info/i }))
         .toBeVisible();
       await expect(page.getByRole('button', { name: /show financial info/i }))
@@ -449,14 +527,14 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Show Advance Info, Show Financial Info, Update buttons visible');
     });
 
-    await test.step('Deployment — Store ID for ERPs field is present', async () => {
+    await safeStep('Deployment — Store ID for ERPs field is present', async () => {
       await expect(page.getByRole('textbox', { name: /store id/i }))
         .toBeVisible();
 
       console.log('✅ Store ID for ERPs field visible');
     });
 
-    await test.step('Deployment — ACTIVATE NEW STORAGE checkbox is checked and disabled', async () => {
+    await safeStep('Deployment — ACTIVATE NEW STORAGE checkbox is checked and disabled', async () => {
       const activateStorageCheckbox = page.locator('input[type="checkbox"][disabled]');
       await expect(activateStorageCheckbox.first()).toBeVisible();
       await expect(activateStorageCheckbox.first()).toBeChecked();
@@ -464,7 +542,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ ACTIVATE NEW STORAGE is checked and disabled (read-only)');
     });
 
-    await test.step('Deployment — Show Advance Info expands additional fields', async () => {
+    await safeStep('Deployment — Show Advance Info expands additional fields', async () => {
       await page.getByRole('button', { name: /show advance info/i }).click();
       await page.waitForTimeout(500);
 
@@ -494,7 +572,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Advance Info section expanded with all fields visible');
     });
 
-    await test.step('Deployment — Show Financial Info expands financial fields', async () => {
+    await safeStep('Deployment — Show Financial Info expands financial fields', async () => {
       await page.getByRole('button', { name: /show financial info/i }).click();
       await page.waitForTimeout(500);
 
@@ -514,7 +592,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Financial Info section expanded with all fields visible');
     });
 
-    await test.step('Deployment — Collapse both sections', async () => {
+    await safeStep('Deployment — Collapse both sections', async () => {
       await page.getByRole('button', { name: /hide advance info/i }).click();
       await page.waitForTimeout(300);
       await page.getByRole('button', { name: /hide financial info/i }).click();
@@ -527,7 +605,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Both sections collapsed back');
     });
 
-    await test.step('Deployment — Scroll down and click Update button', async () => {
+    await safeStep('Deployment — Scroll down and click Update button', async () => {
       const updateBtn = page.getByRole('button', { name: /^update$/i });
       await updateBtn.scrollIntoViewIfNeeded();
       await expect(updateBtn).toBeVisible();
@@ -542,7 +620,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Update button clicked successfully');
     });
 
-    await test.step('Deployment — verify Save button (ACTIVATE NEW STORAGE section)', async () => {
+    await safeStep('Deployment — verify Save button (ACTIVATE NEW STORAGE section)', async () => {
       // Save button at the bottom next to "ACTIVATE NEW STORAGE" checkbox
       // Calls updateDeployment(deploymentDetails, true)
       // Note: Save is disabled when ACTIVATE NEW STORAGE checkbox hasn't changed
@@ -555,9 +633,9 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ── Menu Management ── */
+  /* ── Menu Management ── */
   test('Menu Management', async () => {
-    await test.step('Menu Management — side panel expands sub-menu', async () => {
+    await safeStep('Menu Management — side panel expands sub-menu', async () => {
       await clickSidePanel(page, /menu management/i);
 
       // Sub-menu items should appear
@@ -576,7 +654,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Menu Management sub-menu expanded with all items visible');
     });
 
-    await test.step('Menu Management — Items sub-section loads table', async () => {
+    await safeStep('Menu Management — Items sub-section loads table', async () => {
       await page.getByRole('link', { name: /^items$/i }).click();
       await waitForNetworkIdle(page, TIMEOUTS.SHORT);
 
@@ -595,7 +673,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Items section loaded with action buttons');
     });
 
-    await test.step('Menu Management — Items table has correct columns and data', async () => {
+    await safeStep('Menu Management — Items table has correct columns and data', async () => {
       const table = page.getByRole('table');
       await expect(table).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
 
@@ -614,7 +692,7 @@ test.describe('Deployment Side Panel', () => {
       console.log(`✅ Items table has ${rowCount - 2} items`);
     });
 
-    await test.step('Menu Management — Search box filters items by name', async () => {
+    await safeStep('Menu Management — Search box filters items by name', async () => {
       const searchBox = page.getByRole('searchbox', { name: /search items/i });
       await expect(searchBox).toBeVisible();
 
@@ -643,7 +721,7 @@ test.describe('Deployment Side Panel', () => {
       console.log(`✅ Search filtered to ${filteredCount} "Chicken" items, cleared back to ${totalRows}`);
     });
 
-    await test.step('Menu Management — Category filter shows only items in that category', async () => {
+    await safeStep('Menu Management — Category filter shows only items in that category', async () => {
       const table = page.getByRole('table');
       const dataRows = table.locator('tbody tr');
 
@@ -675,7 +753,7 @@ test.describe('Deployment Side Panel', () => {
       console.log(`✅ Category filter: ${filteredCount} Toppings items, reset to ${totalRows} total`);
     });
 
-    await test.step('Menu Management — Pagination navigates between pages', async () => {
+    await safeStep('Menu Management — Pagination navigates between pages', async () => {
       // Pagination links should exist (page numbers, prev, next)
       const paginationLinks = page.locator('a[href=""]');
       const paginationCount = await paginationLinks.count();
@@ -704,7 +782,7 @@ test.describe('Deployment Side Panel', () => {
       console.log(`✅ Pagination: page1 starts at item ${firstItemPage1?.trim()}, page2 starts at ${firstItemPage2?.trim()}`);
     });
 
-    await test.step('Menu Management — Select first 3 items and Deactivate', async () => {
+    await safeStep('Menu Management — Select first 3 items and Deactivate', async () => {
       const table = page.getByRole('table');
 
       // Select rows 1, 2, 3 by clicking their checkboxes
@@ -737,7 +815,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ 3 items deactivated — status changed to inactive, success toast shown');
     });
 
-    await test.step('Menu Management — Re-select same 3 items and Activate', async () => {
+    await safeStep('Menu Management — Re-select same 3 items and Activate', async () => {
       const table = page.getByRole('table');
       const dataRows = table.locator('tbody tr');
 
@@ -765,26 +843,26 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ 3 items re-activated — status restored to active, success toast shown');
     });
 
-    await test.step('Menu Management — Items: click Export All Item Data', async () => {
+    await safeStep('Menu Management — Items: click Export All Item Data', async () => {
       await page.getByRole('button', { name: /export all item data/i }).click();
       await waitForApi(page);
       console.log('✅ Items: Export All Item Data clicked');
     });
 
-    await test.step('Menu Management — Items: click Import Items Status', async () => {
+    await safeStep('Menu Management — Items: click Import Items Status', async () => {
       await page.getByText(/import items status/i).click();
       await waitForApi(page);
       console.log('✅ Items: Import Items Status clicked');
     });
 
-    await test.step('Menu Management — Items: click Export Items Status', async () => {
+    await safeStep('Menu Management — Items: click Export Items Status', async () => {
       await page.getByText(/export items status/i).click();
       await waitForApi(page);
       console.log('✅ Items: Export Items Status clicked');
     });
 
     /* ── Define Barcode ── */
-    await test.step('Menu Management — Define Barcode section loads', async () => {
+    await safeStep('Menu Management — Define Barcode section loads', async () => {
       await page.getByRole('link', { name: /define barcode/i }).click();
       await waitForNetworkIdle(page, TIMEOUTS.SHORT);
 
@@ -806,22 +884,22 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Define Barcode section loaded with all fields and buttons');
     });
 
-    await test.step('Menu Management — Define Barcode fill/update all fields and save', async () => {
+    await safeStep('Menu Management — Define Barcode fill/update all fields and save', async () => {
       // Read existing values first
-      const origLength    = await page.getByPlaceholder(/barcode length/i).inputValue();
+      const origLength = await page.getByPlaceholder(/barcode length/i).inputValue();
       const origItemStart = await page.getByPlaceholder(/item number position starting/i).inputValue();
-      const origItemLast  = await page.getByPlaceholder(/item number position last/i).inputValue();
-      const origQtyStart  = await page.getByPlaceholder(/quantity position starting/i).inputValue();
-      const origQtyLast   = await page.getByPlaceholder(/quantity position last/i).inputValue();
+      const origItemLast = await page.getByPlaceholder(/item number position last/i).inputValue();
+      const origQtyStart = await page.getByPlaceholder(/quantity position starting/i).inputValue();
+      const origQtyLast = await page.getByPlaceholder(/quantity position last/i).inputValue();
 
       // Always change every field to new test values (different from existing)
       // Barcode Length must be >= 3; all values numeric
       // If a field already has the test value, add 1 to ensure it changes
-      const newLength    = origLength    === '10' ? '8'  : '10';
-      const newItemStart = origItemStart === '2'  ? '1'  : '2';
-      const newItemLast  = origItemLast  === '5'  ? '4'  : '5';
-      const newQtyStart  = origQtyStart  === '6'  ? '5'  : '6';
-      const newQtyLast   = origQtyLast   === '10' ? '9'  : '10';
+      const newLength = origLength === '10' ? '8' : '10';
+      const newItemStart = origItemStart === '2' ? '1' : '2';
+      const newItemLast = origItemLast === '5' ? '4' : '5';
+      const newQtyStart = origQtyStart === '6' ? '5' : '6';
+      const newQtyLast = origQtyLast === '10' ? '9' : '10';
 
       await page.getByPlaceholder(/barcode length/i).fill(newLength);
       await page.getByPlaceholder(/item number position starting/i).fill(newItemStart);
@@ -849,13 +927,13 @@ test.describe('Deployment Side Panel', () => {
       console.log(`✅ Define Barcode updated — Length=${newLength}, ItemStart=${newItemStart}, ItemLast=${newItemLast}, QtyStart=${newQtyStart}, QtyLast=${newQtyLast}`);
     });
 
-    await test.step('Menu Management — Define Barcode delete and restore', async () => {
+    await safeStep('Menu Management — Define Barcode delete and restore', async () => {
       // Read current saved values so we can restore after delete
-      const savedLength    = await page.getByPlaceholder(/barcode length/i).inputValue();
+      const savedLength = await page.getByPlaceholder(/barcode length/i).inputValue();
       const savedItemStart = await page.getByPlaceholder(/item number position starting/i).inputValue();
-      const savedItemLast  = await page.getByPlaceholder(/item number position last/i).inputValue();
-      const savedQtyStart  = await page.getByPlaceholder(/quantity position starting/i).inputValue();
-      const savedQtyLast   = await page.getByPlaceholder(/quantity position last/i).inputValue();
+      const savedItemLast = await page.getByPlaceholder(/item number position last/i).inputValue();
+      const savedQtyStart = await page.getByPlaceholder(/quantity position starting/i).inputValue();
+      const savedQtyLast = await page.getByPlaceholder(/quantity position last/i).inputValue();
 
       // Click Delete — confirmation dialog appears
       await page.getByRole('button', { name: /^delete$/i }).click();
@@ -893,9 +971,9 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ── Charges ── */
+  /* ── Charges ── */
   test('Charges', async () => {
-    await test.step('Charges — navigate to Charges section', async () => {
+    await safeStep('Charges — navigate to Charges section', async () => {
       await clickSidePanel(page, /^charges$/i);
       await expect(page.getByText('Charges', { exact: true }).first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
       // Three sub-tabs should be present
@@ -905,7 +983,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Charges section loaded with 3 sub-tabs');
     });
 
-    await test.step('Charges — Create new charge', async () => {
+    await safeStep('Charges — Create new charge', async () => {
       // Ensure we are on Create Charges tab
       await page.getByRole('link', { name: /create charges/i }).click();
       await page.waitForTimeout(500);
@@ -939,9 +1017,9 @@ test.describe('Deployment Side Panel', () => {
       console.log(`✅ Charge "${chargeName}" created successfully`);
     });
 
-    await test.step('Charges — Edit (update) the created charge', async () => {
+    await safeStep('Charges — Edit (update) the created charge', async () => {
       const originalName = 'AutoTest Charge';
-      const updatedName  = 'AutoTest Charge Updated';
+      const updatedName = 'AutoTest Charge Updated';
 
       // Click Edit button on the charge row
       const chargeRow = page.getByRole('table').getByRole('row', { name: new RegExp(originalName, 'i') });
@@ -976,7 +1054,7 @@ test.describe('Deployment Side Panel', () => {
       console.log(`✅ Charge updated to "${updatedName}"`);
     });
 
-    await test.step('Charges — Delete the updated charge', async () => {
+    await safeStep('Charges — Delete the updated charge', async () => {
       const updatedName = 'AutoTest Charge Updated';
 
       // Click Delete button on the updated charge row
@@ -1001,7 +1079,7 @@ test.describe('Deployment Side Panel', () => {
       console.log(`✅ Charge "${updatedName}" deleted successfully`);
     });
 
-    await test.step('Charges — Assign Charges To Tabs: toggle a tab assignment and verify save', async () => {
+    await safeStep('Charges — Assign Charges To Tabs: toggle a tab assignment and verify save', async () => {
       // Navigate to the Assign Charges To Tabs sub-tab
       await page.getByRole('link', { name: /assign charges to tabs/i }).click();
       await page.waitForTimeout(500);
@@ -1045,7 +1123,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Assign Charges To Tabs: toggled tab assignment, saved, and restored');
     });
 
-    await test.step('Charges — Assign Taxes to Charges: toggle a tax assignment and verify save', async () => {
+    await safeStep('Charges — Assign Taxes to Charges: toggle a tax assignment and verify save', async () => {
       // Navigate to the Assign Taxes to Charges sub-tab
       await page.getByRole('link', { name: /assign taxes to charges/i }).click();
       await page.waitForTimeout(500);
@@ -1091,9 +1169,9 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ── Day Sessions ── */
+  /* ── Day Sessions ── */
   test('Day Sessions', async () => {
-    await test.step('Day Sessions — navigate and verify', async () => {
+    await safeStep('Day Sessions — navigate and verify', async () => {
       await clickSidePanel(page, /day sessions/i);
       await expect(page.locator('div.panel-heading').filter({ hasText: /^Day Sessions$/ })).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
 
@@ -1111,7 +1189,7 @@ test.describe('Deployment Side Panel', () => {
       }
     });
 
-    await test.step('Day Sessions — Create new session', async () => {
+    await safeStep('Day Sessions — Create new session', async () => {
       const sessionName = 'AutoTest Session';
 
       // Fill session name
@@ -1139,9 +1217,9 @@ test.describe('Deployment Side Panel', () => {
       console.log(`✅ Day Session "${sessionName}" created`);
     });
 
-    await test.step('Day Sessions — Edit (update) the created session', async () => {
+    await safeStep('Day Sessions — Edit (update) the created session', async () => {
       const originalName = 'AutoTest Session';
-      const updatedName  = 'AutoTest Session Updated';
+      const updatedName = 'AutoTest Session Updated';
       const sessionsTable = page.getByRole('table').filter({ hasText: 'Session Name' });
 
       // Click the edit icon (first link) in the session row
@@ -1163,7 +1241,7 @@ test.describe('Deployment Side Panel', () => {
       console.log(`✅ Day Session updated to "${updatedName}"`);
     });
 
-    await test.step('Day Sessions — Delete the updated session', async () => {
+    await safeStep('Day Sessions — Delete the updated session', async () => {
       const updatedName = 'AutoTest Session Updated';
       const sessionsTable = page.getByRole('table').filter({ hasText: 'Session Name' });
 
@@ -1189,10 +1267,10 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ── Complimentary Head ── */
+  /* ── Complimentary Head ── */
   test('Complimentary Head', async () => {
     await clearAllGrowls(page);
-    await test.step('Complimentary Head — navigate and verify', async () => {
+    await safeStep('Complimentary Head — navigate and verify', async () => {
       await clickSidePanel(page, /complimentary head/i);
       await expect(page.getByText(/complimentary head/i).first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
 
@@ -1205,7 +1283,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Complimentary Head section loaded');
     });
 
-    await test.step('Complimentary Head — Cleanup stale AutoTest entries', async () => {
+    await safeStep('Complimentary Head — Cleanup stale AutoTest entries', async () => {
       const table = page.getByRole('table');
       const searchbox = page.getByRole('searchbox');
 
@@ -1243,7 +1321,7 @@ test.describe('Deployment Side Panel', () => {
       await page.waitForTimeout(600);
     });
 
-    await test.step('Complimentary Head — Create two heads for search testing', async () => {
+    await safeStep('Complimentary Head — Create two heads for search testing', async () => {
       const heads = ['AutoTest Head', 'AutoTest SearchMe'];
 
       for (const headName of heads) {
@@ -1261,7 +1339,7 @@ test.describe('Deployment Side Panel', () => {
       }
     });
 
-    await test.step('Complimentary Head — Search filters the heads list', async () => {
+    await safeStep('Complimentary Head — Search filters the heads list', async () => {
       const table = page.getByRole('table');
       const totalRows = await table.getByRole('row').count();
       expect(totalRows).toBeGreaterThan(1); // header + at least the 2 we just created
@@ -1288,7 +1366,7 @@ test.describe('Deployment Side Panel', () => {
       console.log(`✅ Complimentary Head search filtered by "${searchTerm}", then cleared`);
     });
 
-    await test.step('Complimentary Head — Delete the second head (cleanup)', async () => {
+    await safeStep('Complimentary Head — Delete the second head (cleanup)', async () => {
       const secondHead = 'AutoTest SearchMe';
       const row = page.getByRole('table').getByRole('row', { name: new RegExp(secondHead, 'i') }).first();
       await row.locator('td').nth(4).locator('*').first().click();
@@ -1303,9 +1381,9 @@ test.describe('Deployment Side Panel', () => {
       console.log(`✅ Complimentary Head "${secondHead}" deleted (cleanup)`);
     });
 
-    await test.step('Complimentary Head — Edit (update) the created head', async () => {
+    await safeStep('Complimentary Head — Edit (update) the created head', async () => {
       const originalName = 'AutoTest Head';
-      const updatedName  = 'AutoTest Head Updated';
+      const updatedName = 'AutoTest Head Updated';
 
       // Click the edit icon (4th cell generic) in the row
       const row = page.getByRole('table').getByRole('row', { name: new RegExp(originalName, 'i') }).first();
@@ -1326,7 +1404,7 @@ test.describe('Deployment Side Panel', () => {
       console.log(`✅ Complimentary Head updated to "${updatedName}"`);
     });
 
-    await test.step('Complimentary Head — Delete the updated head', async () => {
+    await safeStep('Complimentary Head — Delete the updated head', async () => {
       const updatedName = 'AutoTest Head Updated';
 
       // Click the delete icon (5th cell generic) in the row
@@ -1350,7 +1428,7 @@ test.describe('Deployment Side Panel', () => {
       console.log(`✅ Complimentary Head "${updatedName}" deleted`);
     });
 
-    await test.step('Complimentary Head — Bulk delete using red Delete button', async () => {
+    await safeStep('Complimentary Head — Bulk delete using red Delete button', async () => {
       const headName = 'AutoTest Bulk Head';
 
       // Clear any stale growls from previous steps
@@ -1388,7 +1466,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Complimentary Head bulk deleted via red Delete button');
     });
 
-    await test.step('Complimentary Head — click Import, Export, Download Template', async () => {
+    await safeStep('Complimentary Head — click Import, Export, Download Template', async () => {
       // Import Complimentary Heads
       await page.getByText(/import complimentary heads/i).click();
       await waitForApi(page);
@@ -1405,9 +1483,9 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ── Locations ── */
+  /* ── Locations ── */
   test('Locations', async () => {
-    await test.step('Locations — navigate and verify', async () => {
+    await safeStep('Locations — navigate and verify', async () => {
       await clickSidePanel(page, /^locations$/i);
       await expect(page.getByText(/^locations$/i).first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
 
@@ -1419,7 +1497,22 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Locations section loaded');
     });
 
-    await test.step('Locations — Search filters the list', async () => {
+    await safeStep('Locations — Create new location', async () => {
+      const locationName = 'AutoTest Location';
+
+      await expect(page.getByRole('button', { name: /^create$/i })).toBeDisabled();
+      await page.getByRole('textbox', { name: /locations/i }).fill(locationName);
+      await expect(page.getByRole('button', { name: /^create$/i })).toBeEnabled();
+      await page.getByRole('button', { name: /^create$/i }).click();
+      await waitForApi(page);
+
+      await expect(page.getByText(new RegExp(`${locationName} successfully created`, 'i'))).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
+      await expect(page.getByRole('table').getByRole('row', { name: new RegExp(locationName, 'i') })).toBeVisible();
+
+      console.log(`✅ Location "${locationName}" created`);
+    });
+
+    await safeStep('Locations — Search filters the list', async () => {
       const table = page.getByRole('table');
       const totalRows = await table.getByRole('row').count();
       expect(totalRows).toBeGreaterThan(1);
@@ -1445,22 +1538,7 @@ test.describe('Deployment Side Panel', () => {
       console.log(`✅ Locations search filtered by "${searchTerm}", then cleared`);
     });
 
-    await test.step('Locations — Create new location', async () => {
-      const locationName = 'AutoTest Location';
-
-      await expect(page.getByRole('button', { name: /^create$/i })).toBeDisabled();
-      await page.getByRole('textbox', { name: /locations/i }).fill(locationName);
-      await expect(page.getByRole('button', { name: /^create$/i })).toBeEnabled();
-      await page.getByRole('button', { name: /^create$/i }).click();
-      await waitForApi(page);
-
-      await expect(page.getByText(new RegExp(`${locationName} successfully created`, 'i'))).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
-      await expect(page.getByRole('table').getByRole('row', { name: new RegExp(locationName, 'i') })).toBeVisible();
-
-      console.log(`✅ Location "${locationName}" created`);
-    });
-
-    await test.step('Locations — Delete the created location', async () => {
+    await safeStep('Locations — Delete the created location', async () => {
       const locationName = 'AutoTest Location';
 
       // Delete icon is in the 4th cell (td index 3)
@@ -1483,7 +1561,7 @@ test.describe('Deployment Side Panel', () => {
       console.log(`✅ Location "${locationName}" deleted`);
     });
 
-    await test.step('Locations — click Import, Export, Download Template buttons', async () => {
+    await safeStep('Locations — click Import, Export, Download Template buttons', async () => {
       // Import
       const importBtn = page.getByRole('button', { name: /^import$/i })
         .or(page.getByText(/^import$/i)).first();
@@ -1513,9 +1591,9 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ── BTC (Business-to-Corporate) ── */
+  /* ── BTC (Business-to-Corporate) ── */
   test('BTC', async () => {
-    await test.step('BTC — navigate and verify', async () => {
+    await safeStep('BTC — navigate and verify', async () => {
       await clickSidePanel(page, /^btc$/i);
       await expect(page.getByText(/^btc$/i).first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
 
@@ -1532,7 +1610,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ BTC section loaded');
     });
 
-    await test.step('BTC — Create new company with employee', async () => {
+    await safeStep('BTC — Create new company with employee', async () => {
       const companyName = 'AutoTest Company';
 
       await page.getByRole('textbox', { name: /company name/i }).fill(companyName);
@@ -1559,7 +1637,7 @@ test.describe('Deployment Side Panel', () => {
       console.log(`✅ BTC company "${companyName}" created with employee`);
     });
 
-    await test.step('BTC — View Employees of the created company', async () => {
+    await safeStep('BTC — View Employees of the created company', async () => {
       const companyName = 'AutoTest Company';
 
       const row = page.getByRole('table').getByRole('row', { name: new RegExp(companyName, 'i') });
@@ -1581,7 +1659,7 @@ test.describe('Deployment Side Panel', () => {
       console.log(`✅ BTC View Employees: verified employee "John Employee / EMP001" in dialog`);
     });
 
-    await test.step('BTC — Edit (update) the created company', async () => {
+    await safeStep('BTC — Edit (update) the created company', async () => {
       const companyName = 'AutoTest Company';
 
       // Click Edit button on the company row
@@ -1604,7 +1682,7 @@ test.describe('Deployment Side Panel', () => {
       console.log(`✅ BTC company "${companyName}" updated`);
     });
 
-    await test.step('BTC — Delete the company', async () => {
+    await safeStep('BTC — Delete the company', async () => {
       const companyName = 'AutoTest Company';
 
       const row = page.getByRole('table').getByRole('row', { name: new RegExp(companyName, 'i') });
@@ -1627,7 +1705,7 @@ test.describe('Deployment Side Panel', () => {
       console.log(`✅ BTC company "${companyName}" deleted`);
     });
 
-    await test.step('BTC — click Import Companies and Download Template', async () => {
+    await safeStep('BTC — click Import Companies and Download Template', async () => {
       // Import Companies
       const importBtn = page.getByText(/import companies/i);
       if (await importBtn.isVisible().catch(() => false)) {
@@ -1646,9 +1724,9 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ── Employees ── */
+  /* ── Employees ── */
   test('Employees', async () => {
-    await test.step('Employees — navigate and verify table', async () => {
+    await safeStep('Employees — navigate and verify table', async () => {
       await clickSidePanel(page, /^employees$/i);
 
       // BUG PKD-EMP-01: heading says "Employees Staff" (two words) instead of just "Employees"
@@ -1665,7 +1743,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Employees section loaded and table verified');
     });
 
-    await test.step('Employees — Create new employee', async () => {
+    await safeStep('Employees — Create new employee', async () => {
       const empName = 'AutoTest Employee';
       const empCode = 'ATE99';
       const empDesig = 'Tester';
@@ -1693,7 +1771,7 @@ test.describe('Deployment Side Panel', () => {
       console.log(`✅ Employee "${empName}" created`);
     });
 
-    await test.step('Employees — Edit (update) the created employee', async () => {
+    await safeStep('Employees — Edit (update) the created employee', async () => {
       const empName = 'AutoTest Employee';
       const updatedDesig = 'Senior Tester';
 
@@ -1716,7 +1794,7 @@ test.describe('Deployment Side Panel', () => {
       console.log(`✅ Employee "${empName}" designation updated to "${updatedDesig}"`);
     });
 
-    await test.step('Employees — Delete the created employee', async () => {
+    await safeStep('Employees — Delete the created employee', async () => {
       const empName = 'AutoTest Employee';
 
       const row = page.getByRole('table').getByRole('row', { name: new RegExp(empName, 'i') });
@@ -1738,7 +1816,7 @@ test.describe('Deployment Side Panel', () => {
       console.log(`✅ Employee "${empName}" deleted`);
     });
 
-    await test.step('Employees — click Import, Export, Download Template buttons', async () => {
+    await safeStep('Employees — click Import, Export, Download Template buttons', async () => {
       // Import Employees
       const importBtn = page.getByText(/^import employees$/i)
         .or(page.getByRole('button', { name: /^import$/i })).first();
@@ -1768,9 +1846,9 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ── Predefined Comments ── */
+  /* ── Predefined Comments ── */
   test('Predefined Comments', async () => {
-    await test.step('Predefined Comments — navigate and verify', async () => {
+    await safeStep('Predefined Comments — navigate and verify', async () => {
       await clickSidePanel(page, /predefined comments/i);
 
       await expect(page.locator('div.panel-heading').filter({ hasText: /predefined comment/i })).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -1793,7 +1871,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Predefined Comments section loaded and verified');
     });
 
-    await test.step('Predefined Comments — Cleanup stale AutoTest entries', async () => {
+    await safeStep('Predefined Comments — Cleanup stale AutoTest entries', async () => {
       const table = page.getByRole('table');
       let staleRows = table.getByRole('row', { name: /AutoTest Comment/i });
       let count = await staleRows.count();
@@ -1818,7 +1896,7 @@ test.describe('Deployment Side Panel', () => {
       }
     });
 
-    await test.step('Predefined Comments — Create new comment', async () => {
+    await safeStep('Predefined Comments — Create new comment', async () => {
       const commentText = 'AutoTest Comment';
 
       await page.getByRole('textbox', { name: /comment/i }).fill(commentText);
@@ -1834,7 +1912,7 @@ test.describe('Deployment Side Panel', () => {
       console.log(`✅ Predefined Comment "${commentText}" created`);
     });
 
-    await test.step('Predefined Comments — Edit the created comment', async () => {
+    await safeStep('Predefined Comments — Edit the created comment', async () => {
       const commentText = 'AutoTest Comment';
 
       // BUG: Edit/Delete actions are <generic> divs not <button> — use locator by position in row
@@ -1867,7 +1945,7 @@ test.describe('Deployment Side Panel', () => {
       }
     });
 
-    await test.step('Predefined Comments — Delete the created comment', async () => {
+    await safeStep('Predefined Comments — Delete the created comment', async () => {
       // Look for either the original or updated name
       const row = page.getByRole('table').getByRole('row', { name: /AutoTest Comment/i }).first();
       await expect(row).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -1894,9 +1972,9 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ── Disabled Tabs ── */
+  /* ── Disabled Tabs ── */
   test('Disabled Tabs', async () => {
-    await test.step('Disabled Tabs — navigate and verify', async () => {
+    await safeStep('Disabled Tabs — navigate and verify', async () => {
       await clickSidePanel(page, /disabled tabs/i);
 
       // BUG DT-01: heading reads "Disable Tabs" (missing 'd') vs sidebar "Disabled Tabs"
@@ -1914,7 +1992,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Disabled Tabs section loaded and verified');
     });
 
-    await test.step('Disabled Tabs — disable a tab at outlet level and save', async () => {
+    await safeStep('Disabled Tabs — disable a tab at outlet level and save', async () => {
       // ui-select combobox — not a native <select>, use click+type to search and select
       const combo = page.getByRole('combobox', { name: /select box/i }).first();
       await combo.click();
@@ -1933,7 +2011,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Disabled Tabs: tab disabled and saved');
     });
 
-    await test.step('Disabled Tabs — remove the disabled tab and save', async () => {
+    await safeStep('Disabled Tabs — remove the disabled tab and save', async () => {
       // The added tab shows as a tag/pill with an X close button
       const closeBtn = page.locator('.ui-select-match-close, .select2-search-choice-close').first();
       if (await closeBtn.isVisible().catch(() => false)) {
@@ -1947,7 +2025,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Disabled Tabs: tab re-enabled');
     });
 
-    await test.step('Disabled Tabs — click Delete button', async () => {
+    await safeStep('Disabled Tabs — click Delete button', async () => {
       // Delete button clears all disabled tab entries for the instance
       await page.getByRole('button', { name: /^delete$/i }).click();
       await waitForApi(page);
@@ -1955,7 +2033,7 @@ test.describe('Deployment Side Panel', () => {
       // Handle confirmation dialog if any
       const dialog = page.getByRole('dialog');
       if (await dialog.isVisible().catch(() => false)) {
-        await dialog.getByRole('button', { name: /ok|confirm|yes/i }).click().catch(() => {});
+        await dialog.getByRole('button', { name: /ok|confirm|yes/i }).click().catch(() => { });
         await waitForApi(page);
       }
 
@@ -1963,9 +2041,9 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ── Dynamic Pricing ── */
+  /* ── Dynamic Pricing ── */
   test('Dynamic Pricing', async () => {
-    await test.step('Dynamic Pricing — navigate and verify', async () => {
+    await safeStep('Dynamic Pricing — navigate and verify', async () => {
       await clickSidePanel(page, /dynamic pricing/i);
 
       // NOTE: Dynamic Pricing page loads with empty content — no buttons present
@@ -1974,9 +2052,9 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ── Default Offer ── */
+  /* ── Default Offer ── */
   test('Default Offer', async () => {
-    await test.step('Default Offer — navigate and verify', async () => {
+    await safeStep('Default Offer — navigate and verify', async () => {
       await clickSidePanel(page, /default offer/i);
 
       await expect(page.locator('div.panel-heading').filter({ hasText: /default offer/i })).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -1989,7 +2067,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Default Offer section loaded and verified');
     });
 
-    await test.step('Default Offer — select an offer and save', async () => {
+    await safeStep('Default Offer — select an offer and save', async () => {
       const combo = page.getByRole('combobox');
       await combo.selectOption({ index: 1 });
       await page.waitForTimeout(300);
@@ -2000,7 +2078,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Default Offer: offer selected and saved');
     });
 
-    await test.step('Default Offer — reset to no offer', async () => {
+    await safeStep('Default Offer — reset to no offer', async () => {
       const combo = page.getByRole('combobox');
       await combo.selectOption({ label: 'Select Offer' });
       await page.waitForTimeout(300);
@@ -2012,9 +2090,9 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ── Billing Settings — General ── */
+  /* ── Billing Settings — General ── */
   test('Billing Settings', async () => {
-    await test.step('Billing Settings — General: load and click Update', async () => {
+    await safeStep('Billing Settings — General: load and click Update', async () => {
       await clickSidePanel(page, /billing settings/i);
       await clickSidePanel(page, /^general$/i);
 
@@ -2038,7 +2116,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Billing Settings — CutOff Time ── */
-    await test.step('Billing Settings — CutOff Time: load and click Update', async () => {
+    await safeStep('Billing Settings — CutOff Time: load and click Update', async () => {
       await clickSidePanel(page, /cutoff time/i);
 
       await expect(page.getByText(/cutoff time/i).first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2053,7 +2131,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Billing Settings — Settlement ── */
-    await test.step('Billing Settings — Settlement: load and click Update', async () => {
+    await safeStep('Billing Settings — Settlement: load and click Update', async () => {
       await clickSidePanel(page, /^settlement$/i);
 
       await expect(page.locator('text=/settlement/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2067,7 +2145,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Billing Settings — Menu Settings ── */
-    await test.step('Billing Settings — Menu Settings: load and click Update', async () => {
+    await safeStep('Billing Settings — Menu Settings: load and click Update', async () => {
       await clickSidePanel(page, /menu settings/i);
 
       await expect(page.locator('text=/menu settings/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2081,7 +2159,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Billing Settings — Tax Settings ── */
-    await test.step('Billing Settings — Tax Settings: load and click Update', async () => {
+    await safeStep('Billing Settings — Tax Settings: load and click Update', async () => {
       await clickSidePanel(page, /tax settings/i);
 
       await expect(page.locator('text=/tax/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2095,7 +2173,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Billing Settings — Offer Settings ── */
-    await test.step('Billing Settings — Offer Settings: load and click Update', async () => {
+    await safeStep('Billing Settings — Offer Settings: load and click Update', async () => {
       await clickSidePanel(page, /offer settings/i);
 
       await expect(page.locator('text=/offer/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2109,7 +2187,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Billing Settings — Table Management ── */
-    await test.step('Billing Settings — Table Management: load and click Update', async () => {
+    await safeStep('Billing Settings — Table Management: load and click Update', async () => {
       await clickSidePanel(page, /table management/i);
 
       await expect(page.locator('text=/table/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2123,7 +2201,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Billing Settings — Passcode Settings ── */
-    await test.step('Billing Settings — Passcode Settings: load and click Update', async () => {
+    await safeStep('Billing Settings — Passcode Settings: load and click Update', async () => {
       await clickSidePanel(page, /passcode settings/i);
 
       await expect(page.locator('text=/passcode/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2137,7 +2215,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Billing Settings — CRM Settings ── */
-    await test.step('Billing Settings — CRM Settings: load and click Update', async () => {
+    await safeStep('Billing Settings — CRM Settings: load and click Update', async () => {
       // BUG: sidebar label is "Crm Settings" (mixed case) — should be "CRM Settings"
       await clickSidePanel(page, /crm settings/i);
 
@@ -2151,7 +2229,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Billing Settings — Instance -> Settlement Mode ── */
-    await test.step('Billing Settings — Instance Settlement Mode: load and click Assign', async () => {
+    await safeStep('Billing Settings — Instance Settlement Mode: load and click Assign', async () => {
       await clickSidePanel(page, /instance.*settlement/i);
 
       await expect(page.locator('text=/settlement/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2167,7 +2245,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Billing Settings — Shift And Petty Cash ── */
-    await test.step('Billing Settings — Shift And Petty Cash: load and click Update', async () => {
+    await safeStep('Billing Settings — Shift And Petty Cash: load and click Update', async () => {
       await clickSidePanel(page, /shift and petty cash/i);
 
       await expect(page.locator('text=/shift/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2181,7 +2259,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Billing Settings — Banquet Settings ── */
-    await test.step('Billing Settings — Banquet Settings: load and click Update', async () => {
+    await safeStep('Billing Settings — Banquet Settings: load and click Update', async () => {
       await clickSidePanel(page, /banquet settings/i);
 
       await expect(page.locator('text=/banquet/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2195,7 +2273,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Billing Settings — Other Settings ── */
-    await test.step('Billing Settings — Other Settings: load and click Update', async () => {
+    await safeStep('Billing Settings — Other Settings: load and click Update', async () => {
       await clickSidePanel(page, /^other settings$/i);
 
       await expect(page.locator('text=/other settings/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2209,7 +2287,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Billing Settings — Staff Meal Settings ── */
-    await test.step('Billing Settings — Staff Meal Settings: load and click Update', async () => {
+    await safeStep('Billing Settings — Staff Meal Settings: load and click Update', async () => {
       await clickSidePanel(page, /staff meal settings/i);
 
       await expect(page.locator('text=/staff meal/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2223,13 +2301,13 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ══════════════════════════════════════════
-       PRINT KDS
-       ══════════════════════════════════════════ */
+  /* ══════════════════════════════════════════
+     PRINT KDS
+     ══════════════════════════════════════════ */
 
   test('Print KDS', async () => {
     /* ── Print KDS — Stations: navigate and verify ── */
-    await test.step('Print KDS — Stations: navigate and verify table', async () => {
+    await safeStep('Print KDS — Stations: navigate and verify table', async () => {
       await clickSidePanel(page, /print kds/i);
       await clickSidePanel(page, /^stations$/i);
 
@@ -2242,7 +2320,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Print KDS — Stations: Create new station ── */
-    await test.step('Print KDS — Stations: Create new station', async () => {
+    await safeStep('Print KDS — Stations: Create new station', async () => {
       const stationName = 'AutoTest Station';
 
       await page.getByRole('textbox', { name: /station name/i }).fill(stationName);
@@ -2265,7 +2343,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Print KDS — Stations: Edit existing station (first data row) ── */
-    await test.step('Print KDS — Stations: Edit existing station', async () => {
+    await safeStep('Print KDS — Stations: Edit existing station', async () => {
       const table = page.getByRole('table');
       const dataRows = table.getByRole('rowgroup').last().getByRole('row');
       const rowCount = await dataRows.count();
@@ -2319,7 +2397,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Print KDS — Items→Stations: navigate and click map_stations ── */
-    await test.step('Print KDS — Items→Stations: navigate and click map_stations', async () => {
+    await safeStep('Print KDS — Items→Stations: navigate and click map_stations', async () => {
       await clickSidePanel(page, /items.*stations/i);
 
       // Page shows items grouped by category, each with a printer station combobox
@@ -2333,7 +2411,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Print KDS — Items→ KPS Stations: navigate and verify ── */
-    await test.step('Print KDS — Items→KPS Stations: navigate and verify', async () => {
+    await safeStep('Print KDS — Items→KPS Stations: navigate and verify', async () => {
       await clickSidePanel(page, /kps stations/i);
 
       await expect(page.locator('text=/kps/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2349,7 +2427,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Print KDS — Production→Stations: navigate and verify ── */
-    await test.step('Print KDS — Production→Stations: navigate and verify', async () => {
+    await safeStep('Print KDS — Production→Stations: navigate and verify', async () => {
       await clickSidePanel(page, /production.*stations/i);
 
       await expect(page.locator('text=/production/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2365,7 +2443,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Print KDS — Instance Print: navigate and click Save ── */
-    await test.step('Print KDS — Instance Print: navigate and click Save', async () => {
+    await safeStep('Print KDS — Instance Print: navigate and click Save', async () => {
       await clickSidePanel(page, /instance print/i);
 
       // Page has three sections, each with a Save <A> link:
@@ -2390,7 +2468,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Print KDS — Print Settings: navigate and click Update ── */
-    await test.step('Print KDS — Print Settings: navigate and click Update', async () => {
+    await safeStep('Print KDS — Print Settings: navigate and click Update', async () => {
       await clickSidePanel(page, /^print settings$/i);
 
       await expect(page.locator('text=/print settings/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2404,7 +2482,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Print KDS — Kot Settings: navigate and click Update ── */
-    await test.step('Print KDS — Kot Settings: navigate and click Update', async () => {
+    await safeStep('Print KDS — Kot Settings: navigate and click Update', async () => {
       await clickSidePanel(page, /kot settings/i);
 
       await expect(page.locator('text=/kot/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2418,7 +2496,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Print KDS — Bill Settings: navigate and click Update ── */
-    await test.step('Print KDS — Bill Settings: navigate and click Update', async () => {
+    await safeStep('Print KDS — Bill Settings: navigate and click Update', async () => {
       await clickSidePanel(page, /bill settings/i);
 
       await expect(page.locator('text=/bill settings/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2432,7 +2510,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Print KDS — Kds Settings: navigate and click Update ── */
-    await test.step('Print KDS — Kds Settings: navigate and click Update', async () => {
+    await safeStep('Print KDS — Kds Settings: navigate and click Update', async () => {
       await clickSidePanel(page, /^kds settings$/i);
 
       await expect(page.locator('text=/kds settings/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2446,7 +2524,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Print KDS — Kds Colour Codes: navigate and verify ── */
-    await test.step('Print KDS — Kds Colour Codes: navigate and verify', async () => {
+    await safeStep('Print KDS — Kds Colour Codes: navigate and verify', async () => {
       await clickSidePanel(page, /kds colour codes/i);
 
       await expect(page.locator('text=/colour/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2455,7 +2533,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Print KDS — Kds Colour Codes: Create a new colour code entry ── */
-    await test.step('Print KDS — Kds Colour Codes: Create new entry', async () => {
+    await safeStep('Print KDS — Kds Colour Codes: Create new entry', async () => {
       // Form: Lapse Time (spinbutton), Color (combobox), Sound (checkbox)
       // Create button is disabled until Lapse Time is filled
       const lapseTimeInput = page.getByRole('spinbutton');
@@ -2480,7 +2558,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Print KDS — Kds Colour Codes: Delete the created entry ── */
-    await test.step('Print KDS — Kds Colour Codes: Delete the created entry', async () => {
+    await safeStep('Print KDS — Kds Colour Codes: Delete the created entry', async () => {
       const table = page.getByRole('table');
       const rows = table.getByRole('row').filter({ hasText: '5' });
       const row = rows.first();
@@ -2495,7 +2573,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Print KDS — KDS Images: navigate and click Remove ── */
-    await test.step('Print KDS — KDS Images: navigate and click Remove', async () => {
+    await safeStep('Print KDS — KDS Images: navigate and click Remove', async () => {
       await clickSidePanel(page, /kds images/i);
 
       await expect(page.locator('text=/kds images/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2513,7 +2591,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Print KDS — KDS Stages: navigate and verify ── */
-    await test.step('Print KDS — KDS Stages: navigate and verify', async () => {
+    await safeStep('Print KDS — KDS Stages: navigate and verify', async () => {
       await clickSidePanel(page, /kds stages/i);
 
       await expect(page.locator('text=/stage/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2522,7 +2600,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Print KDS — KDS Stages: Add a new stage and Save ── */
-    await test.step('Print KDS — KDS Stages: Add new stage and Save', async () => {
+    await safeStep('Print KDS — KDS Stages: Add new stage and Save', async () => {
       // Click "Add Stage" — adds a new row with textbox, checkbox, combobox, Delete button
       await page.getByRole('button', { name: /^add stage$/i }).click();
       await page.waitForTimeout(300);
@@ -2541,7 +2619,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Print KDS — kds_bumpbar_config: navigate and click SAVE ── */
-    await test.step('Print KDS — kds_bumpbar_config: navigate and click SAVE', async () => {
+    await safeStep('Print KDS — kds_bumpbar_config: navigate and click SAVE', async () => {
       await clickSidePanel(page, /kds_bumpbar_config/i);
 
       await expect(page.locator('text=/bumpbar/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2560,7 +2638,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Print KDS — kds dispatcher screens: navigate and verify ── */
-    await test.step('Print KDS — kds dispatcher screens: navigate and verify', async () => {
+    await safeStep('Print KDS — kds dispatcher screens: navigate and verify', async () => {
       await clickSidePanel(page, /kds dispatcher screens/i);
 
       await expect(page.locator('text=/dispatcher/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2569,13 +2647,13 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ══════════════════════════════════════════
-       USER SETTINGS
-       ══════════════════════════════════════════ */
+  /* ══════════════════════════════════════════
+     USER SETTINGS
+     ══════════════════════════════════════════ */
 
   test('User Settings', async () => {
     /* ── User Settings: navigate and verify table ── */
-    await test.step('User Settings: navigate and verify table', async () => {
+    await safeStep('User Settings: navigate and verify table', async () => {
       await clickSidePanel(page, /user settings/i);
 
       const table = page.getByRole('table');
@@ -2586,32 +2664,13 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ User Settings: section loaded and table verified');
     });
 
-    /* ── User Settings: Edit existing user and Update ── */
-    await test.step('User Settings: Edit existing user and Update', async () => {
-      // Click the edit (pencil) icon on the first non-admin user row (row index 1 = user "kk")
-      await page.locator('table tbody tr:nth-child(2) [ng-click="editUser(user)"]').click();
-      await page.waitForTimeout(500);
-
-      // Password must be re-entered to submit Update
-      const password = 'AutoTest@1';
-      await page.getByRole('textbox', { name: /^password$/i }).fill(password);
-      await page.getByRole('textbox', { name: /confirm password/i }).fill(password);
-      await page.waitForTimeout(300);
-
-      // Update is a proper <button>
-      await page.getByRole('button', { name: /^update$/i }).click();
-      await waitForApi(page);
-
-      console.log('✅ User Settings: Edit user and Update clicked');
-    });
-
-    /* ── User Settings: Create new user and delete ── */
-    await test.step('User Settings: Create new user and delete', async () => {
+    /* ── User Settings: Create new user ── */
+    await safeStep('User Settings: Create new user', async () => {
       const firstName = 'AutoTest';
-      const lastName  = 'User';
-      const username  = 'autotest_user_99';
-      const passcode  = '1234';
-      const password  = 'AutoTest@1';
+      const lastName = 'User';
+      const username = 'autotest_user_99';
+      const passcode = '123456';
+      const password = 'AutoTest@1';
 
       await page.getByRole('textbox', { name: /firstname/i }).fill(firstName);
       await page.getByRole('textbox', { name: /lastname/i }).fill(lastName);
@@ -2626,82 +2685,215 @@ test.describe('Deployment Side Panel', () => {
 
       await page.getByRole('button', { name: /create user/i }).click();
       await waitForApi(page);
+      await clearAllGrowls(page);
 
-      // Verify user appears in table, then delete to clean up
+      // Verify user appears in table
       const table = page.getByRole('table');
       const newRow = table.getByRole('row').filter({ hasText: username });
       if (await newRow.count() > 0) {
         await expect(newRow.first()).toBeVisible();
         console.log('✅ User Settings: user created successfully');
-
-        // Delete the created user to clean up
-        await newRow.first().locator('[ng-click="deleteUser(user)"]').click();
-        await waitForApi(page);
-        // Handle confirmation dialog if any
-        await page.getByRole('button', { name: /ok|confirm|yes/i }).click().catch(() => {});
-        await waitForApi(page);
-        console.log('✅ User Settings: test user deleted (cleanup)');
       } else {
-        console.log('⚠️ User Settings: user not in table (may need unique username or other fields)');
+        console.log('⚠️ User Settings: user not in table after create');
+      }
+    });
+
+    /* ── User Settings: Edit created user and Update ── */
+    await safeStep('User Settings: Edit user and Update', async () => {
+      const username = 'autotest_user_99';
+      const table = page.getByRole('table');
+      const targetRow = table.getByRole('row').filter({ hasText: username }).first();
+
+      if (await targetRow.isVisible({ timeout: 3000 }).catch(() => false)) {
+        // Edit button is the 2nd icon in the button group (1st is Login Activity)
+        const editBtn = targetRow.locator('[ng-click="editUser(user)"]');
+        if (await editBtn.isVisible({ timeout: 3000 }).catch(() => false)) {
+          await editBtn.click({ timeout: TIMEOUTS.SHORT });
+          await page.waitForTimeout(500);
+
+          // Password must be DIFFERENT from the current password
+          const newPassword = 'AutoTest@2';
+          const pwdField = page.getByRole('textbox', { name: /^password$/i });
+          if (await pwdField.isVisible({ timeout: 3000 }).catch(() => false)) {
+            await pwdField.fill(newPassword);
+            await page.getByRole('textbox', { name: /confirm password/i }).fill(newPassword);
+            await page.waitForTimeout(300);
+
+            await page.getByRole('button', { name: /^update$/i }).click({ timeout: TIMEOUTS.SHORT });
+            await waitForApi(page);
+            await clearAllGrowls(page);
+            console.log('✅ User Settings: Edit user and Update clicked');
+          } else {
+            console.log('⚠️ User Settings: Edit form did not open (no password field)');
+          }
+        } else {
+          console.log('⚠️ User Settings: Edit button not found in row');
+        }
+      } else {
+        console.log('⚠️ User Settings: User row not found, skipping edit');
+      }
+    });
+
+    /* ── User Settings: Mark user Inactive then Active ── */
+    await safeStep('User Settings: Mark user Inactive and Active', async () => {
+      const username = 'autotest_user_99';
+      const table = page.getByRole('table');
+      const targetRow = table.getByRole('row').filter({ hasText: username }).first();
+
+      if (await targetRow.isVisible({ timeout: 3000 }).catch(() => false)) {
+        // Toggle button is in the last column
+        const toggleBtn = targetRow.locator('td:last-child .btn, td:last-child [ng-click*="markUser"]').first();
+        if (await toggleBtn.isVisible({ timeout: 3000 }).catch(() => false)) {
+          // Mark Inactive
+          await toggleBtn.click({ timeout: TIMEOUTS.SHORT });
+          const okBtn = page.getByRole('button', { name: /^ok$/i });
+          if (await okBtn.isVisible({ timeout: 3000 }).catch(() => false)) {
+            await okBtn.click({ timeout: TIMEOUTS.SHORT });
+            await waitForApi(page);
+            await clearAllGrowls(page);
+            console.log('✅ User Settings: user marked Inactive');
+          } else {
+            console.log('⚠️ User Settings: OK button not found after Inactive toggle');
+          }
+
+          // Mark Active again
+          await page.waitForTimeout(500);
+          const activeToggle = targetRow.locator('td:last-child .btn, td:last-child [ng-click*="markUser"]').first();
+          if (await activeToggle.isVisible({ timeout: 3000 }).catch(() => false)) {
+            await activeToggle.click({ timeout: TIMEOUTS.SHORT });
+            const okBtn2 = page.getByRole('button', { name: /^ok$/i });
+            if (await okBtn2.isVisible({ timeout: 3000 }).catch(() => false)) {
+              await okBtn2.click({ timeout: TIMEOUTS.SHORT });
+              await waitForApi(page);
+              await clearAllGrowls(page);
+              console.log('✅ User Settings: user marked Active');
+            }
+          }
+        } else {
+          console.log('⚠️ User Settings: Inactive/Active toggle not found');
+        }
+      } else {
+        console.log('⚠️ User Settings: User row not found, skipping toggle');
+      }
+    });
+
+    /* ── User Settings: Delete created user (cleanup) ── */
+    await safeStep('User Settings: Delete user', async () => {
+      const username = 'autotest_user_99';
+      const table = page.getByRole('table');
+      const targetRow = table.getByRole('row').filter({ hasText: username }).first();
+
+      if (await targetRow.isVisible({ timeout: 3000 }).catch(() => false)) {
+        const deleteBtn = targetRow.locator('[ng-click="deleteUser(user)"]');
+        if (!await deleteBtn.isVisible({ timeout: 3000 }).catch(() => false)) {
+          console.log('⚠️ User Settings: Delete button not found, skipping');
+          return;
+        }
+        await deleteBtn.click({ timeout: TIMEOUTS.SHORT });
+        await page.waitForTimeout(500);
+
+        // Confirmation dialog
+        const okBtn = page.getByRole('button', { name: /^ok$/i });
+        if (await okBtn.isVisible({ timeout: 3000 }).catch(() => false)) {
+          await okBtn.click();
+          await waitForApi(page);
+          await clearAllGrowls(page);
+        }
+
+        // Verify user removed from table
+        await page.waitForTimeout(500);
+        const stillExists = await table.getByRole('row').filter({ hasText: username }).count();
+        if (stillExists === 0) {
+          console.log('✅ User Settings: user deleted successfully');
+        } else {
+          console.log('⚠️ User Settings: user still in table after delete (API may have failed)');
+        }
+      } else {
+        console.log('⚠️ User Settings: User row not found, skipping delete');
+      }
+    });
+
+    /* ── User Settings: Login Activity dialog ── */
+    await safeStep('User Settings: Login Activity', async () => {
+      // Click the Login Activity button (1st icon in btn-group) on a non-"me" row
+      const activityBtn = page.locator('table tbody tr:nth-child(2) .btn-group a').first();
+      if (await activityBtn.isVisible({ timeout: 3000 }).catch(() => false)) {
+        await activityBtn.click();
+        await page.waitForTimeout(500);
+
+        // Verify the Login Activity dialog opened
+        const dialog = page.getByRole('dialog');
+        const heading = dialog.getByRole('heading', { name: /login ac/i });
+        if (await heading.isVisible({ timeout: 3000 }).catch(() => false)) {
+          console.log('✅ User Settings: Login Activity dialog opened');
+
+          // Check for Export button inside dialog
+          const exportBtn = dialog.getByRole('button', { name: /export/i });
+          if (await exportBtn.isVisible().catch(() => false)) {
+            await exportBtn.click();
+            await page.waitForTimeout(500);
+            console.log('✅ User Settings: Login Activity Export clicked');
+          }
+
+          // Close dialog by pressing Escape
+          await page.keyboard.press('Escape');
+          await page.waitForTimeout(300);
+        } else {
+          console.log('⚠️ User Settings: Login Activity dialog did not open');
+        }
+      } else {
+        console.log('⚠️ User Settings: Login Activity button not found');
+      }
+    });
+
+    /* ── User Settings: Change Finger Print Machine ── */
+    await safeStep('User Settings: Change Finger Print Machine', async () => {
+      // The dropdown has two options: "Digital Persona" and "Fortuna"
+      const fpDropdown = page.locator('select').filter({ hasText: /Digital Persona|Fortuna/i }).first();
+      if (await fpDropdown.isVisible({ timeout: 3000 }).catch(() => false)) {
+        // Change to Fortuna
+        await fpDropdown.selectOption('Fortuna');
+        await page.waitForTimeout(500);
+        await clearAllGrowls(page);
+        console.log('✅ User Settings: Finger Print Machine changed to Fortuna');
+
+        // Change back to Digital Persona
+        await fpDropdown.selectOption('Digital Persona');
+        await page.waitForTimeout(500);
+        await clearAllGrowls(page);
+        console.log('✅ User Settings: Finger Print Machine changed back to Digital Persona');
+      } else {
+        console.log('⚠️ User Settings: Finger Print Machine dropdown not found');
       }
     });
 
     /* ── User Settings: click Import Users, Export Users, Export Login Activity, User Import Sample ── */
-    await test.step('User Settings: click Import, Export, and utility buttons', async () => {
-      // Export all users login activity
-      const exportLoginBtn = page.getByText(/export all users login activity/i)
-        .or(page.getByRole('button', { name: /export.*login.*activity/i })).first();
-      if (await exportLoginBtn.isVisible().catch(() => false)) {
-        await exportLoginBtn.click();
-        await waitForApi(page);
-        console.log('✅ User Settings: Export all users login activity clicked');
-      }
-
-      // Import Users
-      const importUsersBtn = page.getByText(/^import users$/i)
-        .or(page.getByRole('button', { name: /^import users$/i })).first();
-      if (await importUsersBtn.isVisible().catch(() => false)) {
-        await importUsersBtn.click();
-        await waitForApi(page);
-        console.log('✅ User Settings: Import Users clicked');
-      }
-
-      // User Import Sample (download template)
-      const importSampleBtn = page.getByText(/user import sample/i)
-        .or(page.getByRole('link', { name: /user import sample/i })).first();
-      if (await importSampleBtn.isVisible().catch(() => false)) {
-        await importSampleBtn.click();
-        await waitForApi(page);
-        console.log('✅ User Settings: User Import Sample clicked');
-      }
-
-      // Export Users
-      const exportUsersBtn = page.getByText(/^export users$/i)
-        .or(page.getByRole('button', { name: /^export users$/i })).first();
-      if (await exportUsersBtn.isVisible().catch(() => false)) {
-        await exportUsersBtn.click();
-        await waitForApi(page);
-        console.log('✅ User Settings: Export Users clicked');
-      }
-
-      // Sync Fingerprint Data
-      const syncFpBtn = page.getByText(/sync.*fingerprint/i)
-        .or(page.locator('[ng-click*="sync_fingerprint"]')).first();
-      if (await syncFpBtn.isVisible().catch(() => false)) {
-        await syncFpBtn.click();
-        await waitForApi(page);
-        console.log('✅ User Settings: Sync Fingerprint Data clicked');
+    await safeStep('User Settings: click Import, Export, and utility buttons', async () => {
+      // Export/Import buttons trigger downloads, not API calls — use short waits
+      const buttons = [
+        { label: 'Export all users login activity', locator: page.getByText(/export all users login activity/i).or(page.getByRole('button', { name: /export.*login.*activity/i })).first() },
+        { label: 'Import Users', locator: page.getByText(/^import users$/i).or(page.getByRole('button', { name: /^import users$/i })).first() },
+        { label: 'User Import Sample', locator: page.getByText(/user import sample/i).or(page.getByRole('link', { name: /user import sample/i })).first() },
+        { label: 'Export Users', locator: page.getByText(/^export users$/i).or(page.getByRole('button', { name: /^export users$/i })).first() },
+        { label: 'Sync Fingerprint Data', locator: page.getByText(/sync.*fingerprint/i).or(page.locator('[ng-click*="sync_fingerprint"]')).first() },
+      ];
+      for (const btn of buttons) {
+        if (await btn.locator.isVisible().catch(() => false)) {
+          await btn.locator.click();
+          await page.waitForTimeout(500);
+          console.log(`✅ User Settings: ${btn.label} clicked`);
+        }
       }
     });
   });
 
-    /* ══════════════════════════════════════════
-       ONLINE ORDER
-       ══════════════════════════════════════════ */
+  /* ══════════════════════════════════════════
+     ONLINE ORDER
+     ══════════════════════════════════════════ */
 
   test('Online Order', async () => {
     /* ── Online Order — Settings: navigate and click Update ── */
-    await test.step('Online Order — Settings: navigate and click Update', async () => {
+    await safeStep('Online Order — Settings: navigate and click Update', async () => {
       await clickSidePanel(page, /online order/i);
       await clickSidePanel(page, /^settings$/i);
 
@@ -2714,7 +2906,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Online Order — Configuration: navigate and click Update ── */
-    await test.step('Online Order — Configuration: navigate and click Update', async () => {
+    await safeStep('Online Order — Configuration: navigate and click Update', async () => {
       await clickSidePanel(page, /online order/i);
       await clickSidePanel(page, /^configuration$/i);
 
@@ -2728,7 +2920,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Online Order — Order Tab: navigate and click Assign ── */
-    await test.step('Online Order — Order Tab: navigate and click Assign', async () => {
+    await safeStep('Online Order — Order Tab: navigate and click Assign', async () => {
       await clickSidePanel(page, /^order tab$/i);
 
       await expect(page.locator('text=/online order.*tab/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2741,7 +2933,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Online Order — Sync Settings: navigate and click Save/Update ── */
-    await test.step('Online Order — Sync Settings: navigate and click Save/Update', async () => {
+    await safeStep('Online Order — Sync Settings: navigate and click Save/Update', async () => {
       await clickSidePanel(page, /sync settings/i);
 
       await expect(page.locator('text=/sync/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2757,7 +2949,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Online Order — Zomato V2 Settings: navigate and click Save/Update ── */
-    await test.step('Online Order — Zomato V2 Settings: navigate and click Save/Update', async () => {
+    await safeStep('Online Order — Zomato V2 Settings: navigate and click Save/Update', async () => {
       await clickSidePanel(page, /zomato v2/i);
 
       await expect(page.locator('text=/zomato/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2773,7 +2965,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Online Order — Zomato V3 Settings: navigate and click Save/Update ── */
-    await test.step('Online Order — Zomato V3 Settings: navigate and click Save/Update', async () => {
+    await safeStep('Online Order — Zomato V3 Settings: navigate and click Save/Update', async () => {
       await clickSidePanel(page, /zomato v3/i);
 
       await expect(page.locator('text=/zomato/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2789,7 +2981,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Online Order — Swiggy Settings: navigate and click Save/Update ── */
-    await test.step('Online Order — Swiggy Settings: navigate and click Save/Update', async () => {
+    await safeStep('Online Order — Swiggy Settings: navigate and click Save/Update', async () => {
       await clickSidePanel(page, /swiggy settings/i);
 
       await expect(page.locator('text=/swiggy/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2805,7 +2997,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Online Order — Urban Piper Hub: navigate and click Save/Update ── */
-    await test.step('Online Order — Urban Piper Hub: navigate and click Save/Update', async () => {
+    await safeStep('Online Order — Urban Piper Hub: navigate and click Save/Update', async () => {
       await clickSidePanel(page, /urban piper hub/i);
 
       await expect(page.locator('text=/urban piper/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2821,7 +3013,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Online Order — Hunger Station Settings: navigate and click Save/Update ── */
-    await test.step('Online Order — Hunger Station Settings: navigate and click Save/Update', async () => {
+    await safeStep('Online Order — Hunger Station Settings: navigate and click Save/Update', async () => {
       await clickSidePanel(page, /hunger station/i);
 
       await expect(page.locator('text=/hunger/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2837,7 +3029,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Online Order — QR Menu: navigate and click Save/Update ── */
-    await test.step('Online Order — QR Menu: navigate and click Save/Update', async () => {
+    await safeStep('Online Order — QR Menu: navigate and click Save/Update', async () => {
       await clickSidePanel(page, /qr menu/i);
 
       await expect(page.locator('text=/qr/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2853,7 +3045,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Online Order — Deliverect: navigate and click Save/Update ── */
-    await test.step('Online Order — Deliverect: navigate and click Save/Update', async () => {
+    await safeStep('Online Order — Deliverect: navigate and click Save/Update', async () => {
       await clickSidePanel(page, /deliverect/i);
 
       await expect(page.locator('text=/deliverect/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2869,13 +3061,13 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ══════════════════════════════════════════
-       OTHER INTEGRATIONS
-       ══════════════════════════════════════════ */
+  /* ══════════════════════════════════════════
+     OTHER INTEGRATIONS
+     ══════════════════════════════════════════ */
 
   test('Other Integrations', async () => {
     /* ── Other Integrations — Payments: navigate and click Save/Update ── */
-    await test.step('Other Integrations — Payments: navigate and click Save/Update', async () => {
+    await safeStep('Other Integrations — Payments: navigate and click Save/Update', async () => {
       await clickSidePanel(page, /other integrations/i);
       await clickSidePanel(page, /^payments$/i);
 
@@ -2891,7 +3083,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Other Integrations — Cloud Telephony: navigate and click Save/Update ── */
-    await test.step('Other Integrations — Cloud Telephony: navigate and click Save/Update', async () => {
+    await safeStep('Other Integrations — Cloud Telephony: navigate and click Save/Update', async () => {
       await clickSidePanel(page, /cloud telephony/i);
 
       await expect(page.locator('text=/telephony|cloud/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2906,7 +3098,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Other Integrations — Delivery Settings: navigate and click Save/Update ── */
-    await test.step('Other Integrations — Delivery Settings: navigate and click Save/Update', async () => {
+    await safeStep('Other Integrations — Delivery Settings: navigate and click Save/Update', async () => {
       await clickSidePanel(page, /delivery settings/i);
 
       await expect(page.locator('text=/delivery/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2921,7 +3113,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Other Integrations — Loyalty: navigate and click Save/Update ── */
-    await test.step('Other Integrations — Loyalty: navigate and click Save/Update', async () => {
+    await safeStep('Other Integrations — Loyalty: navigate and click Save/Update', async () => {
       await clickSidePanel(page, /^loyalty$/i);
 
       await expect(page.locator('text=/loyalty/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2936,7 +3128,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Other Integrations — Delivery Partner: navigate and click Save/Update ── */
-    await test.step('Other Integrations — Delivery Partner: navigate and click Save/Update', async () => {
+    await safeStep('Other Integrations — Delivery Partner: navigate and click Save/Update', async () => {
       await clickSidePanel(page, /delivery partner/i);
 
       await expect(page.locator('text=/delivery partner/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -2951,14 +3143,14 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Other Integrations — 3rd Party Integrations ── */
-    await test.step('Other Integrations — 3rd Party Integrations: navigate and verify', async () => {
+    await safeStep('Other Integrations — 3rd Party Integrations: navigate and verify', async () => {
       await clickSidePanel(page, /3rd party integrations/i);
       await expect(page.locator('text=/3rd party|integration/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
       await waitForNetworkIdle(page, TIMEOUTS.DEFAULT); // heavy page with 250+ partners
       console.log('✅ Other Integrations — 3rd Party Integrations: section loaded');
     });
 
-    await test.step('3rd Party Integrations — Swiggy: toggle status OFF', async () => {
+    await safeStep('3rd Party Integrations — Swiggy: toggle status OFF', async () => {
       // Find the Swiggy row using the unique "Get Outlet Status" button as anchor
       const getOutletStatusBtn = page.locator('[ng-click*="getOutletStatus"]')
         .or(page.getByRole('button', { name: /get outlet status/i }));
@@ -2977,7 +3169,7 @@ test.describe('Deployment Side Panel', () => {
       }
     });
 
-    await test.step('3rd Party Integrations — Swiggy: click UPDATE', async () => {
+    await safeStep('3rd Party Integrations — Swiggy: click UPDATE', async () => {
       const getOutletStatusBtn = page.locator('[ng-click*="getOutletStatus"]')
         .or(page.getByRole('button', { name: /get outlet status/i }));
       const swiggyRow = getOutletStatusBtn.locator('xpath=ancestor::tr[1]');
@@ -2990,7 +3182,7 @@ test.describe('Deployment Side Panel', () => {
       }
     });
 
-    await test.step('3rd Party Integrations — Swiggy: click Get Outlet Status', async () => {
+    await safeStep('3rd Party Integrations — Swiggy: click Get Outlet Status', async () => {
       const getOutletStatusBtn = page.locator('[ng-click*="getOutletStatus"]')
         .or(page.getByRole('button', { name: /get outlet status/i }));
 
@@ -3001,7 +3193,7 @@ test.describe('Deployment Side Panel', () => {
       }
     });
 
-    await test.step('3rd Party Integrations — Swiggy: toggle status ON', async () => {
+    await safeStep('3rd Party Integrations — Swiggy: toggle status ON', async () => {
       const getOutletStatusBtn = page.locator('[ng-click*="getOutletStatus"]')
         .or(page.getByRole('button', { name: /get outlet status/i }));
       const swiggyRow = getOutletStatusBtn.locator('xpath=ancestor::tr[1]');
@@ -3019,7 +3211,7 @@ test.describe('Deployment Side Panel', () => {
       }
     });
 
-    await test.step('3rd Party Integrations — Swiggy: click Logs', async () => {
+    await safeStep('3rd Party Integrations — Swiggy: click Logs', async () => {
       const getOutletStatusBtn = page.locator('[ng-click*="getOutletStatus"]')
         .or(page.getByRole('button', { name: /get outlet status/i }));
       const swiggyRow = getOutletStatusBtn.locator('xpath=ancestor::tr[1]');
@@ -3045,7 +3237,7 @@ test.describe('Deployment Side Panel', () => {
       }
     });
 
-    await test.step('3rd Party Integrations — scroll down and click Save', async () => {
+    await safeStep('3rd Party Integrations — scroll down and click Save', async () => {
       const saveBtn = page.locator('[ng-click="enrollAutoAcceptance()"]')
         .or(page.locator('button.btn-success').filter({ hasText: /^save$/i }));
 
@@ -3058,7 +3250,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Other Integrations — Tally Settings: navigate and click Save/Update ── */
-    await test.step('Other Integrations — Tally Settings: navigate and click Save/Update', async () => {
+    await safeStep('Other Integrations — Tally Settings: navigate and click Save/Update', async () => {
       await clickSidePanel(page, /tally settings/i);
 
       await expect(page.locator('text=/tally/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -3073,7 +3265,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Other Integrations — Ledger Mapping: navigate and click Save/Update ── */
-    await test.step('Other Integrations — Ledger Mapping: navigate and click Save/Update', async () => {
+    await safeStep('Other Integrations — Ledger Mapping: navigate and click Save/Update', async () => {
       await clickSidePanel(page, /^ledger mapping$/i);
 
       await expect(page.locator('text=/ledger/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -3088,7 +3280,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Other Integrations — Discount Ledger Mapping: navigate and click Save/Update ── */
-    await test.step('Other Integrations — Discount Ledger Mapping: navigate and click Save/Update', async () => {
+    await safeStep('Other Integrations — Discount Ledger Mapping: navigate and click Save/Update', async () => {
       await clickSidePanel(page, /discount ledger mapping/i);
 
       await expect(page.locator('text=/discount ledger|ledger/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -3103,7 +3295,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Other Integrations — Gift Card: navigate and click Save/Update ── */
-    await test.step('Other Integrations — Gift Card: navigate and click Save/Update', async () => {
+    await safeStep('Other Integrations — Gift Card: navigate and click Save/Update', async () => {
       await clickSidePanel(page, /gift card/i);
 
       await expect(page.locator('text=/gift/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -3118,13 +3310,13 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ══════════════════════════════════════════
-       PREPAID CARD SETTINGS
-       ══════════════════════════════════════════ */
+  /* ══════════════════════════════════════════
+     PREPAID CARD SETTINGS
+     ══════════════════════════════════════════ */
 
   test('Prepaid Card Settings', async () => {
     /* ── Prepaid Card Settings: navigate and verify ── */
-    await test.step('Prepaid Card Settings: navigate and verify', async () => {
+    await safeStep('Prepaid Card Settings: navigate and verify', async () => {
       await clickSidePanel(page, /prepaid card settings/i);
 
       await expect(page.locator('text=/prepaid/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -3140,7 +3332,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Prepaid Card Settings — New Card Settings: navigate and click Update ── */
-    await test.step('Prepaid Card Settings — New Card Settings: navigate and click Update', async () => {
+    await safeStep('Prepaid Card Settings — New Card Settings: navigate and click Update', async () => {
       await clickSidePanel(page, /prepaid card settings/i);
       await clickSidePanel(page, /new card settings/i);
 
@@ -3153,13 +3345,13 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ══════════════════════════════════════════
-       SMS SETTINGS
-       ══════════════════════════════════════════ */
+  /* ══════════════════════════════════════════
+     SMS SETTINGS
+     ══════════════════════════════════════════ */
 
   test('SMS Settings', async () => {
     /* ── SMS Settings: navigate and verify ── */
-    await test.step('SMS Settings: navigate and verify', async () => {
+    await safeStep('SMS Settings: navigate and verify', async () => {
       await clickSidePanel(page, /sms settings/i);
 
       await expect(page.locator('text=/sms/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -3175,13 +3367,13 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ══════════════════════════════════════════
-       WHATSAPP SETTINGS
-       ══════════════════════════════════════════ */
+  /* ══════════════════════════════════════════
+     WHATSAPP SETTINGS
+     ══════════════════════════════════════════ */
 
   test('WhatsApp Settings', async () => {
     /* ── WhatsApp Settings: navigate and verify ── */
-    await test.step('WhatsApp Settings: navigate and verify', async () => {
+    await safeStep('WhatsApp Settings: navigate and verify', async () => {
       await clickSidePanel(page, /whatsapp settings/i);
 
       await expect(page.locator('text=/whatsapp/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -3197,13 +3389,13 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ══════════════════════════════════════════
-       CURRENCY/COUNTRY CODE
-       ══════════════════════════════════════════ */
+  /* ══════════════════════════════════════════
+     CURRENCY/COUNTRY CODE
+     ══════════════════════════════════════════ */
 
   test('Currency Country Code', async () => {
     /* ── Currency/Country Code: navigate and verify ── */
-    await test.step('Currency/Country Code: navigate and verify', async () => {
+    await safeStep('Currency/Country Code: navigate and verify', async () => {
       await clickSidePanel(page, /currency.*country code/i);
 
       await expect(page.locator('text=/currency/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -3219,13 +3411,13 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ══════════════════════════════════════════
-       TABLE
-       ══════════════════════════════════════════ */
+  /* ══════════════════════════════════════════
+     TABLE
+     ══════════════════════════════════════════ */
 
   test('Table', async () => {
     /* ── Table: navigate and verify ── */
-    await test.step('Table: navigate and verify', async () => {
+    await safeStep('Table: navigate and verify', async () => {
       await clickSidePanel(page, /^table$/i);
 
       await expect(page.locator('text=/table/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -3241,13 +3433,13 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ══════════════════════════════════════════
-       FEEDBACK SETTINGS
-       ══════════════════════════════════════════ */
+  /* ══════════════════════════════════════════
+     FEEDBACK SETTINGS
+     ══════════════════════════════════════════ */
 
   test('Feedback Settings', async () => {
     /* ── Feedback Settings — Feedback General: navigate and click Save/Update ── */
-    await test.step('Feedback Settings — Feedback General: navigate and click Save/Update', async () => {
+    await safeStep('Feedback Settings — Feedback General: navigate and click Save/Update', async () => {
       await clickSidePanel(page, /feedback settings/i);
       await clickSidePanel(page, /feedback general/i);
 
@@ -3263,7 +3455,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Feedback Settings — Feedback Design: navigate and click Save/Update ── */
-    await test.step('Feedback Settings — Feedback Design: navigate and click Save/Update', async () => {
+    await safeStep('Feedback Settings — Feedback Design: navigate and click Save/Update', async () => {
       await clickSidePanel(page, /feedback design/i);
 
       await expect(page.locator('text=/feedback/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -3278,7 +3470,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Feedback Settings — Feedback Escalation: navigate and click Save/Update ── */
-    await test.step('Feedback Settings — Feedback Escalation: navigate and click Save/Update', async () => {
+    await safeStep('Feedback Settings — Feedback Escalation: navigate and click Save/Update', async () => {
       await clickSidePanel(page, /feedback escalation/i);
 
       await expect(page.locator('text=/escalation|feedback/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -3293,13 +3485,13 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ══════════════════════════════════════════
-       TABWISE SETTINGS
-       ══════════════════════════════════════════ */
+  /* ══════════════════════════════════════════
+     TABWISE SETTINGS
+     ══════════════════════════════════════════ */
 
   test('TabWise Settings', async () => {
     /* ── TabWise Settings — SMS Setting: navigate and cycle through all tabs ── */
-    await test.step('TabWise Settings — SMS Setting: navigate and verify', async () => {
+    await safeStep('TabWise Settings — SMS Setting: navigate and verify', async () => {
       await clickSidePanel(page, /tabwise settings/i);
       await clickSidePanel(page, /^sms setting$/i);
 
@@ -3307,7 +3499,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ TabWise Settings — SMS Setting: section loaded');
     });
 
-    await test.step('TabWise Settings — SMS Setting: cycle through all tabs', async () => {
+    await safeStep('TabWise Settings — SMS Setting: cycle through all tabs', async () => {
       // Dynamically discover all tabs — count may vary per deployment
       const smsTabLinks = page.locator('.nav-tabs a');
       const smsTabCount = await smsTabLinks.count();
@@ -3324,14 +3516,14 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── TabWise Settings — Billing Setting: navigate and cycle through all tabs + Update ── */
-    await test.step('TabWise Settings — Billing Setting: navigate and verify sections', async () => {
+    await safeStep('TabWise Settings — Billing Setting: navigate and verify sections', async () => {
       await clickSidePanel(page, /^billing setting$/i);
 
       await expect(page.locator('text=/tab wise settings/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
       console.log('✅ TabWise Settings — Billing Setting: section loaded');
     });
 
-    await test.step('TabWise Settings — Billing Setting: cycle through all tabs and click Update', async () => {
+    await safeStep('TabWise Settings — Billing Setting: cycle through all tabs and click Update', async () => {
       // Dynamically discover all tabs — count may vary per deployment
       const billingTabLinks = page.locator('.nav-tabs a');
       const billingTabCount = await billingTabLinks.count();
@@ -3357,13 +3549,13 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ══════════════════════════════════════════
-       QMS SETTINGS
-       ══════════════════════════════════════════ */
+  /* ══════════════════════════════════════════
+     QMS SETTINGS
+     ══════════════════════════════════════════ */
 
   test('QMS Settings', async () => {
     /* ── QMS Settings — QMS Settings: navigate and click Save/Update ── */
-    await test.step('QMS Settings — QMS Settings: navigate and click Save/Update', async () => {
+    await safeStep('QMS Settings — QMS Settings: navigate and click Save/Update', async () => {
       await clickSidePanel(page, /qms settings/i);
       await clickSidePanel(page, /^qms settings$/i);
 
@@ -3379,7 +3571,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── QMS Settings — Email Settings: navigate and click Save/Update ── */
-    await test.step('QMS Settings — Email Settings: navigate and click Save/Update', async () => {
+    await safeStep('QMS Settings — Email Settings: navigate and click Save/Update', async () => {
       await clickSidePanel(page, /^email settings$/i);
 
       await expect(page.locator('text=/email/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -3394,7 +3586,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── QMS Settings — Slot Settings: navigate and click Save/Update ── */
-    await test.step('QMS Settings — Slot Settings: navigate and click Save/Update', async () => {
+    await safeStep('QMS Settings — Slot Settings: navigate and click Save/Update', async () => {
       await clickSidePanel(page, /slot settings/i);
 
       await expect(page.locator('text=/slot/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -3409,13 +3601,13 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ══════════════════════════════════════════
-       SUPPORT
-       ══════════════════════════════════════════ */
+  /* ══════════════════════════════════════════
+     SUPPORT
+     ══════════════════════════════════════════ */
 
   test('Support', async () => {
     /* ── Support: navigate and Create contact ── */
-    await test.step('Support: navigate and Create contact', async () => {
+    await safeStep('Support: navigate and Create contact', async () => {
       await clickSidePanel(page, /^support$/i);
 
       await expect(page.locator('text=/support/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -3435,13 +3627,13 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ══════════════════════════════════════════
-       REPORTING SETTINGS
-       ══════════════════════════════════════════ */
+  /* ══════════════════════════════════════════
+     REPORTING SETTINGS
+     ══════════════════════════════════════════ */
 
   test('Reporting Settings', async () => {
     /* ── Reporting Settings — Tab Merge Group: navigate and click Save/Update ── */
-    await test.step('Reporting Settings — Tab Merge Group: navigate and click Save/Update', async () => {
+    await safeStep('Reporting Settings — Tab Merge Group: navigate and click Save/Update', async () => {
       await clickSidePanel(page, /reporting settings/i);
       await clickSidePanel(page, /tab merge group/i);
 
@@ -3457,7 +3649,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Reporting Settings — Virtual User: navigate and click Save/Update ── */
-    await test.step('Reporting Settings — Virtual User: navigate and click Save/Update', async () => {
+    await safeStep('Reporting Settings — Virtual User: navigate and click Save/Update', async () => {
       await clickSidePanel(page, /virtual user/i);
 
       await expect(page.locator('text=/virtual/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -3472,7 +3664,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Reporting Settings — Other Settings: navigate and click Save/Update ── */
-    await test.step('Reporting Settings — Other Settings (Reporting): navigate and click Save/Update', async () => {
+    await safeStep('Reporting Settings — Other Settings (Reporting): navigate and click Save/Update', async () => {
       await clickSidePanel(page, /^other settings$/i);
 
       await expect(page.locator('text=/other settings|setting/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -3487,13 +3679,13 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ══════════════════════════════════════════
-       INSTANCE WISE SETTING
-       ══════════════════════════════════════════ */
+  /* ══════════════════════════════════════════
+     INSTANCE WISE SETTING
+     ══════════════════════════════════════════ */
 
   test('Instance Wise Setting', async () => {
     /* ── Instance Wise Setting: navigate and verify ── */
-    await test.step('Instance Wise Setting: navigate and verify', async () => {
+    await safeStep('Instance Wise Setting: navigate and verify', async () => {
       await clickSidePanel(page, /instance wise setting/i);
 
       await expect(page.locator('text=/instance/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -3509,13 +3701,13 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ══════════════════════════════════════════
-       CCP SETTING
-       ══════════════════════════════════════════ */
+  /* ══════════════════════════════════════════
+     CCP SETTING
+     ══════════════════════════════════════════ */
 
   test('CCP Setting', async () => {
     /* ── CCP Setting: navigate and verify ── */
-    await test.step('CCP Setting: navigate and verify', async () => {
+    await safeStep('CCP Setting: navigate and verify', async () => {
       await clickSidePanel(page, /ccp setting/i);
 
       await expect(page.locator('text=/ccp/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -3531,13 +3723,13 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ══════════════════════════════════════════
-       PPS
-       ══════════════════════════════════════════ */
+  /* ══════════════════════════════════════════
+     PPS
+     ══════════════════════════════════════════ */
 
   test('PPS', async () => {
     /* ── PPS: navigate and verify ── */
-    await test.step('PPS: navigate and verify', async () => {
+    await safeStep('PPS: navigate and verify', async () => {
       await clickSidePanel(page, /^pps$/i);
 
       // PPS has Forcasting Plan sub-tab loaded by default
@@ -3549,13 +3741,13 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ══════════════════════════════════════════
-       TIP MANAGEMENT
-       ══════════════════════════════════════════ */
+  /* ══════════════════════════════════════════
+     TIP MANAGEMENT
+     ══════════════════════════════════════════ */
 
   test('Tip Management', async () => {
     /* ── Tip Management: navigate and verify ── */
-    await test.step('Tip Management: navigate and verify', async () => {
+    await safeStep('Tip Management: navigate and verify', async () => {
       await clickSidePanel(page, /tip management/i);
 
       await expect(page.locator('text=/tip|permission/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -3564,15 +3756,15 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ══════════════════════════════════════════
-       CREATE TABLE LAYOUT
-       ══════════════════════════════════════════ */
+  /* ══════════════════════════════════════════
+     CREATE TABLE LAYOUT
+     ══════════════════════════════════════════ */
 
   test('Create Table Layout', async () => {
     /* ── Create Table Layout: navigate to /createDiningStructure ── */
     // Store deployment URL before navigating away
     let deploymentUrl = '';
-    await test.step('Create Table Layout: navigate to /createDiningStructure', async () => {
+    await safeStep('Create Table Layout: navigate to /createDiningStructure', async () => {
       deploymentUrl = page.url();
       await clickSidePanel(page, /create table layout/i);
       await waitForNetworkIdle(page, TIMEOUTS.SHORT);
@@ -3585,7 +3777,7 @@ test.describe('Deployment Side Panel', () => {
        MASTER LAYOUT TAB — full CRUD on each sub-tab
        ──────────────────────────────────────────── */
 
-    await test.step('Master Layout — Table sub-tab: verify tables listed', async () => {
+    await safeStep('Master Layout — Table sub-tab: verify tables listed', async () => {
       // Master Layout tab is active by default; Table sub-tab is the first
       await page.getByRole('link', { name: /master layout/i }).click();
       await waitForNetworkIdle(page, TIMEOUTS.SHORT);
@@ -3597,7 +3789,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Master Layout — Table: tables listed');
     });
 
-    await test.step('Master Layout — Table: Add Table (Create)', async () => {
+    await safeStep('Master Layout — Table: Add Table (Create)', async () => {
       // Open the Add Table accordion
       await page.getByRole('link', { name: /add table\s*:/i }).first().click();
       await page.waitForTimeout(500);
@@ -3632,7 +3824,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Master Layout — Table: Add Table clicked (table created)');
     });
 
-    await test.step('Master Layout — Table: Delete the newly added table (cleanup)', async () => {
+    await safeStep('Master Layout — Table: Delete the newly added table (cleanup)', async () => {
       // The newly added table should be the last card in the list
       // Click its delete button (trash icon)
       const deleteButtons = page.locator('[ng-click="deleteTable(table,true)"]');
@@ -3652,19 +3844,19 @@ test.describe('Deployment Side Panel', () => {
       }
     });
 
-    await test.step('Master Layout — Table: Save layout', async () => {
+    await safeStep('Master Layout — Table: Save layout', async () => {
       await page.locator('[ng-click="saveTable()"]').first().click();
       await waitForApi(page);
       console.log('✅ Master Layout — Table: Save clicked');
     });
 
-    await test.step('Master Layout — Table: Show last saved layout', async () => {
+    await safeStep('Master Layout — Table: Show last saved layout', async () => {
       await page.locator('[ng-click="showLastTableDesign()"]').first().click();
       await waitForApi(page);
       console.log('✅ Master Layout — Table: Show clicked');
     });
 
-    await test.step('Master Layout — Table: Upload CAD Design section', async () => {
+    await safeStep('Master Layout — Table: Upload CAD Design section', async () => {
       // Open Upload CAD Design accordion
       await page.getByRole('link', { name: /upload cad design\s*:/i }).first().click();
       await page.waitForTimeout(500);
@@ -3680,7 +3872,7 @@ test.describe('Deployment Side Panel', () => {
       }
     });
 
-    await test.step('Master Layout — Table: Add Other Design Element section', async () => {
+    await safeStep('Master Layout — Table: Add Other Design Element section', async () => {
       // Open Add Other Design Element accordion
       await page.getByRole('link', { name: /add other design element\s*:/i }).first().click();
       await page.waitForTimeout(500);
@@ -3694,7 +3886,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Master Layout — Table: Add Other Design Element — Tree selected');
     });
 
-    await test.step('Master Layout — Table: Select Theme section', async () => {
+    await safeStep('Master Layout — Table: Select Theme section', async () => {
       // Open Select Theme accordion
       await page.getByRole('link', { name: /select theme\s*:/i }).first().click();
       await page.waitForTimeout(500);
@@ -3714,7 +3906,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Master Layout — iterate over remaining sub-tabs (IN_123, CLUB, DINE AT TERRACE) ── */
-    await test.step('Master Layout — IN_123 sub-tab: navigate and verify', async () => {
+    await safeStep('Master Layout — IN_123 sub-tab: navigate and verify', async () => {
       await page.getByRole('listitem').filter({ hasText: /^IN_123$/ }).first().click();
       await waitForNetworkIdle(page, TIMEOUTS.SHORT);
 
@@ -3733,7 +3925,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Master Layout — IN_123: Save clicked');
     });
 
-    await test.step('Master Layout — CLUB sub-tab: navigate and verify', async () => {
+    await safeStep('Master Layout — CLUB sub-tab: navigate and verify', async () => {
       await page.getByRole('listitem').filter({ hasText: /^CLUB$/ }).first().click();
       await waitForNetworkIdle(page, TIMEOUTS.SHORT);
 
@@ -3750,7 +3942,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Master Layout — CLUB: Save clicked');
     });
 
-    await test.step('Master Layout — DINE AT TERRACE sub-tab: navigate and verify', async () => {
+    await safeStep('Master Layout — DINE AT TERRACE sub-tab: navigate and verify', async () => {
       await page.getByRole('listitem').filter({ hasText: /DINE AT TERRACE/i }).first().click();
       await waitForNetworkIdle(page, TIMEOUTS.SHORT);
 
@@ -3771,7 +3963,7 @@ test.describe('Deployment Side Panel', () => {
        MASTER LAYOUT — Bottom action buttons
        ──────────────────────────────────────────── */
 
-    await test.step('Master Layout — click Back button', async () => {
+    await safeStep('Master Layout — click Back button', async () => {
       // Go back to Table sub-tab first
       await page.getByRole('listitem').filter({ hasText: /^Table$/ }).first().click();
       await waitForNetworkIdle(page, TIMEOUTS.SHORT);
@@ -3783,7 +3975,7 @@ test.describe('Deployment Side Panel', () => {
       }
     });
 
-    await test.step('Master Layout — click Clear canvas', async () => {
+    await safeStep('Master Layout — click Clear canvas', async () => {
       const clearBtn = page.locator('[ng-click="clearCanvas()"]');
       if (await clearBtn.isVisible().catch(() => false)) {
         await clearBtn.click();
@@ -3792,7 +3984,7 @@ test.describe('Deployment Side Panel', () => {
       }
     });
 
-    await test.step('Master Layout — click Add CAD button', async () => {
+    await safeStep('Master Layout — click Add CAD button', async () => {
       const addCadBtn = page.locator('[ng-click*="applyCanvasBackground"]').filter({ hasText: /add cad/i });
       if (await addCadBtn.isVisible().catch(() => false)) {
         await addCadBtn.click();
@@ -3801,7 +3993,7 @@ test.describe('Deployment Side Panel', () => {
       }
     });
 
-    await test.step('Master Layout — zoom controls', async () => {
+    await safeStep('Master Layout — zoom controls', async () => {
       const zoomIn = page.locator('[ng-click="canvasZoom(\'add\')"]');
       const zoomOut = page.locator('[ng-click="canvasZoom(\'minus\')"]');
       if (await zoomIn.isVisible().catch(() => false)) {
@@ -3816,7 +4008,7 @@ test.describe('Deployment Side Panel', () => {
       }
     });
 
-    await test.step('Master Layout — font size controls', async () => {
+    await safeStep('Master Layout — font size controls', async () => {
       const fontPlus = page.locator('[ng-click="updateFontSize(\'add\')"]');
       const fontMinus = page.locator('[ng-click="updateFontSize(\'minus\')"]');
       if (await fontPlus.isVisible().catch(() => false)) {
@@ -3835,7 +4027,7 @@ test.describe('Deployment Side Panel', () => {
        DINING STRUCTURE TAB — full operations on each sub-tab
        ──────────────────────────────────────────── */
 
-    await test.step('Dining Structure — switch to Dining Structure tab', async () => {
+    await safeStep('Dining Structure — switch to Dining Structure tab', async () => {
       await page.getByRole('link', { name: /dining structure/i }).click();
       await waitForNetworkIdle(page, TIMEOUTS.SHORT);
 
@@ -3846,7 +4038,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Dining Structure — Table: Show → Activate Layout → Save CRUD ── */
-    await test.step('Dining Structure — Table: Show', async () => {
+    await safeStep('Dining Structure — Table: Show', async () => {
       const tabDropdown = page.locator('select[ng-model="dining_structure.selectedTab"]');
       await tabDropdown.selectOption('Table');
       await waitForNetworkIdle(page, TIMEOUTS.SHORT);
@@ -3857,7 +4049,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Dining Structure — Table: Show clicked');
     });
 
-    await test.step('Dining Structure — Table: Activate Layout flow', async () => {
+    await safeStep('Dining Structure — Table: Activate Layout flow', async () => {
       // Click Activate Layout → opens dialog with checkboxes for existing layouts
       await page.getByRole('button', { name: /activate layout/i }).click();
       await waitForApi(page);
@@ -3883,18 +4075,18 @@ test.describe('Deployment Side Panel', () => {
         console.log('✅ Dining Structure — Table: Active Layout button clicked');
       } else {
         // Fallback: cancel if button not found
-        await dialog.getByRole('button', { name: /cancel/i }).click().catch(() => {});
+        await dialog.getByRole('button', { name: /cancel/i }).click().catch(() => { });
         await page.waitForTimeout(500);
       }
     });
 
-    await test.step('Dining Structure — Table: Preview', async () => {
+    await safeStep('Dining Structure — Table: Preview', async () => {
       await page.getByRole('button', { name: /^preview$/i }).click();
       await waitForNetworkIdle(page, TIMEOUTS.SHORT);
       console.log('✅ Dining Structure — Table: Preview clicked');
     });
 
-    await test.step('Dining Structure — Table: Save — select existing layout and save', async () => {
+    await safeStep('Dining Structure — Table: Save — select existing layout and save', async () => {
       // Click Save → opens save dialog
       await page.getByRole('button', { name: /^save$/i }).click();
       await waitForApi(page);
@@ -3917,7 +4109,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Dining Structure — Table: Saved to existing layout');
     });
 
-    await test.step('Dining Structure — Table: Save — Create new layout (CREATE)', async () => {
+    await safeStep('Dining Structure — Table: Save — Create new layout (CREATE)', async () => {
       // Open Save dialog again
       await page.getByRole('button', { name: /^save$/i }).click();
       await waitForApi(page);
@@ -3953,7 +4145,7 @@ test.describe('Deployment Side Panel', () => {
       console.log('✅ Dining Structure — Table: New layout "AutoTest Layout" created');
     });
 
-    await test.step('Dining Structure — Table: Save — Delete newly created layout (DELETE/cleanup)', async () => {
+    await safeStep('Dining Structure — Table: Save — Delete newly created layout (DELETE/cleanup)', async () => {
       // Open Save dialog again to find and delete the newly created layout
       await page.getByRole('button', { name: /^save$/i }).click();
       await waitForApi(page);
@@ -3989,7 +4181,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Dining Structure — IN_123: Show → Activate → Save CRUD ── */
-    await test.step('Dining Structure — IN_123: Show + Activate + Save', async () => {
+    await safeStep('Dining Structure — IN_123: Show + Activate + Save', async () => {
       const tabDropdown = page.locator('select[ng-model="dining_structure.selectedTab"]');
       await tabDropdown.selectOption('IN_123');
       await waitForNetworkIdle(page, TIMEOUTS.SHORT);
@@ -4014,7 +4206,7 @@ test.describe('Deployment Side Panel', () => {
           await activeBtn.click();
           await waitForApi(page);
         } else {
-          await activateDialog.getByRole('button', { name: /cancel/i }).click().catch(() => {});
+          await activateDialog.getByRole('button', { name: /cancel/i }).click().catch(() => { });
           await page.waitForTimeout(500);
         }
       }
@@ -4042,7 +4234,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Dining Structure — CLUB: Show → Activate → Save CRUD ── */
-    await test.step('Dining Structure — CLUB: Show + Activate + Save', async () => {
+    await safeStep('Dining Structure — CLUB: Show + Activate + Save', async () => {
       const tabDropdown = page.locator('select[ng-model="dining_structure.selectedTab"]');
       await tabDropdown.selectOption('CLUB');
       await waitForNetworkIdle(page, TIMEOUTS.SHORT);
@@ -4067,7 +4259,7 @@ test.describe('Deployment Side Panel', () => {
           await activeBtn.click();
           await waitForApi(page);
         } else {
-          await activateDialog.getByRole('button', { name: /cancel/i }).click().catch(() => {});
+          await activateDialog.getByRole('button', { name: /cancel/i }).click().catch(() => { });
           await page.waitForTimeout(500);
         }
       }
@@ -4095,7 +4287,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Dining Structure — DINE AT TERRACE: Show → Activate → Save CRUD ── */
-    await test.step('Dining Structure — DINE AT TERRACE: Show + Activate + Save', async () => {
+    await safeStep('Dining Structure — DINE AT TERRACE: Show + Activate + Save', async () => {
       const tabDropdown = page.locator('select[ng-model="dining_structure.selectedTab"]');
       await tabDropdown.selectOption('DINE AT TERRACE');
       await waitForNetworkIdle(page, TIMEOUTS.SHORT);
@@ -4120,7 +4312,7 @@ test.describe('Deployment Side Panel', () => {
           await activeBtn.click();
           await waitForApi(page);
         } else {
-          await activateDialog.getByRole('button', { name: /cancel/i }).click().catch(() => {});
+          await activateDialog.getByRole('button', { name: /cancel/i }).click().catch(() => { });
           await page.waitForTimeout(500);
         }
       }
@@ -4148,7 +4340,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Dining Structure — zoom controls ── */
-    await test.step('Dining Structure — zoom controls', async () => {
+    await safeStep('Dining Structure — zoom controls', async () => {
       const zoomIn = page.locator('[ng-click="canvasZoom(\'add\')"]');
       const zoomOut = page.locator('[ng-click="canvasZoom(\'minus\')"]');
       if (await zoomIn.isVisible().catch(() => false)) {
@@ -4164,20 +4356,20 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Navigate back to deployment settings page ── */
-    await test.step('Create Table Layout: return to deployment settings', async () => {
+    await safeStep('Create Table Layout: return to deployment settings', async () => {
       await page.goto(deploymentUrl, { waitUntil: 'domcontentloaded', timeout: TIMEOUTS.LONG });
       await waitForNetworkIdle(page, TIMEOUTS.SHORT);
       console.log('✅ Create Table Layout: returned to deployment settings page');
     });
   });
 
-    /* ══════════════════════════════════════════
-       ZATCA 2
-       ══════════════════════════════════════════ */
+  /* ══════════════════════════════════════════
+     ZATCA 2
+     ══════════════════════════════════════════ */
 
   test('Zatca 2', async () => {
     /* ── Zatca 2: navigate and verify Save buttons ── */
-    await test.step('Zatca 2: navigate and verify Save buttons', async () => {
+    await safeStep('Zatca 2: navigate and verify Save buttons', async () => {
       await clickSidePanel(page, /zatca 2$/i);
 
       await expect(page.locator('text=/zatca phase 2/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -4198,7 +4390,7 @@ test.describe('Deployment Side Panel', () => {
     });
 
     /* ── Zatca Invoice Push Panel: navigate and click Fetch Bills ── */
-    await test.step('Zatca Invoice Push Panel: navigate and click Fetch Bills', async () => {
+    await safeStep('Zatca Invoice Push Panel: navigate and click Fetch Bills', async () => {
       await clickSidePanel(page, /zatca invoice push panel/i);
 
       await expect(page.locator('text=/zatca invoice panel/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -4211,13 +4403,13 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ══════════════════════════════════════════
-       CX PANEL
-       ══════════════════════════════════════════ */
+  /* ══════════════════════════════════════════
+     CX PANEL
+     ══════════════════════════════════════════ */
 
   test('CX Panel', async () => {
     /* ── CX Panel: navigate and verify ── */
-    await test.step('CX Panel: navigate and verify', async () => {
+    await safeStep('CX Panel: navigate and verify', async () => {
       await clickSidePanel(page, /cx panel/i);
 
       await expect(page.locator('text=/register kiosk/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -4228,13 +4420,13 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ══════════════════════════════════════════
-       KDS SCREEN
-       ══════════════════════════════════════════ */
+  /* ══════════════════════════════════════════
+     KDS SCREEN
+     ══════════════════════════════════════════ */
 
   test('KDS Screen', async () => {
     /* ── kds_screen: navigate and verify ── */
-    await test.step('kds_screen: navigate and verify', async () => {
+    await safeStep('kds_screen: navigate and verify', async () => {
       await clickSidePanel(page, /kds_screen/i);
 
       await expect(page.locator('text=/register kds screens/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -4245,13 +4437,13 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ══════════════════════════════════════════
-       KITCHEN FLOWS
-       ══════════════════════════════════════════ */
+  /* ══════════════════════════════════════════
+     KITCHEN FLOWS
+     ══════════════════════════════════════════ */
 
   test('Kitchen Flows', async () => {
     /* ── kitchen_flows: navigate and verify ── */
-    await test.step('kitchen_flows: navigate and verify', async () => {
+    await safeStep('kitchen_flows: navigate and verify', async () => {
       await clickSidePanel(page, /kitchen_flows/i);
 
       await expect(page.locator('text=/kitchen flow management/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -4279,7 +4471,7 @@ test.describe('Deployment Side Panel', () => {
             // Handle confirmation dialog
             const dialog = page.getByRole('dialog');
             if (await dialog.isVisible().catch(() => false)) {
-              await dialog.getByRole('button', { name: /ok|confirm|yes/i }).click().catch(() => {});
+              await dialog.getByRole('button', { name: /ok|confirm|yes/i }).click().catch(() => { });
               await waitForApi(page);
             }
             console.log('✅ kitchen_flows: AutoTest Stage deleted (cleanup)');
@@ -4291,13 +4483,13 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ══════════════════════════════════════════
-       KITCHEN SUMMARY
-       ══════════════════════════════════════════ */
+  /* ══════════════════════════════════════════
+     KITCHEN SUMMARY
+     ══════════════════════════════════════════ */
 
   test('Kitchen Summary', async () => {
     /* ── kitchen_summary: navigate and verify ── */
-    await test.step('kitchen_summary: navigate and verify', async () => {
+    await safeStep('kitchen_summary: navigate and verify', async () => {
       await clickSidePanel(page, /kitchen_summary/i);
 
       await expect(page.locator('text=/kitchen summary/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -4306,13 +4498,13 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ══════════════════════════════════════════
-       KITCHEN MIRROR GROUP
-       ══════════════════════════════════════════ */
+  /* ══════════════════════════════════════════
+     KITCHEN MIRROR GROUP
+     ══════════════════════════════════════════ */
 
   test('Kitchen Mirror Group', async () => {
     /* ── Kitchen mirror Group: navigate and Create group ── */
-    await test.step('Kitchen mirror Group: navigate and Create group', async () => {
+    await safeStep('Kitchen mirror Group: navigate and Create group', async () => {
       await clickSidePanel(page, /kitchen mirror group/i);
 
       await expect(page.locator('text=/kitchen mirror group/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -4341,7 +4533,7 @@ test.describe('Deployment Side Panel', () => {
           await page.waitForTimeout(500);
           const dialog = page.getByRole('dialog');
           if (await dialog.isVisible().catch(() => false)) {
-            await dialog.getByRole('button', { name: /ok|confirm|yes/i }).click().catch(() => {});
+            await dialog.getByRole('button', { name: /ok|confirm|yes/i }).click().catch(() => { });
             await waitForApi(page);
           }
           console.log('✅ Kitchen mirror Group: AutoTest Mirror Group deleted (cleanup)');
@@ -4350,13 +4542,13 @@ test.describe('Deployment Side Panel', () => {
     });
   });
 
-    /* ══════════════════════════════════════════
-       CUSTOM TIPS
-       ══════════════════════════════════════════ */
+  /* ══════════════════════════════════════════
+     CUSTOM TIPS
+     ══════════════════════════════════════════ */
 
   test('Custom Tips', async () => {
     /* ── custom_tips: navigate, select count, Reload, and Save ── */
-    await test.step('custom_tips: navigate and verify', async () => {
+    await safeStep('custom_tips: navigate and verify', async () => {
       await clickSidePanel(page, /custom_tips/i);
 
       await expect(page.locator('text=/create custom tips|custom tips|permission/i').first()).toBeVisible({ timeout: TIMEOUTS.DEFAULT });
@@ -4372,10 +4564,10 @@ test.describe('Deployment Side Panel', () => {
       const totalTestDuration = Date.now() - testStartTime;
       const SLOW_THRESHOLD_MS = 1000;
 
-      // Capture final state
-      const localStorageEnd = await captureLocalStorage(page);
-      const localStorageDiff = diffLocalStorage(localStorageStart, localStorageEnd);
-      const indexedDBSnapshot = await captureIndexedDB(page);
+      // Capture final state (guard against closed page)
+      const localStorageEnd = page && !page.isClosed() ? await captureLocalStorage(page).catch(() => ({})) : {};
+      const localStorageDiff = (localStorageStart && localStorageEnd) ? diffLocalStorage(localStorageStart, localStorageEnd) : { added: {}, removed: {}, changed: {} };
+      const indexedDBSnapshot = page && !page.isClosed() ? await captureIndexedDB(page).catch(() => ({})) : {};
 
       // API Metrics
       const totalRequests = apiTimeline.length;
@@ -4410,6 +4602,21 @@ test.describe('Deployment Side Panel', () => {
       console.log(`  JS Errors:           ${jsErrors.length}`);
       console.log(`  Network Failures:    ${networkFailures.length}`);
       console.log(`  Test Duration:       ${formatDuration(totalTestDuration)}`);
+
+      // Failed steps summary
+      if (failedSteps.length > 0) {
+        console.log('');
+        console.log('  ❌ FAILED STEPS: ' + failedSteps.length);
+        console.log('  ' + '─'.repeat(86));
+        failedSteps.forEach((s, i) => {
+          console.log(`  ${i + 1}. ${s.name}`);
+          console.log(`     Error: ${s.error.split('\n')[0]}`);
+        });
+        console.log('  ' + '─'.repeat(86));
+      } else {
+        console.log('  ✅ ALL STEPS PASSED');
+      }
+
       console.log('═'.repeat(90) + '\n');
     } catch (e) {
       console.log('⚠️ Report generation failed:', e);

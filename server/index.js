@@ -1,18 +1,29 @@
 /**
  * Central Report Server
  *
- * Runs on the master machine (192.168.1.51).
+ * Runs on the master machine.
  * Receives reports from all team members and serves an aggregated dashboard.
  *
  * Start: node server/index.js
- * Dashboard: http://192.168.1.51:4000
+ * Dashboard: http://localhost:4000
  */
 
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 
 const PORT = 4000;
+
+function getLocalIP() {
+  const interfaces = os.networkInterfaces();
+  for (const name of Object.keys(interfaces)) {
+    for (const iface of interfaces[name]) {
+      if (iface.family === 'IPv4' && !iface.internal) return iface.address;
+    }
+  }
+  return '127.0.0.1';
+}
 const DATA_DIR = path.join(__dirname, 'data');
 
 if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -443,7 +454,7 @@ tbody tr:hover td{background-image:linear-gradient(90deg,rgba(99,102,241,0.08),t
 <div class="header-banner" style="text-align:center;padding:32px 32px 24px">
   <div class="rw-logo"><img src="data:image/png;base64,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" alt="Restroworks"><span class="rw-logo-text">Restroworks</span></div>
   <h1>📡 <span class="gradient-text">Master Report Dashboard</span></h1>
-  <p class="subtitle"><span class="live-dot"></span>Live aggregation from all machines &nbsp;•&nbsp; 192.168.1.51:4000 &nbsp;•&nbsp; <span style="color:#7dd3fc">Click any row to drill down</span></p>
+  <p class="subtitle"><span class="live-dot"></span>Live aggregation from all machines &nbsp;•&nbsp; ${getLocalIP()}:${PORT} &nbsp;•&nbsp; <span style="color:#7dd3fc">Click any row to drill down</span></p>
   <span class="version-badge" style="position:absolute;top:16px;right:32px">⚡ v3.0</span>
 </div>
 
@@ -582,6 +593,25 @@ function gradeLabel(avg) {
 }
 
 /* ── Toast System ── */
+function playBellSound() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const notes = [830, 1050, 830]; // bell-like frequencies
+    notes.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.3, ctx.currentTime + i * 0.15);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.15 + 0.4);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + i * 0.15);
+      osc.stop(ctx.currentTime + i * 0.15 + 0.4);
+    });
+  } catch(e) { /* audio not supported */ }
+}
+
 function showToast(title, msg, type) {
   const container = document.getElementById('toast-container');
   const icons = {success:'✅', error:'❌', info:'ℹ️', warning:'⚠️'};
@@ -843,6 +873,7 @@ async function loadData() {
       const who = newest?.testerName || newest?.machineId || 'Unknown';
       const health = newest?.trend?.healthScore ?? '?';
       showToast('New Report Received', who + ' — Health: ' + health + '/100' + (newCount > 1 ? ' (+' + newCount + ' reports)' : ''), 'success');
+      playBellSound();
       // flash the table
       const wrapper = document.querySelector('.table-wrapper');
       wrapper.classList.remove('flash');
@@ -1867,7 +1898,8 @@ server.listen(PORT, '0.0.0.0', () => {
   console.log('  ╔══════════════════════════════════════════════════╗');
   console.log('  ║   📡  Central Report Server — RUNNING            ║');
   console.log('  ╠══════════════════════════════════════════════════╣');
-  console.log(`  ║   Dashboard  →  http://192.168.1.51:${PORT}        ║`);
+  const ip = getLocalIP();
+  console.log(`  ║   Dashboard  →  http://${ip}:${PORT}        ║`);
   console.log(`  ║   Local      →  http://localhost:${PORT}            ║`);
   console.log(`  ║   Reports stored in: server/data/                ║`);
   console.log('  ╚══════════════════════════════════════════════════╝');

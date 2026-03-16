@@ -1,0 +1,605 @@
+{
+  "machineId": "SANKSAR",
+  "testerName": "SANSKAR",
+  "platform": "win32",
+  "timestamp": 1773332081872,
+  "trend": {
+    "timestamp": "2026-03-12T16:14:41.856Z",
+    "healthScore": 78,
+    "avgDuration": 570,
+    "p95": 1740,
+    "p99": 11048,
+    "totalRequests": 27,
+    "failed": 3,
+    "slowCalls": 2,
+    "totalSizeBytes": 1265019,
+    "throughput": 0.37,
+    "successRate": 88.9,
+    "jsErrors": 0,
+    "consoleErrors": 16,
+    "networkFailures": 9,
+    "redundantCalls": 0,
+    "billsPassed": 0,
+    "billsFailed": 0,
+    "authVulnerabilities": 1,
+    "regressions": []
+  },
+  "endpointStats": [
+    {
+      "method": "GET",
+      "path": "/api/partners/getMenu",
+      "count": 1,
+      "avg": 11048,
+      "p95": 11048,
+      "failures": 1,
+      "totalSize": 52,
+      "redundantCount": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/partners/getSavedMenu",
+      "count": 1,
+      "avg": 1740,
+      "p95": 1740,
+      "failures": 0,
+      "totalSize": 683,
+      "redundantCount": 0
+    },
+    {
+      "method": "POST",
+      "path": "/auth/local/newLogin",
+      "count": 1,
+      "avg": 683,
+      "p95": 683,
+      "failures": 0,
+      "totalSize": 192,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/languages/getTranslation",
+      "count": 1,
+      "avg": 286,
+      "p95": 286,
+      "failures": 0,
+      "totalSize": 283020,
+      "redundantCount": 0
+    },
+    {
+      "method": "POST",
+      "path": "/rwLogs",
+      "count": 1,
+      "avg": 252,
+      "p95": 252,
+      "failures": 1,
+      "totalSize": 45,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/brands",
+      "count": 3,
+      "avg": 178,
+      "p95": 287,
+      "failures": 0,
+      "totalSize": 716598,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/tabs",
+      "count": 1,
+      "avg": 149,
+      "p95": 149,
+      "failures": 0,
+      "totalSize": 125425,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "count": 1,
+      "avg": 119,
+      "p95": 119,
+      "failures": 1,
+      "totalSize": 32,
+      "redundantCount": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/deployments/getEnterpriseDeployments",
+      "count": 1,
+      "avg": 92,
+      "p95": 92,
+      "failures": 0,
+      "totalSize": 89377,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/partners/findAllTags",
+      "count": 1,
+      "avg": 64,
+      "p95": 64,
+      "failures": 0,
+      "totalSize": 1283,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/cx/fetch_tenant_settings",
+      "count": 1,
+      "avg": 57,
+      "p95": 57,
+      "failures": 0,
+      "totalSize": 53,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/partners/getSettings",
+      "count": 2,
+      "avg": 42,
+      "p95": 69,
+      "failures": 0,
+      "totalSize": 1456,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/subbrands",
+      "count": 2,
+      "avg": 36,
+      "p95": 51,
+      "failures": 0,
+      "totalSize": 2282,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/tenants/5a420029d2325a6166db5207",
+      "count": 1,
+      "avg": 35,
+      "p95": 35,
+      "failures": 0,
+      "totalSize": 752,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/settles",
+      "count": 1,
+      "avg": 29,
+      "p95": 29,
+      "failures": 0,
+      "totalSize": 32908,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/clusters",
+      "count": 1,
+      "avg": 28,
+      "p95": 28,
+      "failures": 0,
+      "totalSize": 1478,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "count": 1,
+      "avg": 25,
+      "p95": 25,
+      "failures": 0,
+      "totalSize": 1616,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/languages/getAvailableLanguages",
+      "count": 1,
+      "avg": 24,
+      "p95": 24,
+      "failures": 0,
+      "totalSize": 1069,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/settles/getBank",
+      "count": 1,
+      "avg": 20,
+      "p95": 20,
+      "failures": 0,
+      "totalSize": 2152,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/settles/getCoupon",
+      "count": 1,
+      "avg": 16,
+      "p95": 16,
+      "failures": 0,
+      "totalSize": 280,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/widgets/widgetData",
+      "count": 1,
+      "avg": 15,
+      "p95": 15,
+      "failures": 0,
+      "totalSize": 205,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/maps/api/mapsjs/gen_204",
+      "count": 1,
+      "avg": 13,
+      "p95": 13,
+      "failures": 0,
+      "totalSize": 3,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/cycles/checkForUpdate",
+      "count": 1,
+      "avg": 6,
+      "p95": 6,
+      "failures": 0,
+      "totalSize": 4058,
+      "redundantCount": 0
+    }
+  ],
+  "failedCalls": [
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "status": 403,
+      "duration": 119,
+      "stepName": "/",
+      "requestPayload": null,
+      "responsePayload": "\"Bot not published on this site\""
+    },
+    {
+      "method": "POST",
+      "path": "/rwLogs",
+      "status": 404,
+      "duration": 252,
+      "stepName": "/enterprise/brands",
+      "requestPayload": "{\"user\":{\"username\":\"posistentp_posistentp\",\"email\":\"abhishekmehta765@gmail.com\",\"role\":\"superadmin\",\"tenant_id\":\"5a420029d2325a6166db5207\",\"deployment_id\":\"\"},\"fromUrl\":\"/login\",\"toUrl\":\"/enterprise/brands\",\"fromRoutePattern\":\"/login?redirect&module&operation&identifier\",\"toRoutePattern\":\"/brands\",",
+      "responsePayload": "{\"success\":false,\"message\":\"Route not found\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/partners/getMenu",
+      "status": 500,
+      "duration": 11048,
+      "stepName": "/enterprise/integrations",
+      "requestPayload": null,
+      "responsePayload": "{\"error\":\"Request failed with status 500\",\"body\":\"\"}"
+    }
+  ],
+  "slowCalls": [
+    {
+      "method": "GET",
+      "path": "/api/partners/getMenu",
+      "duration": 11048,
+      "status": 500,
+      "stepName": "/enterprise/integrations"
+    },
+    {
+      "method": "POST",
+      "path": "/api/partners/getSavedMenu",
+      "duration": 1740,
+      "status": 200,
+      "stepName": "/enterprise/integrations"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/local/newLogin",
+      "duration": 683,
+      "status": 200,
+      "stepName": "/login"
+    },
+    {
+      "method": "GET",
+      "path": "/api/brands",
+      "duration": 287,
+      "status": 200,
+      "stepName": "/enterprise/integrations"
+    },
+    {
+      "method": "GET",
+      "path": "/api/languages/getTranslation",
+      "duration": 286,
+      "status": 200,
+      "stepName": "/"
+    },
+    {
+      "method": "POST",
+      "path": "/rwLogs",
+      "duration": 252,
+      "status": 404,
+      "stepName": "/enterprise/brands"
+    },
+    {
+      "method": "GET",
+      "path": "/api/brands",
+      "duration": 228,
+      "status": 200,
+      "stepName": "/enterprise/brands"
+    },
+    {
+      "method": "GET",
+      "path": "/api/tabs",
+      "duration": 149,
+      "status": 200,
+      "stepName": "/enterprise/integrations"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "duration": 119,
+      "status": 403,
+      "stepName": "/"
+    },
+    {
+      "method": "POST",
+      "path": "/api/deployments/getEnterpriseDeployments",
+      "duration": 92,
+      "status": 200,
+      "stepName": "/login"
+    },
+    {
+      "method": "GET",
+      "path": "/api/partners/getSettings",
+      "duration": 69,
+      "status": 200,
+      "stepName": "/enterprise/integrations"
+    },
+    {
+      "method": "GET",
+      "path": "/api/partners/findAllTags",
+      "duration": 64,
+      "status": 200,
+      "stepName": "/enterprise/integrations"
+    },
+    {
+      "method": "GET",
+      "path": "/api/cx/fetch_tenant_settings",
+      "duration": 57,
+      "status": 200,
+      "stepName": "/enterprise/integrations"
+    },
+    {
+      "method": "GET",
+      "path": "/api/subbrands",
+      "duration": 51,
+      "status": 200,
+      "stepName": "/enterprise/integrations"
+    },
+    {
+      "method": "GET",
+      "path": "/api/tenants/5a420029d2325a6166db5207",
+      "duration": 35,
+      "status": 200,
+      "stepName": "/login"
+    }
+  ],
+  "vulnerableApis": [
+    {
+      "method": "GET",
+      "path": "/api/tabs",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    }
+  ],
+  "jsErrorsList": [],
+  "networkFailuresList": [
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/enterprise/brands"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/enterprise/brands"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/enterprise/brands"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/enterprise/brands"
+    },
+    {
+      "method": "POST",
+      "path": "/rwLogs",
+      "errorText": "net::ERR_ABORTED",
+      "stepName": "/enterprise/integrations"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/enterprise/integrations"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/enterprise/integrations"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/enterprise/integrations"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/enterprise/integrations"
+    }
+  ],
+  "pageBreakdown": [
+    {
+      "name": "/enterprise/integrations",
+      "calls": 12,
+      "avg": 1129,
+      "p95": 11048,
+      "failed": 1,
+      "redundant": 0
+    },
+    {
+      "name": "/login",
+      "calls": 4,
+      "avg": 209,
+      "p95": 683,
+      "failed": 0,
+      "redundant": 0
+    },
+    {
+      "name": "/",
+      "calls": 9,
+      "avg": 59,
+      "p95": 286,
+      "failed": 1,
+      "redundant": 0
+    },
+    {
+      "name": "/enterprise/brands",
+      "calls": 2,
+      "avg": 240,
+      "p95": 252,
+      "failed": 1,
+      "redundant": 0
+    }
+  ],
+  "stepTimings": [],
+  "stepScreenshots": [],
+  "consoleErrorsFull": [
+    "[9:43:32 pm] ReferenceError: openDatabase is not defined\n    at Object.openDatabase (http://172.16.16.92:6789/app/d0348cd3.app.js:2:2777)\n    at http://172.16.16.92:6789/app/d0348cd3.app.js:12:26932\n    at Object.e [as invoke] (http://172.16.16.92:6789/app/b014384c.vendor.js:4:7478)\n    at http://172.16.16.92:6789/app/b014384c.vendor.js:4:8089\n    at f (http://172.16.16.92:6789/app/b014384c.vendor.js:3:22516)\n    at Ra (http://172.16.16.92:6789/app/b014384c.vendor.js:4:8068)\n    at h (http://172.16.16.92:6789/app/b014384c.vendor.js:3:28093)\n    at $ (http://172.16.16.92:6789/app/b014384c.vendor.js:3:28403)\n    at Z (http://172.16.16.92:6789/app/b014384c.vendor.js:3:27652)\n    at HTMLDocument.<anonymous> (http://172.16.16.92:6789/app/b014384c.vendor.js:7:24905)",
+    "[9:43:32 pm] Failed to load resource: the server responded with a status of 403 ()",
+    "[9:43:33 pm] The script has an unsupported MIME type ('text/html').",
+    "[9:43:33 pm] Error during service worker registration: SecurityError: Failed to register a ServiceWorker for scope ('http://172.16.16.92:6789/') with script ('http://172.16.16.92:6789/service-worker.js'): The script has an unsupported MIME type ('text/html').",
+    "[9:43:44 pm] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[9:43:44 pm] Log error: {data: Object, status: 404, headers: , config: Object, statusText: Not Found}",
+    "[9:43:52 pm] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT",
+    "[9:43:52 pm] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT",
+    "[9:43:53 pm] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT",
+    "[9:43:53 pm] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT",
+    "[9:44:13 pm] Log error: {data: null, status: 0, headers: , config: Object, statusText: }",
+    "[9:44:13 pm] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT",
+    "[9:44:13 pm] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT",
+    "[9:44:34 pm] Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "[9:44:37 pm] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT",
+    "[9:44:37 pm] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT"
+  ],
+  "consoleWarningsFull": [
+    "[9:43:26 pm] The key \"max-scale\" is not recognized and ignored.",
+    "[9:43:32 pm] Google Maps JavaScript API has been loaded directly without loading=async. This can result in suboptimal performance. For best-practice loading patterns please see https://goo.gle/js-api-loading",
+    "[9:43:32 pm] pascalprecht.translate.$translateSanitization: No sanitization strategy has been configured. This can have serious security implications. See http://angular-translate.github.io/docs/#/guide/19_security for details.",
+    "[9:43:32 pm] Failed to decode downloaded font: http://172.16.16.92:6789/fonts/fontawesome-webfont.woff2?v=4.7.0",
+    "[9:43:32 pm] OTS parsing error: invalid sfntVersion: 1008821359",
+    "[9:43:32 pm] Failed to decode downloaded font: http://172.16.16.92:6789/fonts/fontawesome-webfont.woff?v=4.7.0",
+    "[9:43:32 pm] OTS parsing error: invalid sfntVersion: 1008821359",
+    "[9:43:32 pm] Failed to decode downloaded font: http://172.16.16.92:6789/fonts/fontawesome-webfont.ttf?v=4.7.0",
+    "[9:43:32 pm] OTS parsing error: invalid sfntVersion: 1008821359"
+  ],
+  "wsMessagesList": [],
+  "localStorageData": {
+    "before": {
+      "ls.selectedLanguage": "{\"_id\":\"5f6d9034ce627e7111159001\",\"name\":\"Eng\",\"code\":\"en\",\"timestamp\":1753789840151}",
+      "test-application-browser-tab": "{\"guid\":\"edb8573d-4dbf-4422-a3d5-f5f5aadc8e22\",\"timestamp\":1773332009937}",
+      "ls.whatsNew": "2018-09-30T18:30:00.000Z",
+      "ls.availableLanguages": "[{\"_id\":\"5e0f204c46b0311d8b162add\",\"name\":\"ไทย\",\"code\":\"th\",\"timestamp\":1710402933125},{\"_id\":\"5e0f22cc46b0311d8b162ae5\",\"name\":\"Turkçe\",\"code\":\"tr\",\"timestamp\":1601379573714},{\"_id\":\"5e17494722cffc684fc5d319\",\"name\":\"Ger\",\"code\":\"ger\",\"timestamp\":1666157810959},{\"_id\":\"5f6d900dce627e7111159000\",\"name\":\"Español\",\"code\":\"es\",\"timestamp\":1666254734619},{\"_id\":\"5f6d9034ce627e7111159001\",\"name\":\"Eng\",\"code\":\"en\",\"timestamp\":1753789840151},{\"_id\":\"5f97f9b257eef80778084c71\",\"name\":\"Eng\",\"code\":\"en\",\"t",
+      "debug": "undefined"
+    },
+    "after": {
+      "ls.selectedLanguage": "{\"_id\":\"5f6d9034ce627e7111159001\",\"name\":\"Eng\",\"code\":\"en\",\"timestamp\":1753789840151}",
+      "ls.displayUserName": "posistentp.",
+      "test-application-browser-tab": "{\"guid\":\"edb8573d-4dbf-4422-a3d5-f5f5aadc8e22\",\"timestamp\":1773332069948}",
+      "ls.currentUser": "{\"_id\":\"5a42002ad2325a6166db5208\",\"updated\":\"2025-12-12T13:16:19.710Z\",\"authId\":\"Vg2pdwyRhM2ForzjYhqELA==\",\"provider\":\"local\",\"name\":\"posistentp\",\"email\":\"abhishekmehta765@gmail.com\",\"username\":\"posistentp_posistentp\",\"tenant_id\":\"5a420029d2325a6166db5207\",\"deployment_id\":null,\"storeAccess\":[],\"isCallcenterUser\":false,\"created\":\"2017-12-26T07:54:18.109Z\",\"activated\":true,\"selectedPermissions\":[],\"selectedRoles\":[],\"role\":\"superadmin\",\"__v\":4,\"notification_ids\":[\"cforrBxbCoM:APA91bEeRGwuP7n2mQQsM",
+      "ls.tenant_id": "5a420029d2325a6166db5207",
+      "ls.availableLanguages": "[{\"_id\":\"5e0f204c46b0311d8b162add\",\"name\":\"ไทย\",\"code\":\"th\",\"timestamp\":1710402933125},{\"_id\":\"5e0f22cc46b0311d8b162ae5\",\"name\":\"Turkçe\",\"code\":\"tr\",\"timestamp\":1601379573714},{\"_id\":\"5e17494722cffc684fc5d319\",\"name\":\"Ger\",\"code\":\"ger\",\"timestamp\":1666157810959},{\"_id\":\"5f6d900dce627e7111159000\",\"name\":\"Español\",\"code\":\"es\",\"timestamp\":1666254734619},{\"_id\":\"5f6d9034ce627e7111159001\",\"name\":\"Eng\",\"code\":\"en\",\"timestamp\":1772279480526},{\"_id\":\"5f97f9b257eef80778084c71\",\"name\":\"Eng\",\"code\":\"en\",\"t",
+      "ls.isEnterpriseStock": "true",
+      "ls.whatsNew": "2018-09-30T18:30:00.000Z",
+      "ls.isEnterprise": "true",
+      "ls.enterpriseType": "premium",
+      "ls.en": "{\"0\":\"0\",\"1\":\"1\",\"2\":\"2\",\"30\":\"30\",\"50\":\"50\",\"SuperCategoryName\":\"Super Category Name\",\"Contribution By Amount\":\"Contribution By Amount\",\"Cumulative Contribution By Amount\":\"Cumulative Contribution By Amount\",\"Contribution By Quantity\":\"Contribution By Quantity\",\"Cumulative Contribution By Quantity\":\"Cumulative Contribution By Quantity\",\"Cost Incurred\":\"Cost Incurred\",\"billNo\":\"Bill No.\",\"KOTNo\":\"KOT No.\",\"NoOfBills\":\"No. of Bills\",\"Budget\":\"Budget\",\"Actual\":\"Actual\",\"Variance\":\"Variance\",\"All S",
+      "debug": "undefined",
+      "ls.token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI1YTQyMDAyYWQyMzI1YTYxNjZkYjUyMDgiLCJpYXQiOjE3NzMzMzIwMjUwMTMsImV4cCI6MTc3MzUwNDgyNTAxM30.TJbWZ6EpXyCa60C_sA5TWm1RQdlUeKT79uLitd8-G8A"
+    },
+    "diffs": [
+      {
+        "key": "ls.displayUserName",
+        "status": "added",
+        "after": "posistentp."
+      },
+      {
+        "key": "ls.currentUser",
+        "status": "added",
+        "after": "{\"_id\":\"5a42002ad2325a6166db5208\",\"updated\":\"2025-12-12T13:16:19.710Z\",\"authId\":\"Vg2pdwyRhM2ForzjYhqELA==\",\"provider\":\"local\",\"name\":\"posistentp\",\"email\":\"abhishekmehta765@gmail.com\",\"username\":\"posistentp_posistentp\",\"tenant_id\":\"5a420029d2325a6166db5207\",\"deployment_id\":null,\"storeAccess\":[],\"isCa"
+      },
+      {
+        "key": "ls.tenant_id",
+        "status": "added",
+        "after": "5a420029d2325a6166db5207"
+      },
+      {
+        "key": "ls.isEnterpriseStock",
+        "status": "added",
+        "after": "true"
+      },
+      {
+        "key": "ls.isEnterprise",
+        "status": "added",
+        "after": "true"
+      },
+      {
+        "key": "ls.enterpriseType",
+        "status": "added",
+        "after": "premium"
+      },
+      {
+        "key": "ls.en",
+        "status": "added",
+        "after": "{\"0\":\"0\",\"1\":\"1\",\"2\":\"2\",\"30\":\"30\",\"50\":\"50\",\"SuperCategoryName\":\"Super Category Name\",\"Contribution By Amount\":\"Contribution By Amount\",\"Cumulative Contribution By Amount\":\"Cumulative Contribution By Amount\",\"Contribution By Quantity\":\"Contribution By Quantity\",\"Cumulative Contribution By Quantity\""
+      },
+      {
+        "key": "ls.token",
+        "status": "added",
+        "after": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI1YTQyMDAyYWQyMzI1YTYxNjZkYjUyMDgiLCJpYXQiOjE3NzMzMzIwMjUwMTMsImV4cCI6MTc3MzUwNDgyNTAxM30.TJbWZ6EpXyCa60C_sA5TWm1RQdlUeKT79uLitd8-G8A"
+      },
+      {
+        "key": "test-application-browser-tab",
+        "status": "changed",
+        "before": "{\"guid\":\"edb8573d-4dbf-4422-a3d5-f5f5aadc8e22\",\"timestamp\":1773332009937}",
+        "after": "{\"guid\":\"edb8573d-4dbf-4422-a3d5-f5f5aadc8e22\",\"timestamp\":1773332069948}"
+      },
+      {
+        "key": "ls.availableLanguages",
+        "status": "changed",
+        "before": "[{\"_id\":\"5e0f204c46b0311d8b162add\",\"name\":\"ไทย\",\"code\":\"th\",\"timestamp\":1710402933125},{\"_id\":\"5e0f22cc46b0311d8b162ae5\",\"name\":\"Turkçe\",\"code\":\"tr\",\"timestamp\":1601379573714},{\"_id\":\"5e17494722cffc684fc5d319\",\"name\":\"Ger\",\"code\":\"ger\",\"timestamp\":1666157810959},{\"_id\":\"5f6d900dce627e7111159000\",\"na",
+        "after": "[{\"_id\":\"5e0f204c46b0311d8b162add\",\"name\":\"ไทย\",\"code\":\"th\",\"timestamp\":1710402933125},{\"_id\":\"5e0f22cc46b0311d8b162ae5\",\"name\":\"Turkçe\",\"code\":\"tr\",\"timestamp\":1601379573714},{\"_id\":\"5e17494722cffc684fc5d319\",\"name\":\"Ger\",\"code\":\"ger\",\"timestamp\":1666157810959},{\"_id\":\"5f6d900dce627e7111159000\",\"na"
+      }
+    ]
+  },
+  "indexedDB": null
+}

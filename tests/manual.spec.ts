@@ -60,10 +60,13 @@ test('Manual Testing Session', async ({ page, request: apiRequest }) => {
   const capturedReceipts = tracker.capturedReceipts;
   const capturedKots = tracker.capturedKots;
   const capturedMasterKots = tracker.capturedMasterKots;
+  const capturedBillPayloads = tracker.capturedBillPayloads;
 
   // localStorage snapshots
   let localStorageStart: LocalStorageSnapshot = {};
   let localStorageEnd: LocalStorageSnapshot = {};
+  // IndexedDB snapshot (must be captured before page closes)
+  let indexedDBSnapshot: any = null;
 
   /* ──────── Login Performance Tracking ──────── */
   interface LoginEvent {
@@ -174,11 +177,24 @@ test('Manual Testing Session', async ({ page, request: apiRequest }) => {
     console.log('  To end: Close the browser tab/window');
     console.log('═'.repeat(70) + '\n');
 
+    // Periodically capture IndexedDB + localStorage while the page is alive
+    // (can't capture on 'close' because page.evaluate() fails after close)
+    const captureInterval = setInterval(async () => {
+      try {
+        if (!page.isClosed()) {
+          indexedDBSnapshot = await captureIndexedDB(page, 'Posist-Data');
+          localStorageEnd = await captureLocalStorage(page).catch(() => ({}));
+        }
+      } catch { /* page may have closed between check and capture */ }
+    }, 10_000); // every 10 seconds
+
     // Wait indefinitely until the user closes the page
     await new Promise<void>((resolve) => {
       page.once('close', () => resolve());
       page.context().once('close', () => resolve());
     });
+
+    clearInterval(captureInterval);
 
     console.log('\n🔴 Browser closed — generating report...\n');
   } catch {
@@ -189,12 +205,16 @@ test('Manual Testing Session', async ({ page, request: apiRequest }) => {
        REPORT GENERATION
     ══════════════════════════════════════════════════════════ */
 
-    // Capture localStorage end-state & diff
-    localStorageEnd = await captureLocalStorage(page).catch(() => ({}));
+    // localStorage end-state (may have been captured before page closed)
+    if (Object.keys(localStorageEnd).length === 0) {
+      localStorageEnd = await captureLocalStorage(page).catch(() => ({}));
+    }
     const localStorageDiff = diffLocalStorage(localStorageStart, localStorageEnd);
 
-    // Capture IndexedDB (Posist-Data database)
-    const indexedDBSnapshot = await captureIndexedDB(page, 'Posist-Data');
+    // IndexedDB fallback (if not captured before page closed)
+    if (!indexedDBSnapshot) {
+      indexedDBSnapshot = await captureIndexedDB(page, 'Posist-Data').catch(() => null);
+    }
 
     const totalTestDuration = Date.now() - testStartTime;
     const totalRequests = apiTimeline.length;
@@ -389,7 +409,51 @@ test('Manual Testing Session', async ({ page, request: apiRequest }) => {
     console.log('\n' + '═'.repeat(90) + '\n');
 
     // ── Bill Validation (receipts + API payloads) ──
-    const billUpdateCalls = apiTimeline.filter(e => /billUpdate/i.test(e.path) && e.method === 'POST' && e.requestPayload);
+    // Source 1: HTTP API calls containing bill data
+    const billUpdateCalls = apiTimeline.filter(e =>
+      e.method === 'POST' && e.requestPayload && (
+        /billUpdate|bill.*update|order.*update|order.*settle|order.*complete|save.*bill|update.*bill/i.test(e.path) ||
+        (e.requestPayload.includes('"billData"') || e.requestPayload.includes('"_kots"'))
+      )
+    );
+    // Source 2: capturedBillPayloads (from WebSocket, console, or request-time capture)
+    for (const bp of capturedBillPayloads) {
+      const alreadyCaptured = billUpdateCalls.some(e => e.requestPayload === bp.payload);
+      if (!alreadyCaptured) {
+        billUpdateCalls.push({
+          method: 'POST', url: '', path: bp.path, status: 200, duration: 0, size: 0,
+          requestSize: bp.payload.length, timestamp: bp.timestamp, failed: false,
+          resourceType: 'fetch', hasAuth: false, authType: '', stepName: '',
+          requestPayload: bp.payload,
+        });
+      }
+    }
+    // Source 3: Scan WebSocket messages for bill data (POS may send bill updates via Socket.IO)
+    for (const wm of wsMessages) {
+      if (wm.direction !== 'sent' || wm.payload.length < 50) continue;
+      try {
+        // Socket.IO format: "42[\"eventName\", {data}]"
+        const raw = wm.payload;
+        if (!raw.startsWith('42')) continue;
+        const parsed = JSON.parse(raw.substring(2));
+        if (!Array.isArray(parsed) || parsed.length < 2) continue;
+        const data = parsed[1];
+        if (typeof data !== 'object' || !data) continue;
+        const payload = JSON.stringify(data);
+        if (/billData|"_kots"|billNumber|aggregation/i.test(payload)) {
+          const alreadyCaptured = billUpdateCalls.some(e => e.requestPayload === payload);
+          if (!alreadyCaptured) {
+            billUpdateCalls.push({
+              method: 'POST', url: wm.url, path: `ws:${parsed[0]}`, status: 200, duration: 0, size: 0,
+              requestSize: payload.length, timestamp: wm.timestamp, failed: false,
+              resourceType: 'websocket', hasAuth: false, authType: '', stepName: wm.stepName,
+              requestPayload: payload,
+            });
+          }
+        }
+      } catch { /* not parseable */ }
+    }
+    console.log(`  📊 Bill sources: ${billUpdateCalls.length} total (HTTP: ${apiTimeline.filter(e => e.requestPayload && /billData|_kots/i.test(e.requestPayload)).length}, capturedPayloads: ${capturedBillPayloads.length}, WS: ${billUpdateCalls.length - capturedBillPayloads.length - apiTimeline.filter(e => e.requestPayload && /billData|_kots/i.test(e.requestPayload)).length})`);
 
     interface BillItemCheck {
       name: string; rate: number; quantity: number;
@@ -398,88 +462,37 @@ test('Manual Testing Session', async ({ page, request: apiRequest }) => {
       match: boolean;
     }
     interface BillCalcCheck { label: string; expected: number; actual: number; match: boolean; }
-    interface ParsedReceipt {
-      invoiceNo: string; productValue: number; discount: number;
-      totalAmount: number; roundOff: number; paymentMode: string;
-      paymentAmount: number; source: string;
-      items: Array<{ name: string; qty: number; amount: number }>;
+    interface MatchedReceipt {
       rawText: string;
+      matchedBy: 'invoice' | 'amount';
+      extractedTotal: number | null;
     }
     interface ParsedBill {
       invoiceNo: string; prefix: string; billNumber: number; tab: string; tabType: string;
       isVoid: boolean; isSettled: boolean; totalBill: number; aggregation: any;
       printAmount: number | null; items: BillItemCheck[]; calcChecks: BillCalcCheck[];
-      allMatch: boolean; matchedReceipt: ParsedReceipt | null; source: string; timestamp: string;
+      allMatch: boolean; matchedReceipt: MatchedReceipt | null; source: string; timestamp: string;
     }
 
-    const allParsedReceipts: ParsedReceipt[] = [];
-    for (const receiptText of capturedReceipts) {
-      try {
-        // Clean HTML tags (e.g. <b>) and caret markers (e.g. 10^) from printer data
-        const cleanText = receiptText.replace(/<[^>]+>/g, '').replace(/\d+\^/g, '');
-
-        const extractNum = (labels: string | string[]): number => {
-          const labelArr = Array.isArray(labels) ? labels : [labels];
-          for (const label of labelArr) {
-            const m = cleanText.match(new RegExp(label + '\\s*:?\\s*(-?[\\d,.]+)', 'i'));
-            if (m) return parseFloat(m[1].replace(/,/g, ''));
-          }
-          return 0;
-        };
-        const extractStr = (labels: string | string[]): string => {
-          const labelArr = Array.isArray(labels) ? labels : [labels];
-          for (const label of labelArr) {
-            const m = cleanText.match(new RegExp(label + '\\s*:?\\s*(.+)', 'i'));
-            if (m) return m[1].trim();
-          }
-          return '';
-        };
-        // Parse items — handle multi-line format from printer:
-        //   ItemName \r\n
-        //   Full/Half   qty   amount
-        const receiptItems: Array<{ name: string; qty: number; amount: number }> = [];
-        const lines = cleanText.split(/[\r\n]+/).map(l => l.trim()).filter(Boolean);
-        let inItems = false;
-        let pendingItemName = '';
-        for (const line of lines) {
-          if (/Item\s+Qty\s+Amt/i.test(line)) { inItems = true; continue; }
-          if (inItems && /^-{3,}$/.test(line)) { inItems = false; continue; }
-          if (inItems) {
-            const itemLine = line.match(/^(.+?)\s{2,}(\d+)\s+([\d,.]+)\s*$/);
-            if (itemLine) {
-              const name = pendingItemName || itemLine[1].trim();
-              receiptItems.push({ name, qty: parseInt(itemLine[2]), amount: parseFloat(itemLine[3].replace(/,/g, '')) });
-              pendingItemName = '';
-            } else if (line && !line.startsWith('-') && !/total/i.test(line)) {
-              pendingItemName = line.trim();
-            }
-          }
-        }
-
-        // Extract payment from "Payment Detail:" section (e.g. "Cash  450.00")
-        let paymentMode = '';
-        let paymentAmount = 0;
-        const paymentMatch = cleanText.match(/Payment\s*Detail\s*:[\s\S]*?(Cash|Card|UPI|Online|Wallet|Credit)\s+([\d,.]+)/i);
-        if (paymentMatch) {
-          paymentMode = paymentMatch[1];
-          paymentAmount = parseFloat(paymentMatch[2].replace(/,/g, ''));
-        } else {
-          paymentMode = extractStr(['Payment:', 'Type']);
-          paymentAmount = extractNum('Amount');
-        }
-        allParsedReceipts.push({
-          invoiceNo: extractStr(['Invoice No\\.', 'Bill No\\.', 'Bill No']),
-          productValue: extractNum(['Product Value', 'Sub Total']),
-          discount: Math.abs(extractNum('Discount')),
-          totalAmount: extractNum(['Total Amount', 'Total Invoice Value']),
-          roundOff: extractNum('Round Off'),
-          paymentMode,
-          paymentAmount,
-          source: extractStr('Source'),
-          items: receiptItems, rawText: receiptText,
-        });
-      } catch { /* skip */ }
+    // ── Receipt helpers (template-agnostic) ──
+    function cleanReceiptText(raw: string): string {
+      return raw.replace(/<[^>]+>/g, '').replace(/\d+\^/g, '');
     }
+    function extractReceiptTotal(cleanText: string): number | null {
+      const patterns = [
+        /(?:net\s*rounded?\s*amount|grand\s*total|total\s*amount|total\s*invoice\s*value)\s*:?\s*₹?\s*(-?[\d,.]+)/i,
+        /PAY\s*:?\s*₹?\s*([\d,.]+)/i,
+        /(?<!sub\s?)(?<!sub)total\s*:?\s*₹?\s*(-?[\d,.]+)/i,
+      ];
+      for (const pat of patterns) {
+        const m = cleanText.match(pat);
+        if (m) return parseFloat(m[1].replace(/,/g, ''));
+      }
+      return null;
+    }
+
+    // Receipt pool — raw strings, matched dynamically to bills below
+    const receiptPool = [...capturedReceipts];
 
     const allParsedBills: ParsedBill[] = [];
     for (const call of billUpdateCalls) {
@@ -520,12 +533,13 @@ test('Manual Testing Session', async ({ page, request: apiRequest }) => {
           const itemsTotal = itemChecks.reduce((s, i) => s + i.actualSubtotal, 0);
           const addOnsTotal = itemChecks.reduce((s, i) => s + i.addOns.reduce((a2, ao) => a2 + ao.rate * ao.qty, 0), 0);
           const gross = itemsTotal + addOnsTotal;
+          const apiTotal = agg.totalAmount || 0;
           const disc = agg.billDiscount || 0;
           const tax = agg.totalTax || 0;
-          const expectedNet = gross - disc + tax;
+          const expectedNet = apiTotal - disc + tax;
           const ro = agg.roundOff || 0;
           calcChecks.push(
-            { label: 'Items Subtotal (Σ rate×qty)', expected: gross, actual: agg.totalAmount || 0, match: Math.abs(gross - (agg.totalAmount || 0)) < 0.01 },
+            { label: 'Items Subtotal (Σ rate×qty)', expected: gross, actual: apiTotal, match: Math.abs(gross - apiTotal) < 0.01 },
             { label: 'Total Tax', expected: tax, actual: tax, match: true },
             { label: 'Bill Discount', expected: disc, actual: disc, match: true },
             { label: 'Net Amount (Total - Disc + Tax)', expected: expectedNet, actual: agg.netAmount || 0, match: Math.abs(expectedNet - (agg.netAmount || 0)) < 0.01 },
@@ -536,26 +550,54 @@ test('Manual Testing Session', async ({ page, request: apiRequest }) => {
           if (outer.totalBill != null) calcChecks.push({ label: 'totalBill (payload)', expected: agg.netRoundedAmount || 0, actual: outer.totalBill, match: Math.abs((agg.netRoundedAmount || 0) - outer.totalBill) < 0.01 });
         }
 
-        let matchedReceipt: ParsedReceipt | null = null;
+        // ── Match receipt to bill (raw text search — template-agnostic) ──
+        let matchedReceipt: MatchedReceipt | null = null;
         let matchedReceiptIdx = -1;
-        for (let ri = 0; ri < allParsedReceipts.length; ri++) {
-          const r = allParsedReceipts[ri];
-          if (r.invoiceNo && r.invoiceNo.includes(String(billNum))) { matchedReceipt = r; matchedReceiptIdx = ri; break; }
+
+        const invoicePatterns: string[] = [];
+        if (prefix && billNum) {
+          invoicePatterns.push(`${prefix}-${billNum}`, `${prefix} ${billNum}`, `${prefix}${billNum}`);
         }
-        if (!matchedReceipt) {
-          for (let ri = 0; ri < allParsedReceipts.length; ri++) {
-            const r = allParsedReceipts[ri];
-            if (r.totalAmount > 0 && agg && Math.abs(r.totalAmount - (agg.netRoundedAmount || 0)) < 0.01) { matchedReceipt = r; matchedReceiptIdx = ri; break; }
+
+        // Strategy 1: Match by invoice number in raw text
+        for (let ri = 0; ri < receiptPool.length; ri++) {
+          const clean = cleanReceiptText(receiptPool[ri]);
+          for (const pat of invoicePatterns) {
+            if (clean.includes(pat)) {
+              matchedReceipt = { rawText: receiptPool[ri], matchedBy: 'invoice', extractedTotal: extractReceiptTotal(clean) };
+              matchedReceiptIdx = ri;
+              break;
+            }
+          }
+          if (matchedReceipt) break;
+        }
+
+        // Strategy 2: Fallback — match by total amount
+        if (!matchedReceipt && agg) {
+          const netRounded = agg.netRoundedAmount || 0;
+          if (netRounded > 0) {
+            for (let ri = 0; ri < receiptPool.length; ri++) {
+              const clean = cleanReceiptText(receiptPool[ri]);
+              const receiptTotal = extractReceiptTotal(clean);
+              if (receiptTotal !== null && Math.abs(receiptTotal - netRounded) < 0.01) {
+                matchedReceipt = { rawText: receiptPool[ri], matchedBy: 'amount', extractedTotal: receiptTotal };
+                matchedReceiptIdx = ri;
+                break;
+              }
+            }
           }
         }
-        if (matchedReceiptIdx >= 0) allParsedReceipts.splice(matchedReceiptIdx, 1);
 
-        if (matchedReceipt && agg && matchedReceipt.totalAmount > 0) {
-          calcChecks.push(
-            { label: '🧾 Receipt ProductValue vs API totalAmount', expected: agg.totalAmount || 0, actual: matchedReceipt.productValue, match: Math.abs((agg.totalAmount || 0) - matchedReceipt.productValue) < 0.01 },
-            { label: '🧾 Receipt Discount vs API billDiscount', expected: agg.billDiscount || 0, actual: matchedReceipt.discount, match: Math.abs((agg.billDiscount || 0) - matchedReceipt.discount) < 0.01 },
-            { label: '🧾 Receipt Total vs API netRounded', expected: agg.netRoundedAmount || 0, actual: matchedReceipt.totalAmount, match: Math.abs((agg.netRoundedAmount || 0) - matchedReceipt.totalAmount) < 0.01 },
-          );
+        if (matchedReceiptIdx >= 0) receiptPool.splice(matchedReceiptIdx, 1);
+
+        // Single best-effort receipt total check
+        if (matchedReceipt && matchedReceipt.extractedTotal !== null && agg) {
+          calcChecks.push({
+            label: '🧾 Receipt Total vs API netRounded',
+            expected: agg.netRoundedAmount || 0,
+            actual: matchedReceipt.extractedTotal,
+            match: Math.abs((agg.netRoundedAmount || 0) - matchedReceipt.extractedTotal) < 0.01,
+          });
         }
 
         allParsedBills.push({
@@ -596,8 +638,7 @@ test('Manual Testing Session', async ({ page, request: apiRequest }) => {
           for (const c of failedCalcs) console.log(`      ❌ ${c.label}: expected ${c.expected} vs actual ${c.actual}`);
         }
         if (bill.matchedReceipt) {
-          const r = bill.matchedReceipt;
-          console.log(`    📄 Receipt: ProductValue=${r.productValue} Discount=${r.discount} Total=${r.totalAmount} Payment=${r.paymentMode}`);
+          console.log(`    📄 Receipt: matched by ${bill.matchedReceipt.matchedBy}${bill.matchedReceipt.extractedTotal !== null ? `, total=${bill.matchedReceipt.extractedTotal}` : ''}`);
         }
       }
       console.log('\n' + '═'.repeat(90) + '\n');
@@ -629,16 +670,26 @@ test('Manual Testing Session', async ({ page, request: apiRequest }) => {
           <td class="mono" style="font-weight:600">${c.actual}</td>
           <td>${c.match ? '<span style="color:#4ade80">✅</span>' : '<span style="color:#f87171;font-weight:700">❌</span>'}</td>
         </tr>`).join('');
-        const receiptHtml = bill.matchedReceipt ? `
+        // Build receipt display — show raw receipt with match info
+        const receiptHtml = bill.matchedReceipt ? (() => {
+          const r = bill.matchedReceipt!;
+          const netRounded = bill.aggregation?.netRoundedAmount ?? 0;
+          const totalMatch = r.extractedTotal !== null && Math.abs(netRounded - r.extractedTotal) < 0.01;
+          const totalColor = r.extractedTotal !== null ? (totalMatch ? '#4ade80' : '#f87171') : '#94a3b8';
+          return `
           <div style="margin-top:12px">
-            <table><thead><tr><th>Field</th><th>Receipt</th><th>API</th><th></th></tr></thead>
-            <tbody>
-              <tr><td>Product Value</td><td class="mono">${bill.matchedReceipt.productValue}</td><td class="mono">${bill.aggregation?.totalAmount ?? '—'}</td><td>${bill.aggregation && Math.abs((bill.aggregation.totalAmount || 0) - bill.matchedReceipt.productValue) < 0.01 ? '✅' : '❌'}</td></tr>
-              <tr><td>Discount</td><td class="mono">${bill.matchedReceipt.discount}</td><td class="mono">${bill.aggregation?.billDiscount ?? '—'}</td><td>${bill.aggregation && Math.abs((bill.aggregation.billDiscount || 0) - bill.matchedReceipt.discount) < 0.01 ? '✅' : '❌'}</td></tr>
-              <tr style="font-weight:700"><td>Total</td><td class="mono" style="color:#38bdf8">${bill.matchedReceipt.totalAmount}</td><td class="mono" style="color:#38bdf8">${bill.aggregation?.netRoundedAmount ?? '—'}</td><td>${bill.aggregation && Math.abs((bill.aggregation.netRoundedAmount || 0) - bill.matchedReceipt.totalAmount) < 0.01 ? '✅' : '❌'}</td></tr>
-              <tr><td>Payment</td><td class="mono">${bill.matchedReceipt.paymentMode} — ₹${bill.matchedReceipt.paymentAmount}</td><td class="mono">—</td><td>📋</td></tr>
-            </tbody></table>
-          </div>` : '';
+            <h4 style="color:#94a3b8;font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">🧾 Bill Receipt (matched by ${r.matchedBy === 'invoice' ? 'invoice number' : 'total amount'})</h4>
+            <div style="display:flex;gap:12px;margin-bottom:10px;flex-wrap:wrap">
+              <div style="background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.2);border-radius:6px;padding:6px 12px;font-size:11px;color:#7dd3fc">
+                API Net Rounded: <strong>₹${netRounded}</strong>
+              </div>
+              ${r.extractedTotal !== null ? `<div style="background:rgba(${totalMatch ? '74,222,128' : '248,113,113'},0.08);border:1px solid rgba(${totalMatch ? '74,222,128' : '248,113,113'},0.2);border-radius:6px;padding:6px 12px;font-size:11px;color:${totalColor}">
+                Receipt Total: <strong>₹${r.extractedTotal}</strong> ${totalMatch ? '✅' : '❌'}
+              </div>` : ''}
+            </div>
+            <pre style="background:rgba(15,23,42,0.8);border:1px solid rgba(30,58,95,0.4);border-radius:8px;padding:14px;font-size:11px;color:#e2e8f0;white-space:pre-wrap;word-break:break-word;max-height:400px;overflow-y:auto;font-family:'JetBrains Mono',Consolas,monospace">${r.rawText.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>
+          </div>`;
+        })() : '';
         return `
           <div style="border:1px solid ${borderCol};border-radius:12px;margin-bottom:14px;background:${bgCard};overflow:hidden">
             <div style="padding:14px 18px;cursor:pointer;display:flex;justify-content:space-between;align-items:center" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'">
@@ -669,7 +720,7 @@ test('Manual Testing Session', async ({ page, request: apiRequest }) => {
                   <tbody>${calcRows}</tbody>
                 </table></div>
               </div>
-              ${receiptHtml ? '<div style="margin-top:12px"><h4 style="color:#94a3b8;font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">🧾 Receipt Cross-Check</h4>' + receiptHtml + '</div>' : ''}
+              ${receiptHtml ? '<div style="margin-top:12px">' + receiptHtml + '</div>' : ''}
             </div>
           </div>`;
       }).join('\n');
@@ -716,18 +767,50 @@ test('Manual Testing Session', async ({ page, request: apiRequest }) => {
         return '';
       };
 
-      // Parse items from "Qty  Item" format
+      // Parse items — support multiple KOT formats
       const items: Array<{ name: string; qty: number }> = [];
       const lines = clean.split(/[\r\n]+/).map(l => l.trim()).filter(Boolean);
       let inItems = false;
       for (const line of lines) {
-        if (/Qty\s+Item/i.test(line)) { inItems = true; continue; }
-        if (inItems && /^-{3,}$/.test(line)) { inItems = false; continue; }
-        if (inItems && !/total\s*qty/i.test(line)) {
-          // Format: "1   * Mint Sauce Full" or "1    Mint Sauce Full"
-          const itemMatch = line.match(/^\s*(\d+)\s+\*?\s*(.+?)\s*$/);
-          if (itemMatch) {
-            items.push({ name: itemMatch[2].trim(), qty: parseInt(itemMatch[1]) });
+        // Start of items section: various header formats
+        if (/Qty\s+Item|Item\s+Qty|S\.?No\.\s+Item|Sr\.?\s+Item/i.test(line)) { inItems = true; continue; }
+        // Separator lines end the items section
+        if (inItems && /^[-=]{3,}$/.test(line)) { inItems = false; continue; }
+        // Skip total/summary lines
+        if (/total\s*qty|total\s*items|grand\s*total/i.test(line)) { inItems = false; continue; }
+        if (inItems) {
+          // Format 1: "1   * Mint Sauce Full" or "1    Mint Sauce Full"
+          const m1 = line.match(/^\s*(\d+)\s+\*?\s*(.+?)\s*$/);
+          if (m1 && m1[2].length > 1) {
+            items.push({ name: m1[2].trim(), qty: parseInt(m1[1]) });
+            continue;
+          }
+          // Format 2: "Mint Sauce Full  x1" or "Mint Sauce Full  1"
+          const m2 = line.match(/^\s*(.+?)\s{2,}x?(\d+)\s*$/);
+          if (m2 && m2[1].length > 1) {
+            items.push({ name: m2[1].trim(), qty: parseInt(m2[2]) });
+            continue;
+          }
+        }
+        // Outside items section: try matching standalone item patterns
+        // Format 3: "1 Black Dog" (qty followed by item name, no header needed)
+        if (!inItems && items.length === 0) {
+          const m3 = line.match(/^\s*(\d+)\s+([A-Z][a-zA-Z\s]+(?:Full|Half|Qtr|Large|Small|Regular|Medium)?)\s*$/);
+          if (m3 && m3[2].length > 2 && !/kot|bill|type|date|steward|table|order/i.test(m3[2])) {
+            items.push({ name: m3[2].trim(), qty: parseInt(m3[1]) });
+          }
+        }
+      }
+
+      // If no items found with header-based parsing, try more aggressive pattern matching
+      if (items.length === 0) {
+        for (const line of lines) {
+          // Skip metadata lines
+          if (/kot|bill|type|date|steward|table|order|brand|kitchen|master|total|^-|^=/i.test(line)) continue;
+          // Match "qty  item-name" pattern (number followed by text)
+          const m = line.match(/^\s*(\d+)\s+\*?\s*([A-Za-z][\w\s.'-]+)\s*$/);
+          if (m && m[2].trim().length > 1) {
+            items.push({ name: m[2].trim(), qty: parseInt(m[1]) });
           }
         }
       }
@@ -854,31 +937,57 @@ test('Manual Testing Session', async ({ page, request: apiRequest }) => {
           ? '<span class="auth-badge auth-yes">📋 Master KOT</span>'
           : '<span class="auth-badge auth-no">⚠️ No Master</span>';
 
-        // Items comparison table
+        // Items comparison table — different display for with/without master KOT
         const allItems = new Set([...group.kotItems.keys(), ...group.masterItems.keys()]);
-        const compRows = [...allItems].map(name => {
-          const kq = group.kotItems.get(name) || 0;
-          const mq = group.masterItems.get(name) || 0;
-          const match = kq === mq;
-          return `<tr class="${!match ? 'failed-row' : ''}">
-            <td>${name}</td>
-            <td class="mono" style="font-weight:600">${kq}</td>
-            <td class="mono" style="font-weight:600">${mq}</td>
-            <td>${match ? '<span style="color:#4ade80">✅</span>' : '<span style="color:#f87171;font-weight:700">❌</span>'}</td>
-          </tr>`;
-        }).join('');
+        let compRows = '';
+        let compHeader = '';
+        if (group.masterKot) {
+          // Has master KOT — show side-by-side comparison
+          compHeader = '<thead><tr><th>Item</th><th>Normal KOT Qty</th><th>Master KOT Qty</th><th>Match</th></tr></thead>';
+          compRows = [...allItems].map(name => {
+            const kq = group.kotItems.get(name) || 0;
+            const mq = group.masterItems.get(name) || 0;
+            const match = kq === mq;
+            return `<tr class="${!match ? 'failed-row' : ''}">
+              <td>${name}</td>
+              <td class="mono" style="font-weight:600">${kq}</td>
+              <td class="mono" style="font-weight:600">${mq}</td>
+              <td>${match ? '<span style="color:#4ade80">✅</span>' : '<span style="color:#f87171;font-weight:700">❌</span>'}</td>
+            </tr>`;
+          }).join('');
+        } else {
+          // No master KOT — show normal KOT items only with a note
+          compHeader = '<thead><tr><th>Item</th><th>Normal KOT Qty</th><th>Status</th></tr></thead>';
+          compRows = [...group.kotItems.entries()].map(([name, qty]) => `<tr>
+              <td>${name}</td>
+              <td class="mono" style="font-weight:600">${qty}</td>
+              <td><span style="color:#fbbf24;font-size:11px">No Master KOT to compare</span></td>
+            </tr>`).join('');
+        }
 
-        // Individual KOT details
+        // Individual KOT details with raw receipt text
         const kotdetails = group.kots.map((kot, ki) => `
           <div style="background:rgba(15,23,42,0.6);border:1px solid rgba(30,58,95,0.4);border-radius:8px;padding:10px 14px;margin-top:8px">
-            <div style="font-size:11px;color:#94a3b8;margin-bottom:6px"><strong>KOT #${kot.kotNumber || (ki + 1)}</strong> — ${kot.kitchen || 'Unknown Kitchen'} — ${kot.date}</div>
-            <div style="font-size:12px;color:#e2e8f0">${kot.items.map(i => `${i.qty}× ${i.name}`).join(' &nbsp;|&nbsp; ')}</div>
+            <div style="font-size:11px;color:#94a3b8;margin-bottom:6px">
+              <strong>KOT #${kot.kotNumber || (ki + 1)}</strong> — ${kot.kitchen || 'Unknown Kitchen'} — ${kot.date}
+              ${!group.masterKot ? '<span style="color:#fbbf24;margin-left:8px">(No Master KOT header)</span>' : ''}
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px">${kot.items.map(i => `<span style="background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.2);border-radius:4px;padding:2px 8px;font-size:11px;color:#e2e8f0">${i.qty}× ${i.name}</span>`).join('')}</div>
+            <div style="margin-top:8px">
+              <div style="font-size:10px;color:#64748b;cursor:pointer" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'">▶ Show KOT Receipt</div>
+              <pre style="display:none;background:rgba(15,23,42,0.9);border:1px solid rgba(30,58,95,0.5);border-radius:6px;padding:10px;font-size:10px;color:#cbd5e1;white-space:pre-wrap;word-break:break-word;max-height:300px;overflow-y:auto;font-family:'JetBrains Mono',Consolas,monospace;margin-top:4px">${kot.rawText.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>
+            </div>
           </div>`).join('');
 
+        // Master KOT detail with raw receipt text
         const masterDetail = group.masterKot ? `
           <div style="background:rgba(56,189,248,0.06);border:1px solid rgba(56,189,248,0.2);border-radius:8px;padding:10px 14px;margin-top:8px">
             <div style="font-size:11px;color:#38bdf8;margin-bottom:6px"><strong>MASTER KOT #${group.masterKot.kotNumber}</strong> — ${group.masterKot.kitchen || 'All Kitchens'} — ${group.masterKot.date}</div>
-            <div style="font-size:12px;color:#e2e8f0">${group.masterKot.items.map(i => `${i.qty}× ${i.name}`).join(' &nbsp;|&nbsp; ')}</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px">${group.masterKot.items.map(i => `<span style="background:rgba(74,222,128,0.1);border:1px solid rgba(74,222,128,0.2);border-radius:4px;padding:2px 8px;font-size:11px;color:#e2e8f0">${i.qty}× ${i.name}</span>`).join('')}</div>
+            <div style="margin-top:8px">
+              <div style="font-size:10px;color:#64748b;cursor:pointer" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'">▶ Show Master KOT Receipt</div>
+              <pre style="display:none;background:rgba(15,23,42,0.9);border:1px solid rgba(56,189,248,0.15);border-radius:6px;padding:10px;font-size:10px;color:#cbd5e1;white-space:pre-wrap;word-break:break-word;max-height:300px;overflow-y:auto;font-family:'JetBrains Mono',Consolas,monospace;margin-top:4px">${group.masterKot.rawText.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>
+            </div>
           </div>` : '';
 
         return `
@@ -897,9 +1006,9 @@ test('Manual Testing Session', async ({ page, request: apiRequest }) => {
             </div>
             <div style="display:none;padding:0 18px 18px;border-top:1px solid ${borderCol}">
               <div style="margin-top:12px">
-                <h4 style="color:#94a3b8;font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">🔄 Items Cross-Check (KOT vs Master KOT)</h4>
+                <h4 style="color:#94a3b8;font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">🔄 Items Cross-Check ${group.masterKot ? '(Normal KOT vs Master KOT)' : '(Normal KOT — No Master)'}</h4>
                 <div class="table-wrapper"><table>
-                  <thead><tr><th>Item</th><th>KOT Qty</th><th>Master Qty</th><th></th></tr></thead>
+                  ${compHeader}
                   <tbody>${compRows}</tbody>
                 </table></div>
               </div>
@@ -1558,7 +1667,7 @@ test('Manual Testing Session', async ({ page, request: apiRequest }) => {
         </div>
         <div style="background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.3);border-radius:8px;padding:14px 18px;color:#fde68a;font-size:13px;margin-top:10px">
           <strong>⚠️ No bills or receipts captured.</strong><br>
-          <span style="font-size:12px;color:#94a3b8">Bill validation requires: (1) <code>billUpdate</code> POST API calls in the timeline — place/settle an order during your session. (2) Receipt data printed via <code>/api/printer</code>. Ensure you complete a full billing flow before closing.</span>
+          <span style="font-size:12px;color:#94a3b8">Bill validation requires: (1) POST API calls containing <code>billData</code> or <code>_kots</code> in the payload — place/settle an order during your session. (2) Receipt data printed via printer API. Ensure you complete a full billing flow before closing.<br><br><strong>Debug:</strong> Check the Timeline tab for POST calls to bill/order endpoints. If you see them but no data here, the API path may need to be added to the capture pattern.</span>
         </div>
       </div>
     </div>`}
@@ -1720,7 +1829,7 @@ test('Manual Testing Session', async ({ page, request: apiRequest }) => {
           indexedDB: indexedDBSnapshot ? {
             databaseName: indexedDBSnapshot.databaseName,
             version: indexedDBSnapshot.version,
-            objectStores: indexedDBSnapshot.objectStores.slice(0, 30).map(store => ({
+            objectStores: indexedDBSnapshot.objectStores.slice(0, 30).map((store: any) => ({
               name: store.name, keyPath: store.keyPath,
               recordCount: store.recordCount,
               sampleRecords: store.sampleRecords.slice(0, 3),

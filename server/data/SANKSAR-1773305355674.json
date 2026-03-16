@@ -1,0 +1,4406 @@
+{
+  "machineId": "SANKSAR",
+  "testerName": "SANSKAR",
+  "platform": "win32",
+  "timestamp": 1773305355674,
+  "trend": {
+    "timestamp": "2026-03-12T08:49:15.626Z",
+    "healthScore": 83,
+    "avgDuration": 417,
+    "p95": 867,
+    "p99": 3515,
+    "totalRequests": 517,
+    "failed": 112,
+    "slowCalls": 17,
+    "totalSizeBytes": 0,
+    "throughput": 0.78,
+    "successRate": 78.3,
+    "jsErrors": 0,
+    "consoleErrors": 160,
+    "networkFailures": 35,
+    "redundantCalls": 24,
+    "billsPassed": 0,
+    "billsFailed": 6,
+    "authVulnerabilities": 19,
+    "regressions": []
+  },
+  "endpointStats": [
+    {
+      "method": "GET",
+      "path": "/itemimage/631f02ed6d74ec91688e0eef/63201a8661e4d55c38c69db0.jpg",
+      "count": 1,
+      "avg": 1016,
+      "p95": 1016,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/itemimage/631f02ed6d74ec91688e0eef/649577ed6f0f8b16570fa4d1.jpg",
+      "count": 1,
+      "avg": 1016,
+      "p95": 1016,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/itemimage/631f02ed6d74ec91688e0eef/63201ab16662a4383efe5c5d.jpg",
+      "count": 1,
+      "avg": 1012,
+      "p95": 1012,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "count": 111,
+      "avg": 960,
+      "p95": 3515,
+      "failures": 99,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/itemimage/631f02ed6d74ec91688e0eef/631f228f404b8ed64d5d445e.jpg",
+      "count": 1,
+      "avg": 873,
+      "p95": 873,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/itemimage/631f02ed6d74ec91688e0eef/63201ae3b33a46260896c48d.jpg",
+      "count": 1,
+      "avg": 873,
+      "p95": 873,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/itemimage/631f02ed6d74ec91688e0eef/631f20a26ac6542c082dbc1b.jpg",
+      "count": 1,
+      "avg": 872,
+      "p95": 872,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/itemimage/631f02ed6d74ec91688e0eef/631f210c0d9d803b117f16a9.jpg",
+      "count": 1,
+      "avg": 848,
+      "p95": 848,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/itemimage/631f02ed6d74ec91688e0eef/631f2131bc4a54b53ec8e862.jpg",
+      "count": 1,
+      "avg": 846,
+      "p95": 846,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/itemimage/631f02ed6d74ec91688e0eef/631f207f404b8ed64d5d4371.jpg",
+      "count": 1,
+      "avg": 846,
+      "p95": 846,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/itemimage/631f02ed6d74ec91688e0eef/631f20e73e54da0a19677029.jpg",
+      "count": 1,
+      "avg": 812,
+      "p95": 812,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/itemimage/631f02ed6d74ec91688e0eef/631f21e3b33a46260896863e.jpg",
+      "count": 1,
+      "avg": 812,
+      "p95": 812,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/itemimage/631f02ed6d74ec91688e0eef/631f21c66662a4383efe1ed5.jpg",
+      "count": 1,
+      "avg": 782,
+      "p95": 782,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/itemimage/631f02ed6d74ec91688e0eef/631f21936d74ec91688e1ef8.jpg",
+      "count": 1,
+      "avg": 779,
+      "p95": 779,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/itemimage/631f02ed6d74ec91688e0eef/631f1fef6ac6542c082dbbda.jpg",
+      "count": 1,
+      "avg": 766,
+      "p95": 766,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/itemimage/631f02ed6d74ec91688e0eef/631f1f7ab33a46260896855d.jpg",
+      "count": 1,
+      "avg": 764,
+      "p95": 764,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/itemimage/631f02ed6d74ec91688e0eef/631f2174404b8ed64d5d43eb.jpg",
+      "count": 1,
+      "avg": 758,
+      "p95": 758,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/itemimage/631f02ed6d74ec91688e0eef/631f2061cb00247868c84740.jpg",
+      "count": 1,
+      "avg": 754,
+      "p95": 754,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/itemimage/631f02ed6d74ec91688e0eef/631f1c31cb00247868c8452d.jpg",
+      "count": 1,
+      "avg": 749,
+      "p95": 749,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/itemimage/631f02ed6d74ec91688e0eef/631f222a9079ea3511cbbf75.jpg",
+      "count": 1,
+      "avg": 745,
+      "p95": 745,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/itemimage/631f02ed6d74ec91688e0eef/631f058267e0b43c08718263.jpg",
+      "count": 1,
+      "avg": 736,
+      "p95": 736,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/itemimage/631f02ed6d74ec91688e0eef/631f04e69079ea3511cbb1e3.jpg",
+      "count": 1,
+      "avg": 718,
+      "p95": 718,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/reservations/execute_reservation",
+      "count": 5,
+      "avg": 718,
+      "p95": 786,
+      "failures": 5,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/itemimage/631f02ed6d74ec91688e0eef/631f22066ac6542c082dbca3.jpg",
+      "count": 1,
+      "avg": 714,
+      "p95": 714,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/itemimage/631f02ed6d74ec91688e0eef/631f0648953b195473d7f580.jpg",
+      "count": 1,
+      "avg": 709,
+      "p95": 709,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    }
+  ],
+  "failedCalls": [
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "status": 403,
+      "duration": 31,
+      "stepName": "/",
+      "requestPayload": null,
+      "responsePayload": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "status": 403,
+      "duration": 48,
+      "stepName": "/",
+      "requestPayload": null,
+      "responsePayload": null
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "status": 502,
+      "duration": 15071,
+      "stepName": "/login",
+      "requestPayload": null,
+      "responsePayload": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "status": 403,
+      "duration": 295,
+      "stepName": "/login",
+      "requestPayload": null,
+      "responsePayload": null
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "status": 502,
+      "duration": 15644,
+      "stepName": "/billing",
+      "requestPayload": null,
+      "responsePayload": null
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "status": 502,
+      "duration": 15673,
+      "stepName": "/billing",
+      "requestPayload": null,
+      "responsePayload": null
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "status": 502,
+      "duration": 15753,
+      "stepName": "/billing",
+      "requestPayload": null,
+      "responsePayload": null
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "status": 400,
+      "duration": 176,
+      "stepName": "/billing",
+      "requestPayload": null,
+      "responsePayload": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "status": 403,
+      "duration": 421,
+      "stepName": "/billing",
+      "requestPayload": null,
+      "responsePayload": null
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "status": 400,
+      "duration": 138,
+      "stepName": "/billing",
+      "requestPayload": null,
+      "responsePayload": null
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "status": 400,
+      "duration": 210,
+      "stepName": "/billing",
+      "requestPayload": null,
+      "responsePayload": null
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "status": 400,
+      "duration": 140,
+      "stepName": "/billing",
+      "requestPayload": null,
+      "responsePayload": null
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "status": 400,
+      "duration": 119,
+      "stepName": "/billing",
+      "requestPayload": null,
+      "responsePayload": null
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "status": 400,
+      "duration": 261,
+      "stepName": "/billing",
+      "requestPayload": null,
+      "responsePayload": null
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "status": 400,
+      "duration": 130,
+      "stepName": "/billing",
+      "requestPayload": null,
+      "responsePayload": null
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "status": 400,
+      "duration": 256,
+      "stepName": "/billing",
+      "requestPayload": null,
+      "responsePayload": null
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "status": 400,
+      "duration": 270,
+      "stepName": "/billing",
+      "requestPayload": null,
+      "responsePayload": null
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "status": 400,
+      "duration": 127,
+      "stepName": "/billing",
+      "requestPayload": null,
+      "responsePayload": null
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "status": 400,
+      "duration": 115,
+      "stepName": "/billing",
+      "requestPayload": null,
+      "responsePayload": null
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "status": 400,
+      "duration": 154,
+      "stepName": "/billing",
+      "requestPayload": null,
+      "responsePayload": null
+    }
+  ],
+  "slowCalls": [
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "duration": 15753,
+      "status": 502,
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "duration": 15673,
+      "status": 502,
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "duration": 15644,
+      "status": 502,
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "duration": 15071,
+      "status": 502,
+      "stepName": "/login"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "duration": 5806,
+      "status": 400,
+      "stepName": "/login"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "duration": 3515,
+      "status": 400,
+      "stepName": "/login"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "duration": 3152,
+      "status": 400,
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "duration": 3086,
+      "status": 400,
+      "stepName": "/login"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "duration": 2800,
+      "status": 400,
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "duration": 2401,
+      "status": 400,
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "duration": 2188,
+      "status": 400,
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "duration": 1863,
+      "status": 400,
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "duration": 1544,
+      "status": 400,
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/getAllUniversalUser",
+      "duration": 1261,
+      "status": 200,
+      "stepName": "/login"
+    },
+    {
+      "method": "GET",
+      "path": "/itemimage/631f02ed6d74ec91688e0eef/63201a8661e4d55c38c69db0.jpg",
+      "duration": 1016,
+      "status": 200,
+      "stepName": "/billing"
+    }
+  ],
+  "vulnerableApis": [
+    {
+      "method": "GET",
+      "path": "/api/deployments/631f0b61419ea7ef766f2f17",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/tenants/getServerTime",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/tabs",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/deploymentSyncStatus/updateItemStatus",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/stations",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/stations/master",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/syncKots/getLocalTime",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/synckots/getBillLockData",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/synckots/getBillsByDepTab",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/synckots/getUnsettledSale",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/synckots/getOnlineBills",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/synckots/getMergeTableInfo",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/synckots/qms/getReservationQMSQueue/",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/synckots/updateLockBill",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/synckots/getKotNumber",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/synckots/getDaySerialNumber",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/synckots/saveMergeTableInfo",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/synckots/getAdvanceBills",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/synckots/removeMergeTableInfo",
+      "frontendAuthType": "Bearer",
+      "backendNoAuthStatus": 200
+    }
+  ],
+  "jsErrorsList": [],
+  "networkFailuresList": [
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_ABORTED",
+      "stepName": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_ABORTED",
+      "stepName": "/"
+    },
+    {
+      "method": "POST",
+      "path": "/rwLogs",
+      "errorText": "net::ERR_ABORTED",
+      "stepName": "/billing"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_ABORTED",
+      "stepName": "/billing"
+    },
+    {
+      "method": "POST",
+      "path": "/rwLogs",
+      "errorText": "net::ERR_ABORTED",
+      "stepName": "/billing"
+    },
+    {
+      "method": "POST",
+      "path": "/api/printer",
+      "errorText": "net::ERR_CONNECTION_REFUSED",
+      "stepName": "/billing"
+    },
+    {
+      "method": "POST",
+      "path": "/api/printer",
+      "errorText": "net::ERR_CONNECTION_REFUSED",
+      "stepName": "/billing"
+    },
+    {
+      "method": "POST",
+      "path": "/api/printer",
+      "errorText": "net::ERR_CONNECTION_REFUSED",
+      "stepName": "/billing"
+    },
+    {
+      "method": "POST",
+      "path": "/api/printer",
+      "errorText": "net::ERR_CONNECTION_REFUSED",
+      "stepName": "/billing"
+    },
+    {
+      "method": "POST",
+      "path": "/api/printer",
+      "errorText": "net::ERR_CONNECTION_REFUSED",
+      "stepName": "/billing"
+    },
+    {
+      "method": "POST",
+      "path": "/api/printer",
+      "errorText": "net::ERR_CONNECTION_REFUSED",
+      "stepName": "/billing"
+    },
+    {
+      "method": "POST",
+      "path": "/api/printer",
+      "errorText": "net::ERR_CONNECTION_REFUSED",
+      "stepName": "/billing"
+    },
+    {
+      "method": "POST",
+      "path": "/api/printer",
+      "errorText": "net::ERR_CONNECTION_REFUSED",
+      "stepName": "/billing"
+    },
+    {
+      "method": "POST",
+      "path": "/api/printer",
+      "errorText": "net::ERR_CONNECTION_REFUSED",
+      "stepName": "/billing"
+    },
+    {
+      "method": "POST",
+      "path": "/api/printer",
+      "errorText": "net::ERR_CONNECTION_REFUSED",
+      "stepName": "/billing"
+    }
+  ],
+  "pageBreakdown": [
+    {
+      "name": "/billing",
+      "calls": 368,
+      "avg": 431,
+      "p95": 872,
+      "failed": 84,
+      "redundant": 15
+    },
+    {
+      "name": "/login",
+      "calls": 108,
+      "avg": 479,
+      "p95": 921,
+      "failed": 25,
+      "redundant": 8
+    },
+    {
+      "name": "/",
+      "calls": 41,
+      "avg": 128,
+      "p95": 315,
+      "failed": 3,
+      "redundant": 1
+    }
+  ],
+  "stepTimings": [],
+  "stepScreenshots": [],
+  "consoleErrorsFull": [
+    "[2:07:58 pm] ReferenceError: openDatabase is not defined\n    at Object.openDatabase (http://172.16.16.92:6789/app/d0348cd3.app.js:2:2777)\n    at http://172.16.16.92:6789/app/d0348cd3.app.js:12:26932\n    at Object.e [as invoke] (http://172.16.16.92:6789/app/b014384c.vendor.js:4:7478)\n    at http://172.16.16.92:6789/app/b014384c.vendor.js:4:8089\n    at f (http://172.16.16.92:6789/app/b014384c.vendor.js:3:22516)\n    at Ra (http://172.16.16.92:6789/app/b014384c.vendor.js:4:8068)\n    at h (http://172.16.16.92:6789/app/b014384c.vendor.js:3:28093)\n    at $ (http://172.16.16.92:6789/app/b014384c.vendor.js:3:28403)\n    at Z (http://172.16.16.92:6789/app/b014384c.vendor.js:3:27652)\n    at HTMLDocument.<anonymous> (http://172.16.16.92:6789/app/b014384c.vendor.js:7:24905)",
+    "[2:07:58 pm] Failed to load resource: the server responded with a status of 403 ()",
+    "[2:07:59 pm] The script has an unsupported MIME type ('text/html').",
+    "[2:07:59 pm] Error during service worker registration: SecurityError: Failed to register a ServiceWorker for scope ('http://172.16.16.92:6789/') with script ('http://172.16.16.92:6789/service-worker.js'): The script has an unsupported MIME type ('text/html').",
+    "[2:08:13 pm] ReferenceError: openDatabase is not defined\n    at Object.openDatabase (https://entpstock.restroworks.biz/app/b250bbed.app.js:2:2620)\n    at https://entpstock.restroworks.biz/app/b250bbed.app.js:12:26750\n    at Object.e [as invoke] (https://entpstock.restroworks.biz/app/b014384c.vendor.js:4:7478)\n    at https://entpstock.restroworks.biz/app/b014384c.vendor.js:4:8089\n    at f (https://entpstock.restroworks.biz/app/b014384c.vendor.js:3:22516)\n    at Ra (https://entpstock.restroworks.biz/app/b014384c.vendor.js:4:8068)\n    at h (https://entpstock.restroworks.biz/app/b014384c.vendor.js:3:28093)\n    at $ (https://entpstock.restroworks.biz/app/b014384c.vendor.js:3:28403)\n    at Z (https://entpstock.restroworks.biz/app/b014384c.vendor.js:3:27652)\n    at HTMLDocument.<anonymous> (https://entpstock.restroworks.biz/app/b014384c.vendor.js:7:24905)",
+    "[2:08:13 pm] Failed to load resource: the server responded with a status of 403 ()",
+    "[2:08:14 pm] The script has an unsupported MIME type ('text/html').",
+    "[2:08:14 pm] Error during service worker registration: SecurityError: Failed to register a ServiceWorker for scope ('https://entpstock.restroworks.biz/') with script ('https://entpstock.restroworks.biz/service-worker.js'): The script has an unsupported MIME type ('text/html').",
+    "[2:08:28 pm] Failed to load resource: the server responded with a status of 502 (Connection refused)",
+    "[2:08:29 pm] Failed to load resource: the server responded with a status of 403 ()",
+    "[2:08:37 pm] Log error: {data: null, status: 0, headers: , config: Object, statusText: }",
+    "[2:08:45 pm] Failed to load resource: the server responded with a status of 502 (Connection refused)",
+    "[2:09:02 pm] Failed to load resource: the server responded with a status of 502 (Connection refused)",
+    "[2:09:21 pm] Failed to load resource: the server responded with a status of 502 (Connection refused)",
+    "[2:09:41 pm] ReferenceError: openDatabase is not defined\n    at Object.openDatabase (https://entpstock.restroworks.biz/app/b250bbed.app.js:2:2620)\n    at https://entpstock.restroworks.biz/app/b250bbed.app.js:12:26750\n    at Object.e [as invoke] (https://entpstock.restroworks.biz/app/b014384c.vendor.js:4:7478)\n    at https://entpstock.restroworks.biz/app/b014384c.vendor.js:4:8089\n    at f (https://entpstock.restroworks.biz/app/b014384c.vendor.js:3:22516)\n    at Ra (https://entpstock.restroworks.biz/app/b014384c.vendor.js:4:8068)\n    at h (https://entpstock.restroworks.biz/app/b014384c.vendor.js:3:28093)\n    at $ (https://entpstock.restroworks.biz/app/b014384c.vendor.js:3:28403)\n    at Z (https://entpstock.restroworks.biz/app/b014384c.vendor.js:3:27652)\n    at HTMLDocument.<anonymous> (https://entpstock.restroworks.biz/app/b014384c.vendor.js:7:24905)",
+    "[2:09:41 pm] Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "[2:09:42 pm] Failed to load resource: the server responded with a status of 403 ()",
+    "[2:09:42 pm] The script has an unsupported MIME type ('text/html').",
+    "[2:09:42 pm] Error during service worker registration: SecurityError: Failed to register a ServiceWorker for scope ('https://entpstock.restroworks.biz/') with script ('https://entpstock.restroworks.biz/service-worker.js'): The script has an unsupported MIME type ('text/html').",
+    "[2:09:42 pm] Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "[2:09:44 pm] Log error: {data: null, status: 0, headers: , config: Object, statusText: }",
+    "[2:09:45 pm] Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "[2:09:48 pm] Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "[2:09:52 pm] Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "[2:09:57 pm] Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "[2:10:02 pm] Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "[2:10:08 pm] Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "[2:10:14 pm] Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "[2:10:19 pm] Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "[2:10:24 pm] Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "[2:10:29 pm] Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "[2:10:34 pm] Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "[2:10:39 pm] Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "[2:10:45 pm] Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "[2:10:50 pm] Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "[2:10:55 pm] Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "[2:11:00 pm] Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "[2:11:05 pm] Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "[2:11:10 pm] Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "[2:11:13 pm] Failed to load resource: the server responded with a status of 400 ()",
+    "[2:11:16 pm] Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "[2:11:21 pm] Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "[2:11:26 pm] Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "[2:11:32 pm] Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "[2:11:38 pm] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[2:11:39 pm] Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "[2:11:41 pm] Failed to load resource: the server responded with a status of 500 ()",
+    "[2:11:44 pm] Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "[2:11:44 pm] Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "[2:11:44 pm] Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  "consoleWarningsFull": [
+    "[2:07:52 pm] The key \"max-scale\" is not recognized and ignored.",
+    "[2:07:58 pm] Google Maps JavaScript API has been loaded directly without loading=async. This can result in suboptimal performance. For best-practice loading patterns please see https://goo.gle/js-api-loading",
+    "[2:07:58 pm] pascalprecht.translate.$translateSanitization: No sanitization strategy has been configured. This can have serious security implications. See http://angular-translate.github.io/docs/#/guide/19_security for details.",
+    "[2:07:58 pm] Failed to decode downloaded font: http://172.16.16.92:6789/fonts/fontawesome-webfont.woff2?v=4.7.0",
+    "[2:07:58 pm] OTS parsing error: invalid sfntVersion: 1008821359",
+    "[2:07:58 pm] Failed to decode downloaded font: http://172.16.16.92:6789/fonts/fontawesome-webfont.woff2?v=4.7.0",
+    "[2:07:58 pm] OTS parsing error: invalid sfntVersion: 1008821359",
+    "[2:07:58 pm] Failed to decode downloaded font: http://172.16.16.92:6789/fonts/fontawesome-webfont.woff?v=4.7.0",
+    "[2:07:58 pm] OTS parsing error: invalid sfntVersion: 1008821359",
+    "[2:07:58 pm] Failed to decode downloaded font: http://172.16.16.92:6789/fonts/fontawesome-webfont.woff?v=4.7.0",
+    "[2:07:58 pm] OTS parsing error: invalid sfntVersion: 1008821359",
+    "[2:07:58 pm] Failed to decode downloaded font: http://172.16.16.92:6789/fonts/fontawesome-webfont.ttf?v=4.7.0",
+    "[2:07:58 pm] OTS parsing error: invalid sfntVersion: 1008821359",
+    "[2:07:58 pm] Failed to decode downloaded font: http://172.16.16.92:6789/fonts/fontawesome-webfont.ttf?v=4.7.0",
+    "[2:07:58 pm] OTS parsing error: invalid sfntVersion: 1008821359",
+    "[2:08:07 pm] The key \"max-scale\" is not recognized and ignored.",
+    "[2:08:13 pm] Google Maps JavaScript API has been loaded directly without loading=async. This can result in suboptimal performance. For best-practice loading patterns please see https://goo.gle/js-api-loading",
+    "[2:08:13 pm] Mixed Content: The page at 'https://entpstock.restroworks.biz/' was loaded over HTTPS, but requested an insecure XMLHttpRequest endpoint 'http://jdd.posist.org/socket.io/?EIO=2&transport=polling&t=1773304692853-0'. This content should also be served over HTTPS.",
+    "[2:08:13 pm] pascalprecht.translate.$translateSanitization: No sanitization strategy has been configured. This can have serious security implications. See http://angular-translate.github.io/docs/#/guide/19_security for details.",
+    "[2:08:13 pm] Failed to decode downloaded font: https://entpstock.restroworks.biz/fonts/fontawesome-webfont.woff2?v=4.7.0",
+    "[2:08:13 pm] OTS parsing error: invalid sfntVersion: 1008821359",
+    "[2:08:13 pm] Failed to decode downloaded font: https://entpstock.restroworks.biz/fonts/fontawesome-webfont.woff2?v=4.7.0",
+    "[2:08:13 pm] OTS parsing error: invalid sfntVersion: 1008821359",
+    "[2:08:13 pm] Failed to decode downloaded font: https://entpstock.restroworks.biz/fonts/fontawesome-webfont.woff?v=4.7.0",
+    "[2:08:13 pm] OTS parsing error: invalid sfntVersion: 1008821359",
+    "[2:08:13 pm] Failed to decode downloaded font: https://entpstock.restroworks.biz/fonts/fontawesome-webfont.woff?v=4.7.0",
+    "[2:08:13 pm] OTS parsing error: invalid sfntVersion: 1008821359",
+    "[2:08:13 pm] Failed to decode downloaded font: https://entpstock.restroworks.biz/fonts/fontawesome-webfont.ttf?v=4.7.0",
+    "[2:08:13 pm] OTS parsing error: invalid sfntVersion: 1008821359",
+    "[2:08:13 pm] Failed to decode downloaded font: https://entpstock.restroworks.biz/fonts/fontawesome-webfont.ttf?v=4.7.0"
+  ],
+  "wsMessagesList": [
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "sent",
+      "payload": "2probe",
+      "timestamp": 21307,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "3probe",
+      "timestamp": 21399,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "sent",
+      "payload": "5",
+      "timestamp": 21582,
+      "stepName": "/"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save689c74364b940178f68c0de9\",{\"items\":[{\"id\":\"689c7013db967d02a88e2ddf\",\"quantity\":1,\"rate\":110,\"addOns\":[],\"mapComboItems\":[],\"name\":\"Biryani Rice\",\"discounts\":[]},{\"id\":\"68f8c0d98d696d2f21e09717\",\"quantity\":1,\"rate\":130,\"addOns\":[],\"mapComboItems\":[],\"name\":\"Dal Khichdi\",\"discount",
+      "timestamp": 22375,
+      "stepName": "/login"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"autoSettle_save645e262e91c14b533d123baa\",{\"_id\":\"69b27b78d629e9331d0c5bfa\",\"payment_mode\":\"Cowrks\",\"order_source\":{\"name\":\"cowrks\",\"id\":\"Ske9c1Jkd3\"},\"order_id\":\"649920-pay_SQErt4AxcPB5pW\",\"autoSettleOrder\":true,\"deployment_id\":\"645e262e91c14b533d123baa\",\"bill_ng_id\":\"0a662743-7776-a144-b5be-3a1",
+      "timestamp": 22732,
+      "stepName": "/login"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"IndentUpdate_67441b1731fd5e7f4e285935\",{\"level\":\"deployment\",\"data\":{\"settlement\":{\"timestamp\":\"2026-03-12T06:35:03.258Z\"},\"transactions\":{\"supply\":[],\"receive\":[]},\"estimationDetails\":{\"estimated\":false},\"cateringDetails\":{\"contractIds\":[]},\"isSettled\":false,\"isUTGST\":false,\"tempId\":null,\"creat",
+      "timestamp": 23314,
+      "stepName": "/login"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"IndentUpdate_67441b1731fd5e7f4e285935\",{\"level\":\"deployment\",\"data\":{\"_id\":\"69b27b78f707891e7cecaec5\",\"status\":\"supplied\",\"indentNumber\":11822,\"daySerialNumber\":25,\"prefix\":\"DD\",\"baseKitchen\":{\"_id\":\"677e658e72ff6c6820a567dd\",\"name\":\"Central Warehouse\"},\"deployment_id\":\"6780abac11840a4eb0041f3d\"",
+      "timestamp": 23495,
+      "stepName": "/login"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"eatapp_seating_request_697a167631848003a5e65c2b\",{\"reservation\":{\"id\":\"f1d9a17c-62c4-402a-b5ff-3dd461018278\",\"total_net_payment\":0,\"rating\":\"\",\"first_name\":\"zenia\",\"last_name\":null,\"city\":\"\",\"venue_id\":\"239d159a-d6ea-45f6-aff8-73af2b3c413c\",\"updated\":\"\",\"pos_tickets\":[],\"max_guests\":2,\"phone_num",
+      "timestamp": 27331,
+      "stepName": "/login"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"eatapp_seating_request_68ea6726e1e61a04977f6859\",{\"reservation\":{\"id\":\"bda2d561-51c2-49ae-a4c5-eb22094e054d\",\"total_net_payment\":0,\"rating\":\"\",\"first_name\":\"Anju\",\"last_name\":\"Singh\",\"city\":\"\",\"venue_id\":\"ea03a64d-a1b4-45a3-bb91-db967eec274c\",\"updated\":\"\",\"pos_tickets\":[],\"max_guests\":4,\"phone_n",
+      "timestamp": 29407,
+      "stepName": "/login"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"EntpSync_61b06e9fc625c1dd4213ddd8\",{\"level\":\"brand\",\"data\":{\"_id\":\"61b06e9fc625c1dd4213ddd8\"},\"event\":\"update\"}]",
+      "timestamp": 32826,
+      "stepName": "/login"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"EntpSync_61b06e9fc625c1dd4213ddd8\",{\"level\":\"subBrand\",\"data\":{\"syncDetails\":{\"status\":\"unpublished\",\"lastSync\":\"2026-03-12T08:38:26.903Z\",\"lastChangeset\":\"69b27b80ee86a67dae344bee\"},\"status\":\"available\",\"isComplete\":true,\"_id\":\"622f1507e39b3f7733b6860f\",\"name\":\"Malls\",\"tenant_id\":\"61adad8c9b55d",
+      "timestamp": 33195,
+      "stepName": "/login"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"EntpSync_61b06e9fc625c1dd4213ddd8\",{\"level\":\"subBrand\",\"data\":{\"syncDetails\":{\"status\":\"unpublished\",\"lastSync\":\"2026-03-12T08:38:26.912Z\",\"lastChangeset\":\"69b27b80ee86a67dae344bee\"},\"status\":\"available\",\"isComplete\":true,\"_id\":\"61b0b76e94b7ccbd20b94f02\",\"name\":\"QSR\",\"tenant_id\":\"61adad8c9b55d5a",
+      "timestamp": 33349,
+      "stepName": "/login"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"autoSettle_save64d081e1cf6449081bfd6fe7\",{\"_id\":\"69b27b82f71eaa6632e97a89\",\"payment_mode\":\"Cowrks\",\"order_source\":{\"name\":\"cowrks\",\"id\":\"Ske9c1Jkd3\"},\"order_id\":\"650060-pay_SQF4FGlxk83XHN\",\"autoSettleOrder\":true,\"deployment_id\":\"64d081e1cf6449081bfd6fe7\",\"bill_ng_id\":\"9fdc0bcf-a1e4-31a8-6a27-542",
+      "timestamp": 33349,
+      "stepName": "/login"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"EntpSync_61b06e9fc625c1dd4213ddd8\",{\"level\":\"subBrand\",\"data\":{\"syncDetails\":{\"status\":\"unpublished\",\"lastSync\":\"2026-03-12T08:38:26.951Z\",\"lastChangeset\":\"69b27b80ee86a67dae344bee\"},\"status\":\"available\",\"isComplete\":true,\"_id\":\"67c055dc71927c76e8d67238\",\"name\":\"Franchise\",\"tenant_id\":\"61adad8c9",
+      "timestamp": 33532,
+      "stepName": "/login"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"EntpSync_61b06e9fc625c1dd4213ddd8\",{\"level\":\"subBrand\",\"data\":{\"syncDetails\":{\"status\":\"unpublished\",\"lastSync\":\"2026-03-12T08:38:27.006Z\",\"lastChangeset\":\"69b27b80ee86a67dae344bee\"},\"status\":\"available\",\"isComplete\":true,\"_id\":\"61b72a8dd29b135c5cf69620\",\"name\":\"Residentials\",\"tenant_id\":\"61adad",
+      "timestamp": 33665,
+      "stepName": "/login"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"EntpSync_61b06e9fc625c1dd4213ddd8\",{\"level\":\"subBrand\",\"data\":{\"syncDetails\":{\"status\":\"unpublished\",\"lastSync\":\"2026-03-12T08:38:27.346Z\",\"lastChangeset\":\"69b27b80ee86a67dae344bee\"},\"status\":\"available\",\"isComplete\":true,\"_id\":\"61f28eef714e476050e53d14\",\"name\":\"Commercials\",\"tenant_id\":\"61adad8",
+      "timestamp": 33827,
+      "stepName": "/login"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"EntpSync_61b06e9fc625c1dd4213ddd8\",{\"level\":\"subBrand\",\"data\":{\"syncDetails\":{\"status\":\"unpublished\",\"lastSync\":\"2026-03-12T08:38:27.410Z\",\"lastChangeset\":\"69b27b80ee86a67dae344bee\"},\"status\":\"available\",\"isComplete\":true,\"_id\":\"63568a4fa793a07932cb1a77\",\"name\":\"Catering\",\"tenant_id\":\"61adad8c9b",
+      "timestamp": 33897,
+      "stepName": "/login"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"item_stock_update_654351ef2cc1148241744123\",{\"status\":1,\"deployment_id\":\"654351ef2cc1148241744123\",\"item_id\":\"6950eadf14d1fe1deffbc84e\",\"baseItem_id\":\"6950ea30bb6e0a0e9df35cfe\",\"isAddon\":true,\"addOnAsNormalItem\":true,\"tenant_id\":\"62e7b04b34a8fa0a2d1fbe63\",\"socketUpdate\":true,\"brand_id\":\"62fb022a",
+      "timestamp": 36838,
+      "stepName": "/login"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"StockSync_67ebe033caa04b7d851be8f3\",{\"level\":\"deployment\",\"data\":{\"_id\":\"697a167631848003a5e65c2b\",\"tenant_id\":\"67ebe033caa04b7d851be8f3\",\"name\":\"FLINT\",\"stockStatus\":\"available\",\"stockSyncDetails\":{\"status\":\"published\",\"lastChangeset\":\"69b277cda902e2709238ab86\",\"lastSync\":\"2026-03-12T08:38:38.0",
+      "timestamp": 44523,
+      "stepName": "/login"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "sent",
+      "payload": "42[\"info\",\"Posist\"]",
+      "timestamp": 44889,
+      "stepName": "/login"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "2",
+      "timestamp": 45972,
+      "stepName": "/billing"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "sent",
+      "payload": "3",
+      "timestamp": 45972,
+      "stepName": "/billing"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"item_stock_update_656a1bcabe729eb5141d905e\",{\"status\":1,\"deployment_id\":\"656a1bcabe729eb5141d905e\",\"item_id\":\"6581b5adce15d5e4651d6857\",\"baseItem_id\":\"6555b1ad328a49e64fc83925\",\"isAddon\":false,\"addOnAsNormalItem\":false,\"tenant_id\":\"654c8bd5d3ed11750729341e\",\"socketUpdate\":true,\"tab_id\":\"655c70ad",
+      "timestamp": 47784,
+      "stepName": "/billing"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"autoSettle_save645e262e91c14b533d123baa\",{\"_id\":\"69b27b91364c9d6622283d45\",\"payment_mode\":\"Cowrks\",\"order_source\":{\"name\":\"cowrks\",\"id\":\"Ske9c1Jkd3\"},\"order_id\":\"649869-pay_SQEnUiInASlxkt\",\"autoSettleOrder\":true,\"deployment_id\":\"645e262e91c14b533d123baa\",\"bill_ng_id\":\"a8fe93cd-514c-f323-8221-ef1",
+      "timestamp": 47881,
+      "stepName": "/billing"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"item_stock_update_656a1bcabe729eb5141d905e\",{\"status\":1,\"deployment_id\":\"656a1bcabe729eb5141d905e\",\"item_id\":\"6581b5ad9186ea3558f7477e\",\"baseItem_id\":\"6555b1ac7c405a63335d4a94\",\"isAddon\":false,\"addOnAsNormalItem\":false,\"tenant_id\":\"654c8bd5d3ed11750729341e\",\"socketUpdate\":true,\"tab_id\":\"655c70ad",
+      "timestamp": 48296,
+      "stepName": "/billing"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"item_stock_update_656a1bcabe729eb5141d905e\",{\"status\":1,\"deployment_id\":\"656a1bcabe729eb5141d905e\",\"item_id\":\"6581b5ad9186ea3558f7477b\",\"baseItem_id\":\"6555b1ac7c405a63335d4a90\",\"isAddon\":false,\"addOnAsNormalItem\":false,\"tenant_id\":\"654c8bd5d3ed11750729341e\",\"socketUpdate\":true,\"tab_id\":\"655c70ad",
+      "timestamp": 49077,
+      "stepName": "/billing"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"item_stock_update_656a1bcabe729eb5141d905e\",{\"status\":1,\"deployment_id\":\"656a1bcabe729eb5141d905e\",\"item_id\":\"6581b5ad9186ea3558f74778\",\"baseItem_id\":\"6555b1ac7c405a63335d4a8d\",\"isAddon\":false,\"addOnAsNormalItem\":false,\"tenant_id\":\"654c8bd5d3ed11750729341e\",\"socketUpdate\":true,\"tab_id\":\"655c70ad",
+      "timestamp": 50112,
+      "stepName": "/billing"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"item_stock_update_656a1bcabe729eb5141d905e\",{\"status\":1,\"deployment_id\":\"656a1bcabe729eb5141d905e\",\"item_id\":\"6581b5ad9ef408017efdbd5e\",\"baseItem_id\":\"6555b1ab3090c84b6a40abf6\",\"isAddon\":false,\"addOnAsNormalItem\":false,\"tenant_id\":\"654c8bd5d3ed11750729341e\",\"socketUpdate\":true,\"tab_id\":\"655c70ad",
+      "timestamp": 51173,
+      "stepName": "/billing"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"EntpSync_61b06e9fc625c1dd4213ddd8\",{\"level\":\"subBrand\",\"data\":{\"syncDetails\":{\"status\":\"locked\",\"lastSync\":\"2026-03-12T08:38:55.872Z\",\"lastChangeset\":\"69b27b80ee86a67dae344bee\"},\"status\":\"available\",\"isComplete\":true,\"_id\":\"61f28eef714e476050e53d14\",\"name\":\"Commercials\",\"tenant_id\":\"61adad8c9b55",
+      "timestamp": 62155,
+      "stepName": "/billing"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"EntpSync_61b06e9fc625c1dd4213ddd8\",{\"level\":\"subBrand\",\"data\":{\"syncDetails\":{\"status\":\"locked\",\"lastSync\":\"2026-03-12T08:38:55.879Z\",\"lastChangeset\":\"69b27b80ee86a67dae344bee\"},\"status\":\"available\",\"isComplete\":true,\"_id\":\"63568a4fa793a07932cb1a77\",\"name\":\"Catering\",\"tenant_id\":\"61adad8c9b55d5a",
+      "timestamp": 62306,
+      "stepName": "/billing"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"EntpSync_61b06e9fc625c1dd4213ddd8\",{\"level\":\"subBrand\",\"data\":{\"syncDetails\":{\"status\":\"locked\",\"lastSync\":\"2026-03-12T08:38:55.891Z\",\"lastChangeset\":\"69b27b80ee86a67dae344bee\"},\"status\":\"available\",\"isComplete\":true,\"_id\":\"61b0b76e94b7ccbd20b94f02\",\"name\":\"QSR\",\"tenant_id\":\"61adad8c9b55d5af2d9a",
+      "timestamp": 62308,
+      "stepName": "/billing"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"EntpSync_61b06e9fc625c1dd4213ddd8\",{\"level\":\"subBrand\",\"data\":{\"syncDetails\":{\"status\":\"locked\",\"lastSync\":\"2026-03-12T08:38:55.890Z\",\"lastChangeset\":\"69b27b80ee86a67dae344bee\"},\"status\":\"available\",\"isComplete\":true,\"_id\":\"622f1507e39b3f7733b6860f\",\"name\":\"Malls\",\"tenant_id\":\"61adad8c9b55d5af2d",
+      "timestamp": 62444,
+      "stepName": "/billing"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"EntpSync_61b06e9fc625c1dd4213ddd8\",{\"level\":\"subBrand\",\"data\":{\"syncDetails\":{\"status\":\"locked\",\"lastSync\":\"2026-03-12T08:38:56.608Z\",\"lastChangeset\":\"69b27b80ee86a67dae344bee\"},\"status\":\"available\",\"isComplete\":true,\"_id\":\"67c055dc71927c76e8d67238\",\"name\":\"Franchise\",\"tenant_id\":\"61adad8c9b55d5",
+      "timestamp": 62914,
+      "stepName": "/billing"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"EntpSync_61b06e9fc625c1dd4213ddd8\",{\"level\":\"subBrand\",\"data\":{\"syncDetails\":{\"status\":\"locked\",\"lastSync\":\"2026-03-12T08:38:56.717Z\",\"lastChangeset\":\"69b27b80ee86a67dae344bee\"},\"status\":\"available\",\"isComplete\":true,\"_id\":\"61b72a8dd29b135c5cf69620\",\"name\":\"Residentials\",\"tenant_id\":\"61adad8c9b5",
+      "timestamp": 63046,
+      "stepName": "/billing"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"clusterUpdate_5c4fef9a3e0d35f406d9188a\",{\"data\":\"2026-03-12T08:38:58.022Z\",\"err\":0}]",
+      "timestamp": 64306,
+      "stepName": "/billing"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"EntpSync_5c4f16c0955e6bfc10c994ef\",{\"level\":\"cluster\",\"data\":{\"syncDetails\":{\"status\":\"published\",\"processing\":false,\"lastSync\":\"2026-03-12T04:28:01.325Z\",\"lastChangeset\":\"69b240ace81e4f63b652744d\"},\"offerSyncDetails\":{\"status\":\"unpublished\",\"lastSync\":\"2025-04-10T07:51:08.294Z\",\"lastChangeset\":",
+      "timestamp": 64418,
+      "stepName": "/billing"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save5c175ba284788c213ece980c\",{\"items\":[{\"id\":\"5b601b039e1a78f657ed7261\",\"quantity\":1,\"rate\":89,\"addOns\":[],\"mapComboItems\":[],\"name\":\"Chaas\",\"discounts\":[]}],\"billOfferDiscount\":[],\"charges\":[],\"onlineTransactions\":[],\"synced_from_curator\":false,\"send_to_pos_curator\":false,\"partner_",
+      "timestamp": 66767,
+      "stepName": "/billing"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "2",
+      "timestamp": 71062,
+      "stepName": "/billing"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "sent",
+      "payload": "3",
+      "timestamp": 71062,
+      "stepName": "/billing"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"StockSync_67ebe033caa04b7d851be8f3\",{\"level\":\"deployment\",\"data\":{\"_id\":\"688b38519c4d5004bea2fa47\",\"tenant_id\":\"67ebe033caa04b7d851be8f3\",\"name\":\"ABNA R&C WAREHOUSE\",\"stockStatus\":\"available\",\"stockSyncDetails\":{\"status\":\"published\",\"lastChangeset\":\"69b277cda902e2709238ab86\",\"lastSync\":\"2026-03-",
+      "timestamp": 73150,
+      "stepName": "/billing"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"onlineOrder_save6192565046ce4f4964829857\",{\"items\":[{\"id\":\"699fff47fcaf933a9bba166e\",\"quantity\":1,\"rate\":349,\"addOns\":[],\"mapComboItems\":[{\"_id\":\"5d0b18f0bf21ade946dd9720\",\"name\":\"Naked Chicken Taco\",\"quantity\":1,\"addOns\":[],\"discounts\":[]},{\"_id\":\"66ea8bcf42982a78237e7e44\",\"name\":\"Chicken Nuggt",
+      "timestamp": 76614,
+      "stepName": "/billing"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"IndentUpdate_67441b1731fd5e7f4e285935\",{\"level\":\"deployment\",\"data\":{\"settlement\":{\"timestamp\":\"2026-03-12T06:35:02.963Z\"},\"transactions\":{\"supply\":[],\"receive\":[]},\"estimationDetails\":{\"estimated\":false},\"cateringDetails\":{\"contractIds\":[]},\"isSettled\":false,\"isUTGST\":false,\"tempId\":null,\"creat",
+      "timestamp": 77494,
+      "stepName": "/billing"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"IndentUpdate_67441b1731fd5e7f4e285935\",{\"level\":\"deployment\",\"data\":{\"_id\":\"69b27baed33ed770d57ed5f8\",\"status\":\"supplied\",\"indentNumber\":28217,\"daySerialNumber\":46,\"prefix\":\"DD\",\"baseKitchen\":{\"_id\":\"675918cae6031b18be7d0dac\",\"name\":\"Production Lakdikapul\"},\"deployment_id\":\"6780abac11840a4eb0041",
+      "timestamp": 77758,
+      "stepName": "/billing"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"autoSettle_save64d081e1cf6449081bfd6fe7\",{\"_id\":\"69b27bb01a0b6a3339203be0\",\"payment_mode\":\"Cowrks\",\"order_source\":{\"name\":\"cowrks\",\"id\":\"Ske9c1Jkd3\"},\"order_id\":\"649927-pay_SQEspNoHvnPadn\",\"autoSettleOrder\":true,\"deployment_id\":\"64d081e1cf6449081bfd6fe7\",\"bill_ng_id\":\"8a8120a1-40c3-bbf1-ff37-4d9",
+      "timestamp": 78281,
+      "stepName": "/billing"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"autoSettle_save645e262e91c14b533d123baa\",{\"_id\":\"69b27bb45862936638bb5a48\",\"payment_mode\":\"Cowrks\",\"order_source\":{\"name\":\"cowrks\",\"id\":\"Ske9c1Jkd3\"},\"order_id\":\"650010-pay_SQF0BxeOJZQVen\",\"autoSettleOrder\":true,\"deployment_id\":\"645e262e91c14b533d123baa\",\"bill_ng_id\":\"f874d6f1-a0c1-7da7-c1db-fc3",
+      "timestamp": 82707,
+      "stepName": "/billing"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"StockSync_65e9aedc7f3407f5644fe903\",{\"level\":\"tenant\",\"data\":{\"_id\":\"65e9aedc7f3407f5644fe903\",\"name\":\"APEEJAY Surrendra Park Hotels Limited\",\"email\":\"sghosh@flurys.com\",\"subdomain\":\"flurys\",\"isEnterprise\":true,\"enterpriseType\":\"premium\",\"isEnterpriseStock\":true,\"maxDeployments\":2,\"stockStatus\":",
+      "timestamp": 86759,
+      "stepName": "/billing"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"StockSync_65e9aedc7f3407f5644fe903\",{\"level\":\"deployment\",\"data\":{\"_id\":\"682425561b6b1a0be702c395\",\"autoAcceptanceOptions\":{\"enabled_aggregators\":[],\"es1\":{\"email\":\"shroutapromitmukherjee@gmail.com\",\"number\":\"9903514479\"},\"es2\":{\"email\":\"flurys.mumbai@flurys.com\",\"number\":\"9967177162\"},\"enabled\"",
+      "timestamp": 87026,
+      "stepName": "/billing"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"StockSync_65e9aedc7f3407f5644fe903\",{\"level\":\"deployment\",\"data\":{\"_id\":\"67fe00cd63cf4c5c4db4ae7c\",\"autoAcceptanceOptions\":{\"enabled_aggregators\":[]},\"smsSettings\":[],\"whatsAppSettings\":[],\"isMaster\":false,\"isCompleted\":false,\"instances\":[],\"instanceStations\":[],\"maxInstances\":2,\"isDisabled\":fal",
+      "timestamp": 87026,
+      "stepName": "/billing"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"StockSync_65e9aedc7f3407f5644fe903\",{\"level\":\"deployment\",\"data\":{\"_id\":\"65e9bd8ecc37607b5e2471c7\",\"updated\":\"2024-03-07T13:13:50.957Z\",\"tenant_id\":\"65e9aedc7f3407f5644fe903\",\"brand_id\":\"65e9af776897fd186f25b660\",\"sbrand_id\":\"65e9bb1e2828fc7325e0e455\",\"cluster_id\":\"65e9bd5d2d4e27346fcd0021\",\"reg",
+      "timestamp": 87250,
+      "stepName": "/billing"
+    },
+    {
+      "url": "wss://socket4.posist.co/socket.io/?EIO=4&transport=websocket&sid=_i1nHMN9vBovjIqZPyBv",
+      "direction": "received",
+      "payload": "42[\"StockSync_65e9aedc7f3407f5644fe903\",{\"level\":\"deployment\",\"data\":{\"_id\":\"67fc68826e58c4746cd1a053\",\"autoAcceptanceOptions\":{\"enabled_aggregators\":[],\"es1\":{\"email\":\"shroutapromitmukherjee@gmail.com\",\"number\":\"9903514479\"},\"enabled\":true,\"es2\":{\"email\":\"flurys.mumbai@flurys.com\",\"number\":\"9967177",
+      "timestamp": 87625,
+      "stepName": "/billing"
+    }
+  ],
+  "localStorageData": {
+    "before": {
+      "ls.selectedLanguage": "{\"_id\":\"5f6d9034ce627e7111159001\",\"name\":\"Eng\",\"code\":\"en\",\"timestamp\":1753789840151}",
+      "test-application-browser-tab": "{\"guid\":\"28c1f721-20c8-4cbb-a25f-ebefa7fc021b\",\"timestamp\":1773304676015}",
+      "ls.whatsNew": "2018-09-30T18:30:00.000Z",
+      "ls.availableLanguages": "[{\"_id\":\"5e0f204c46b0311d8b162add\",\"name\":\"ไทย\",\"code\":\"th\",\"timestamp\":1710402933125},{\"_id\":\"5e0f22cc46b0311d8b162ae5\",\"name\":\"Turkçe\",\"code\":\"tr\",\"timestamp\":1601379573714},{\"_id\":\"5e17494722cffc684fc5d319\",\"name\":\"Ger\",\"code\":\"ger\",\"timestamp\":1666157810959},{\"_id\":\"5f6d900dce627e7111159000\",\"name\":\"Español\",\"code\":\"es\",\"timestamp\":1666254734619},{\"_id\":\"5f6d9034ce627e7111159001\",\"name\":\"Eng\",\"code\":\"en\",\"timestamp\":1753789840151},{\"_id\":\"5f97f9b257eef80778084c71\",\"name\":\"Eng\",\"code\":\"en\",\"t",
+      "debug": "undefined"
+    },
+    "after": {
+      "ls.selectedLanguage": "{\"_id\":\"5e0f088946b0311d8b162ad7\",\"name\":\"Eng\",\"code\":\"en\",\"timestamp\":1772279480526}",
+      "ls.customTips": "{\"_id\":\"69b27d223f379b627a72ff45\",\"deployment_id\":\"631f0b61419ea7ef766f2f17\",\"customTips\":[{\"id\":0,\"key\":\"2\"},{\"id\":1,\"key\":\"3\",\"isGratuity\":true},{\"id\":2,\"key\":\"4\"}],\"settings\":[{\"name\":\"hideCustomTip\",\"label\":\"Hide Custom Tip Amount\",\"selected\":false},{\"name\":\"hideNoTip\",\"label\":\"Hide No Tip\",\"selected\":false},{\"name\":\"hideSignature\",\"label\":\"Hide Signature\",\"selected\":false}]}",
+      "test-application-browser-tab": "{\"guid\":\"e30d788b-1912-4e46-b3fe-010ec6d524bd\",\"timestamp\":1773305325471}",
+      "ls.tenant_id": "59379c00cd3f5a4f41e9436e",
+      "ls.preferredLanguages": "{\"primary\":{\"name\":\"Arabic\",\"code\":\"ar\",\"dir\":\"rtl\"},\"default\":{\"code\":\"default\",\"name\":\"Default\"}}",
+      "ls.operaSNo": "0",
+      "ls.isEnterpriseStock": "true",
+      "ls.InstanceStationPrinter": "[{\"printer\":\"PDF24\",\"station_id\":\"66a0a9b732080df261f31197\",\"name\":\"T1\",\"id\":\"22096b60-d6db-830b-7c8d-5c9d2625cc73-23e00934-fe5b-29dc911f18ab\"},{\"printer\":\"PDF24\",\"station_id\":\"66a0a9b732080df261f31197\",\"name\":\"T2\",\"id\":\"2f4bcc8e-faff-962c-9c4c-d83aa2292426-a628746b-a376-79ae680a074f\"},{\"printer\":\"PDF24\",\"station_id\":\"674eafcd0812872fd82ee334\",\"name\":\"T1\",\"id\":\"22096b60-d6db-830b-7c8d-5c9d2625cc73-23e00934-fe5b-29dc911f18ab\"},{\"printer\":\"PDF24\",\"station_id\":\"674eafcd0812872fd82ee334\",\"name\":\"T2\"",
+      "ls.syncedMealSession": "null",
+      "ls.defineBarcode": "{}",
+      "ls.onlineOrderInstance": "T1",
+      "ls.locations": "[{\"_id\":\"6605367a7c061e0a50d6859e\",\"tenant_id\":\"59379c00cd3f5a4f41e9436e\",\"name\":\"Noida\",\"zip\":\"110045\",\"isDeleted\":false,\"updated\":\"2024-03-28T09:20:58.963Z\",\"created\":\"2024-03-28T09:20:58.963Z\",\"region\":{\"code\":\"in_up\",\"type\":\"state\",\"name\":\"Uttar Pradesh\"},\"city\":{\"_id\":\"602758a2c13aa0146aa90479\",\"name\":\"Varanasi\"},\"country\":{\"_id\":\"5a65f01513fb8d048c8ac506\",\"name\":\"India\"},\"__v\":0,\"brand_id\":\"631f02ed6d74ec91688e0eef\",\"deployment_id\":\"631f0b61419ea7ef766f2f17\"}]",
+      "ls.smssettings": "[]",
+      "ls.displayUserName": "SanskarGupta",
+      "ls.settings": "[{\"label\":\"Settle Bill on Print\",\"name\":\"settle_bill_on_print\",\"group\":\"Billing Settlement\",\"selected\":false,\"fieldType\":\"checkbox\",\"tabs\":[{\"tabLabel\":\"Table\",\"tabType\":\"table\",\"selected\":false},{\"tabLabel\":\"Take Out\",\"tabType\":\"takeout\",\"selected\":false},{\"tabLabel\":\"Delivery\",\"tabType\":\"delivery\",\"selected\":false},{\"tabLabel\":\"Banquet\",\"tabType\":\"banquet\",\"selected\":false}]},{\"label\":\"Scan Barcode To Print Bill\",\"name\":\"scan_barcode_to_print_bill\",\"selected\":false,\"group\":\"Billing General\"},{",
+      "ls.selectedFingerPrintMachine": "digitalPersona",
+      "ls.availableLanguages": "[{\"_id\":\"5e0f088946b0311d8b162ad7\",\"name\":\"Eng\",\"code\":\"en\",\"timestamp\":1772279480526},{\"_id\":\"5e0f204c46b0311d8b162add\",\"name\":\"ไทย\",\"code\":\"th\",\"timestamp\":1714033470196},{\"_id\":\"5e0f22cc46b0311d8b162ae5\",\"name\":\"Turkçe\",\"code\":\"tr\",\"timestamp\":1601379814952},{\"_id\":\"5e0f27c746b0311d8b162b33\",\"name\":\"Español\",\"code\":\"es\",\"timestamp\":1679576513190},{\"_id\":\"5e17494722cffc684fc5d319\",\"name\":\"Ger\",\"code\":\"ger\",\"timestamp\":1601379814975},{\"_id\":\"5f6d8f05e419f3312ec2500e\",\"name\":\"Español\",\"code\":\"es",
+      "ls._financeInfo": "{\"ptu_issue_date\":\"07/26/2025\",\"ptu\":\"LC31042\",\"min\":\"12345678\",\"sn\":\"123456789\"}",
+      "ls.predefinedDiscounts": "[]",
+      "ls.lastPingTimeStamp": "{\"timeStamp\":\"2026-03-12T08:45:45.444Z\"}",
+      "ls.tenantInfo": "{}",
+      "ls.charges": "[{\"name\":\"FOOD@10%\",\"type\":\"percentage\",\"isopenCharge\":false,\"value\":10,\"tabs\":[{\"_id\":\"631f09e66ac6542c082db093\",\"tabName\":\"Table\",\"tabType\":\"table\",\"taxes\":[{\"cascadingTaxes\":[],\"isNonRemovable\":false,\"isAggregator\":false,\"removeFromBilling\":false,\"isCharge\":false,\"isGSTOSC\":false,\"isGST\":true,\"_id\":\"67dbfdaff109117c01717250\",\"value\":5,\"baseTax\":\"67dbfc5f3c8b75781ba5c59f\",\"type\":\"percentage\",\"name\":\"GST@5%\"},{\"cascadingTaxes\":[],\"isNonRemovable\":false,\"removeFromBilling\":false,\"isCharge\":false",
+      "ls.currencysettings": "{\"currency\":\"KWD\",\"text\":\"KD \",\"decimal\":3}",
+      "ls.instanceAuthCode": "wbvjnx",
+      "ls.token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2MzIwMmQ2MjQ3MTQyMjhhNzZlYTVkOWMiLCJpYXQiOjE3NzMzMDUzMTkyNzAsImV4cCI6MTc3MzQ3ODExOTI3MH0.mEOREdN3uD9THghMlHVlshxJf9UnCvw40AjwqxuOyiw",
+      "ls.countryCode": "{\"code\":\"IN\",\"dial_code\":\"+91\",\"name\":\"India\"}",
+      "ls.ItemCountSyncTime": "2026-03-12",
+      "ls.sbrand_id": "631f097945379e4e735f1500",
+      "ls.currentUser": "{\"_id\":\"63202d624714228a76ea5d9c\",\"updated\":\"2026-03-07T23:55:25.288Z\",\"authId\":\"Ws0kGLTmo+X7gNCXIvuccA==\",\"provider\":\"local\",\"firstname\":\"Sanskar\",\"lastname\":\"Gupta\",\"username\":\"entpstock_vsg\",\"passcode\":\"555555\",\"enterpriseStockDetails\":{\"role\":\"deploymentEntpStockUser\",\"permissions\":[{\"name\":\"entpStock_publish\",\"label\":\"Publish\",\"forModule\":\"entpStock\",\"allPass\":false,\"forLevels\":[\"masterStock\",\"depStockConfig\"],\"operations\":{\"publish_masterStock\":{\"name\":\"publish_masterStock\",\"label\":\"Publis",
+      "ls.syncedSession": "null",
+      "ls.deploymentData": "{\"created\":\"2022-09-12T10:35:13.886Z\",\"expiry\":\"2023-09-14T10:35:14.619Z\"}",
+      "ls.masterStation": "[{\"_id\":\"69a544383db5401cb5eb895a\",\"stationName\":\"Master 1\",\"disableCategories\":[],\"stationPrinter\":\"PDF24\"},{\"_id\":\"69a544404d9c561d96d430a8\",\"stationName\":\"Master 2\",\"disableCategories\":[],\"stationPrinter\":\"PDF24\"},{\"_id\":\"69a544687448fd2658b93708\",\"stationName\":\"Master 3\",\"disableCategories\":[],\"stationPrinter\":\"PDF24\"},{\"_id\":\"69a544796f4dad2759a52f00\",\"stationName\":\"Master 4\",\"disableCategories\":[],\"stationPrinter\":\"PDF24\"},{\"_id\":\"69a5447ea81e684c88cacae5\",\"stationName\":\"Master 5\",\"disable",
+      "ls.whatsNew": "2026-02-15T18:30:00.000Z",
+      "ls.isEnterprise": "true",
+      "ls.brand_id": "631f02ed6d74ec91688e0eef",
+      "ls.en": "{\"0\":\"0\",\"1\":\"1\",\"2\":\"2\",\"30\":\"30\",\"50\":\"50\",\"SuperCategoryName\":\"Super Category Name\",\"Contribution By Amount\":\"Contribution By Amount\",\"Cumulative Contribution By Amount\":\"Cumulative Contribution By Amount\",\"Contribution By Quantity\":\"Contribution By Quantity\",\"Cumulative Contribution By Quantity\":\"Cumulative Contribution By Quantity\",\"Cost Incurred\":\"Cost Incurred\",\"billNo\":\"Bill No.\",\"KOTNo\":\"KOT No.\",\"NoOfBills\":\"No. of Bills\",\"Budget\":\"Budget\",\"Actual\":\"Actual\",\"Variance\":\"Variance\",\"All S",
+      "ls.predefinedComments": "[{\"_id\":\"631f27f50d9d803b117f19ad\",\"name\":\"Please don't waste my money!!!\",\"deployment_id\":\"631f0b61419ea7ef766f2f17\",\"tenant_id\":\"59379c00cd3f5a4f41e9436e\",\"applicable\":[\"void\"],\"__v\":0},{\"_id\":\"631f27fecb00247868c84a9f\",\"name\":\"Yeah!!\",\"deployment_id\":\"631f0b61419ea7ef766f2f17\",\"tenant_id\":\"59379c00cd3f5a4f41e9436e\",\"applicable\":[\"discount\"],\"__v\":0},{\"_id\":\"631f2813cb00247868c84aaf\",\"name\":\"Please Reprint Again!!\",\"deployment_id\":\"631f0b61419ea7ef766f2f17\",\"tenant_id\":\"59379c00cd3f5a4f41e9436",
+      "ls.InstancePrinter": "[{\"id\":\"22096b60-d6db-830b-7c8d-5c9d2625cc73-23e00934-fe5b-29dc911f18ab\",\"name\":\"T1\",\"printer\":\"EPSON TM-T83III Receipt\"},{\"id\":\"2f4bcc8e-faff-962c-9c4c-d83aa2292426-a628746b-a376-79ae680a074f\",\"name\":\"T2\",\"printer\":\"OneNote (Desktop)\"},{\"id\":\"6aa5e372-73d4-ff85-6b80-2b84c7179ad2-9dea4b44-0dcc-b0fa2413f3c2\",\"name\":\"Ter3\",\"printer\":null},{\"id\":\"f9b92397-7236-94a3-7b3d-b59026cbee51-a2357620-1d89-1a01db83aef0\",\"name\":\"Ter4\",\"printer\":null},{\"id\":\"b50258e7-826e-398e-8f8c-9e4efe9ed39b-96afae4d-1017-4",
+      "ls.cardDeploymentInfo": "{}",
+      "ls.cluster_id": "631f0a069101ade5243045d5",
+      "ls.lastSyncedIDB": "2026-03-12T08:48:41.514Z",
+      "ls.multiCurrency": "[{\"currency\":{\"currency\":\"BMD\",\"text\":\"$\",\"uniDec\":\"36\",\"uniHex\":\"24\"},\"conversionRate\":67}]",
+      "ls.deploymentInfo": "{}",
+      "ls.cardSettings": "{}",
+      "ls.complimentary_head": "sanskar",
+      "ls.partners": "[{\"_id\":\"699c0430858154697e5d3cf0\",\"modules\":[],\"send_to_pos_curator\":false,\"auto_sync\":false,\"inactive\":false,\"params\":[],\"alias_keys\":[],\"outlet_status\":[],\"partner_name\":\"Data cap\",\"deployment_id\":\"631f0b61419ea7ef766f2f17\",\"tenant_id\":\"59379c00cd3f5a4f41e9436e\",\"cluster_id\":\"631f0a069101ade5243045d5\",\"sbrand_id\":\"631f097945379e4e735f1500\",\"brand_id\":\"631f02ed6d74ec91688e0eef\",\"created\":\"2026-02-23T07:39:28.210Z\",\"lastUpdated\":\"2026-02-23T07:39:37.802Z\",\"customer_key\":\"c1a459827edb0fe8f9f1215",
+      "ls.deploymentName": "Sanskar_Outlet",
+      "ls.activateIndexDB": "true",
+      "ls.cashTin": "{\"cashAmount\":3407}",
+      "ls.instanceId": "{\"id\":\"22096b60-d6db-830b-7c8d-5c9d2625cc73-23e00934-fe5b-29dc911f18ab\",\"name\":\"T1\",\"preFix\":\"TT\",\"expiry\":\"2025-04-25T18:30:00.000Z\",\"settings\":[{\"name\":\"quickcilver_terminal_id\",\"fieldType\":\"text\",\"group\":\"Qwikcilver Settings\",\"selected\":false,\"label\":\"Qwikcilver Terminal Id\",\"value\":\"\"},{\"name\":\"eatapp_terminal\",\"fieldType\":\"checkbox\",\"group\":\"Eat App Settings\",\"selected\":false,\"label\":\"Eat App Terminal\"},{\"name\":\"enable_passcode_msr_card\",\"fieldType\":\"checkbox\",\"group\":\"Passcode Settings\",\"s",
+      "ls.deployment_id": "631f0b61419ea7ef766f2f17",
+      "ls.userIdSyncTime": "2026-03-12",
+      "debug": "undefined"
+    },
+    "diffs": [
+      {
+        "key": "ls.customTips",
+        "status": "added",
+        "after": "{\"_id\":\"69b27d223f379b627a72ff45\",\"deployment_id\":\"631f0b61419ea7ef766f2f17\",\"customTips\":[{\"id\":0,\"key\":\"2\"},{\"id\":1,\"key\":\"3\",\"isGratuity\":true},{\"id\":2,\"key\":\"4\"}],\"settings\":[{\"name\":\"hideCustomTip\",\"label\":\"Hide Custom Tip Amount\",\"selected\":false},{\"name\":\"hideNoTip\",\"label\":\"Hide No Tip\",\"sel"
+      },
+      {
+        "key": "ls.tenant_id",
+        "status": "added",
+        "after": "59379c00cd3f5a4f41e9436e"
+      },
+      {
+        "key": "ls.preferredLanguages",
+        "status": "added",
+        "after": "{\"primary\":{\"name\":\"Arabic\",\"code\":\"ar\",\"dir\":\"rtl\"},\"default\":{\"code\":\"default\",\"name\":\"Default\"}}"
+      },
+      {
+        "key": "ls.operaSNo",
+        "status": "added",
+        "after": "0"
+      },
+      {
+        "key": "ls.isEnterpriseStock",
+        "status": "added",
+        "after": "true"
+      },
+      {
+        "key": "ls.InstanceStationPrinter",
+        "status": "added",
+        "after": "[{\"printer\":\"PDF24\",\"station_id\":\"66a0a9b732080df261f31197\",\"name\":\"T1\",\"id\":\"22096b60-d6db-830b-7c8d-5c9d2625cc73-23e00934-fe5b-29dc911f18ab\"},{\"printer\":\"PDF24\",\"station_id\":\"66a0a9b732080df261f31197\",\"name\":\"T2\",\"id\":\"2f4bcc8e-faff-962c-9c4c-d83aa2292426-a628746b-a376-79ae680a074f\"},{\"printer\":\"P"
+      },
+      {
+        "key": "ls.syncedMealSession",
+        "status": "added",
+        "after": "null"
+      },
+      {
+        "key": "ls.defineBarcode",
+        "status": "added",
+        "after": "{}"
+      },
+      {
+        "key": "ls.onlineOrderInstance",
+        "status": "added",
+        "after": "T1"
+      },
+      {
+        "key": "ls.locations",
+        "status": "added",
+        "after": "[{\"_id\":\"6605367a7c061e0a50d6859e\",\"tenant_id\":\"59379c00cd3f5a4f41e9436e\",\"name\":\"Noida\",\"zip\":\"110045\",\"isDeleted\":false,\"updated\":\"2024-03-28T09:20:58.963Z\",\"created\":\"2024-03-28T09:20:58.963Z\",\"region\":{\"code\":\"in_up\",\"type\":\"state\",\"name\":\"Uttar Pradesh\"},\"city\":{\"_id\":\"602758a2c13aa0146aa90479\""
+      },
+      {
+        "key": "ls.smssettings",
+        "status": "added",
+        "after": "[]"
+      },
+      {
+        "key": "ls.displayUserName",
+        "status": "added",
+        "after": "SanskarGupta"
+      },
+      {
+        "key": "ls.settings",
+        "status": "added",
+        "after": "[{\"label\":\"Settle Bill on Print\",\"name\":\"settle_bill_on_print\",\"group\":\"Billing Settlement\",\"selected\":false,\"fieldType\":\"checkbox\",\"tabs\":[{\"tabLabel\":\"Table\",\"tabType\":\"table\",\"selected\":false},{\"tabLabel\":\"Take Out\",\"tabType\":\"takeout\",\"selected\":false},{\"tabLabel\":\"Delivery\",\"tabType\":\"delivery\""
+      },
+      {
+        "key": "ls.selectedFingerPrintMachine",
+        "status": "added",
+        "after": "digitalPersona"
+      },
+      {
+        "key": "ls._financeInfo",
+        "status": "added",
+        "after": "{\"ptu_issue_date\":\"07/26/2025\",\"ptu\":\"LC31042\",\"min\":\"12345678\",\"sn\":\"123456789\"}"
+      },
+      {
+        "key": "ls.predefinedDiscounts",
+        "status": "added",
+        "after": "[]"
+      },
+      {
+        "key": "ls.lastPingTimeStamp",
+        "status": "added",
+        "after": "{\"timeStamp\":\"2026-03-12T08:45:45.444Z\"}"
+      },
+      {
+        "key": "ls.tenantInfo",
+        "status": "added",
+        "after": "{}"
+      },
+      {
+        "key": "ls.charges",
+        "status": "added",
+        "after": "[{\"name\":\"FOOD@10%\",\"type\":\"percentage\",\"isopenCharge\":false,\"value\":10,\"tabs\":[{\"_id\":\"631f09e66ac6542c082db093\",\"tabName\":\"Table\",\"tabType\":\"table\",\"taxes\":[{\"cascadingTaxes\":[],\"isNonRemovable\":false,\"isAggregator\":false,\"removeFromBilling\":false,\"isCharge\":false,\"isGSTOSC\":false,\"isGST\":true,\"_i"
+      },
+      {
+        "key": "ls.currencysettings",
+        "status": "added",
+        "after": "{\"currency\":\"KWD\",\"text\":\"KD \",\"decimal\":3}"
+      },
+      {
+        "key": "ls.instanceAuthCode",
+        "status": "added",
+        "after": "wbvjnx"
+      },
+      {
+        "key": "ls.token",
+        "status": "added",
+        "after": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2MzIwMmQ2MjQ3MTQyMjhhNzZlYTVkOWMiLCJpYXQiOjE3NzMzMDUzMTkyNzAsImV4cCI6MTc3MzQ3ODExOTI3MH0.mEOREdN3uD9THghMlHVlshxJf9UnCvw40AjwqxuOyiw"
+      },
+      {
+        "key": "ls.countryCode",
+        "status": "added",
+        "after": "{\"code\":\"IN\",\"dial_code\":\"+91\",\"name\":\"India\"}"
+      },
+      {
+        "key": "ls.ItemCountSyncTime",
+        "status": "added",
+        "after": "2026-03-12"
+      },
+      {
+        "key": "ls.sbrand_id",
+        "status": "added",
+        "after": "631f097945379e4e735f1500"
+      },
+      {
+        "key": "ls.currentUser",
+        "status": "added",
+        "after": "{\"_id\":\"63202d624714228a76ea5d9c\",\"updated\":\"2026-03-07T23:55:25.288Z\",\"authId\":\"Ws0kGLTmo+X7gNCXIvuccA==\",\"provider\":\"local\",\"firstname\":\"Sanskar\",\"lastname\":\"Gupta\",\"username\":\"entpstock_vsg\",\"passcode\":\"555555\",\"enterpriseStockDetails\":{\"role\":\"deploymentEntpStockUser\",\"permissions\":[{\"name\":\"ent"
+      },
+      {
+        "key": "ls.syncedSession",
+        "status": "added",
+        "after": "null"
+      },
+      {
+        "key": "ls.deploymentData",
+        "status": "added",
+        "after": "{\"created\":\"2022-09-12T10:35:13.886Z\",\"expiry\":\"2023-09-14T10:35:14.619Z\"}"
+      },
+      {
+        "key": "ls.masterStation",
+        "status": "added",
+        "after": "[{\"_id\":\"69a544383db5401cb5eb895a\",\"stationName\":\"Master 1\",\"disableCategories\":[],\"stationPrinter\":\"PDF24\"},{\"_id\":\"69a544404d9c561d96d430a8\",\"stationName\":\"Master 2\",\"disableCategories\":[],\"stationPrinter\":\"PDF24\"},{\"_id\":\"69a544687448fd2658b93708\",\"stationName\":\"Master 3\",\"disableCategories\":[],\""
+      },
+      {
+        "key": "ls.isEnterprise",
+        "status": "added",
+        "after": "true"
+      },
+      {
+        "key": "ls.brand_id",
+        "status": "added",
+        "after": "631f02ed6d74ec91688e0eef"
+      },
+      {
+        "key": "ls.en",
+        "status": "added",
+        "after": "{\"0\":\"0\",\"1\":\"1\",\"2\":\"2\",\"30\":\"30\",\"50\":\"50\",\"SuperCategoryName\":\"Super Category Name\",\"Contribution By Amount\":\"Contribution By Amount\",\"Cumulative Contribution By Amount\":\"Cumulative Contribution By Amount\",\"Contribution By Quantity\":\"Contribution By Quantity\",\"Cumulative Contribution By Quantity\""
+      },
+      {
+        "key": "ls.predefinedComments",
+        "status": "added",
+        "after": "[{\"_id\":\"631f27f50d9d803b117f19ad\",\"name\":\"Please don't waste my money!!!\",\"deployment_id\":\"631f0b61419ea7ef766f2f17\",\"tenant_id\":\"59379c00cd3f5a4f41e9436e\",\"applicable\":[\"void\"],\"__v\":0},{\"_id\":\"631f27fecb00247868c84a9f\",\"name\":\"Yeah!!\",\"deployment_id\":\"631f0b61419ea7ef766f2f17\",\"tenant_id\":\"59379c"
+      },
+      {
+        "key": "ls.InstancePrinter",
+        "status": "added",
+        "after": "[{\"id\":\"22096b60-d6db-830b-7c8d-5c9d2625cc73-23e00934-fe5b-29dc911f18ab\",\"name\":\"T1\",\"printer\":\"EPSON TM-T83III Receipt\"},{\"id\":\"2f4bcc8e-faff-962c-9c4c-d83aa2292426-a628746b-a376-79ae680a074f\",\"name\":\"T2\",\"printer\":\"OneNote (Desktop)\"},{\"id\":\"6aa5e372-73d4-ff85-6b80-2b84c7179ad2-9dea4b44-0dcc-b0fa2"
+      },
+      {
+        "key": "ls.cardDeploymentInfo",
+        "status": "added",
+        "after": "{}"
+      },
+      {
+        "key": "ls.cluster_id",
+        "status": "added",
+        "after": "631f0a069101ade5243045d5"
+      },
+      {
+        "key": "ls.lastSyncedIDB",
+        "status": "added",
+        "after": "2026-03-12T08:48:41.514Z"
+      },
+      {
+        "key": "ls.multiCurrency",
+        "status": "added",
+        "after": "[{\"currency\":{\"currency\":\"BMD\",\"text\":\"$\",\"uniDec\":\"36\",\"uniHex\":\"24\"},\"conversionRate\":67}]"
+      },
+      {
+        "key": "ls.deploymentInfo",
+        "status": "added",
+        "after": "{}"
+      },
+      {
+        "key": "ls.cardSettings",
+        "status": "added",
+        "after": "{}"
+      },
+      {
+        "key": "ls.complimentary_head",
+        "status": "added",
+        "after": "sanskar"
+      },
+      {
+        "key": "ls.partners",
+        "status": "added",
+        "after": "[{\"_id\":\"699c0430858154697e5d3cf0\",\"modules\":[],\"send_to_pos_curator\":false,\"auto_sync\":false,\"inactive\":false,\"params\":[],\"alias_keys\":[],\"outlet_status\":[],\"partner_name\":\"Data cap\",\"deployment_id\":\"631f0b61419ea7ef766f2f17\",\"tenant_id\":\"59379c00cd3f5a4f41e9436e\",\"cluster_id\":\"631f0a069101ade52430"
+      },
+      {
+        "key": "ls.deploymentName",
+        "status": "added",
+        "after": "Sanskar_Outlet"
+      },
+      {
+        "key": "ls.activateIndexDB",
+        "status": "added",
+        "after": "true"
+      },
+      {
+        "key": "ls.cashTin",
+        "status": "added",
+        "after": "{\"cashAmount\":3407}"
+      },
+      {
+        "key": "ls.instanceId",
+        "status": "added",
+        "after": "{\"id\":\"22096b60-d6db-830b-7c8d-5c9d2625cc73-23e00934-fe5b-29dc911f18ab\",\"name\":\"T1\",\"preFix\":\"TT\",\"expiry\":\"2025-04-25T18:30:00.000Z\",\"settings\":[{\"name\":\"quickcilver_terminal_id\",\"fieldType\":\"text\",\"group\":\"Qwikcilver Settings\",\"selected\":false,\"label\":\"Qwikcilver Terminal Id\",\"value\":\"\"},{\"name\":\""
+      },
+      {
+        "key": "ls.deployment_id",
+        "status": "added",
+        "after": "631f0b61419ea7ef766f2f17"
+      },
+      {
+        "key": "ls.userIdSyncTime",
+        "status": "added",
+        "after": "2026-03-12"
+      },
+      {
+        "key": "ls.selectedLanguage",
+        "status": "changed",
+        "before": "{\"_id\":\"5f6d9034ce627e7111159001\",\"name\":\"Eng\",\"code\":\"en\",\"timestamp\":1753789840151}",
+        "after": "{\"_id\":\"5e0f088946b0311d8b162ad7\",\"name\":\"Eng\",\"code\":\"en\",\"timestamp\":1772279480526}"
+      },
+      {
+        "key": "test-application-browser-tab",
+        "status": "changed",
+        "before": "{\"guid\":\"28c1f721-20c8-4cbb-a25f-ebefa7fc021b\",\"timestamp\":1773304676015}",
+        "after": "{\"guid\":\"e30d788b-1912-4e46-b3fe-010ec6d524bd\",\"timestamp\":1773305325471}"
+      }
+    ]
+  },
+  "indexedDB": {
+    "databaseName": "Posist-Data",
+    "version": 10,
+    "objectStores": [
+      {
+        "name": "AdvanceBookings",
+        "keyPath": "AdvanceBillId",
+        "recordCount": 0,
+        "sampleRecords": []
+      },
+      {
+        "name": "BillItemStock",
+        "keyPath": "itemId",
+        "recordCount": 0,
+        "sampleRecords": []
+      },
+      {
+        "name": "ItemStock",
+        "keyPath": "_id",
+        "recordCount": 25,
+        "sampleRecords": [
+          {
+            "_id": "632b039d53b0b17b3efd03dc",
+            "item_id": "631f22f553b0b17b3e301cfa",
+            "status": 0
+          },
+          {
+            "_id": "632b03a153b0b17b3efd04bf",
+            "item_id": "631f22f553b0b17b3e301cf9",
+            "status": 0
+          },
+          {
+            "_id": "632b03a553b0b17b3efd05b1",
+            "item_id": "631f22f553b0b17b3e301d04",
+            "status": 0
+          }
+        ]
+      },
+      {
+        "name": "MealSessions",
+        "keyPath": "_id",
+        "recordCount": 0,
+        "sampleRecords": []
+      },
+      {
+        "name": "OnlineBills",
+        "keyPath": "OnlineBillId",
+        "recordCount": 0,
+        "sampleRecords": []
+      },
+      {
+        "name": "PettyCash",
+        "keyPath": "id",
+        "recordCount": 1,
+        "sampleRecords": [
+          {
+            "openDate": "2026-03-12 14:08:53",
+            "deployment_id": "631f0b61419ea7ef766f2f17",
+            "tenant_id": "59379c00cd3f5a4f41e9436e",
+            "openPettyCash": "{\"totalCash\":0,\"instance\":{\"name\":\"T1\"}}",
+            "openUsername": "entpstock_vsg",
+            "isSynced": "false",
+            "data": "{\"openDate\":\"2026-03-12T08:38:53.598Z\",\"deployment_id\":\"631f0b61419ea7ef766f2f17\",\"tenant_id\":\"59379c00cd3f5a4f41e9436e\",\"openPettyCash\":{\"totalCash\":0,\"instance\":{\"name\":\"T1\"}},\"openUsername\":\"entpst…",
+            "closeDate": "null",
+            "id": 1
+          }
+        ]
+      },
+      {
+        "name": "PricingSessions",
+        "keyPath": "_id",
+        "recordCount": 0,
+        "sampleRecords": []
+      },
+      {
+        "name": "PrintLogs",
+        "keyPath": "_id",
+        "recordCount": 25,
+        "sampleRecords": [
+          {
+            "_id": "038e96c1-1223-2e08-291d-c480bc4b8f90-4375a732-2a37-ee3af3a1ab40",
+            "created": "2026-03-12 14:11:39",
+            "instance": "T1",
+            "type": "MASTER KOT",
+            "deployment_id": "631f0b61419ea7ef766f2f17",
+            "dataSend": {
+              "data": "\r\n\r\n\r\n\r\nStation:PDF24\r\n<<<<<< MASTER KOT >>>>>>\r\n------------------------------\r\n<b>Type:Table\r\n<b>T No:3\r\n------------------------------\r\n<b>Bill Number:AKSHTT-1\r\nWaiter:  \r\nDate:2026-03-12 14:11:39\r…",
+              "printers": "PDF24",
+              "copies": 1,
+              "fontSize": 10,
+              "fontStyle": "Bold",
+              "traceId": "038e96c1-1223-2e08-291d-c480bc4b8f90-4375a732-2a37-ee3af3a1ab40"
+            },
+            "dataRecieved": "Utility Not Running"
+          },
+          {
+            "_id": "0439f8ac-0741-6439-62df-b7cc0134861b-fa829f22-6236-182cb3cb3183",
+            "created": "2026-03-12 14:11:54",
+            "instance": "T1",
+            "type": "MASTER KOT",
+            "deployment_id": "631f0b61419ea7ef766f2f17",
+            "dataSend": {
+              "data": "\r\n\r\n\r\n\r\nStation:PDF24\r\n<<<<<< MASTER KOT >>>>>>\r\n------------------------------\r\n<b>Type:Table\r\n<b>T No:3\r\n------------------------------\r\n<b>Bill Number:AKSHTT-1\r\nWaiter:  \r\nDate:2026-03-12 14:11:51\r…",
+              "printers": "PDF24",
+              "copies": 1,
+              "fontSize": 10,
+              "fontStyle": "Bold",
+              "traceId": "0439f8ac-0741-6439-62df-b7cc0134861b-fa829f22-6236-182cb3cb3183"
+            },
+            "dataRecieved": "Utility Not Running"
+          },
+          {
+            "_id": "0573cf32-053a-039a-a85f-56d86e01bc70-ccaadb7d-feca-a49d416c48f6",
+            "created": "2026-03-12 14:11:53",
+            "instance": "T1",
+            "type": "MASTER KOT",
+            "deployment_id": "631f0b61419ea7ef766f2f17",
+            "dataSend": {
+              "data": "\r\n\r\n\r\n\r\nStation:PDF24\r\n<<<<<< MASTER KOT >>>>>>\r\n------------------------------\r\n<b>Type:Table\r\n<b>T No:3\r\n------------------------------\r\n<b>Bill Number:AKSHTT-1\r\nWaiter:  \r\nDate:2026-03-12 14:11:51\r…",
+              "printers": "PDF24",
+              "copies": 1,
+              "fontSize": 10,
+              "fontStyle": "Bold",
+              "traceId": "0573cf32-053a-039a-a85f-56d86e01bc70-ccaadb7d-feca-a49d416c48f6"
+            },
+            "dataRecieved": "Utility Not Running"
+          }
+        ]
+      },
+      {
+        "name": "Shifts",
+        "keyPath": "id",
+        "recordCount": 0,
+        "sampleRecords": []
+      },
+      {
+        "name": "bills",
+        "keyPath": "billId",
+        "recordCount": 1,
+        "sampleRecords": [
+          {
+            "serialNumber": 211,
+            "daySerialNumber": 1,
+            "billNumber": 1,
+            "splitNumber": 0,
+            "kotNumber": 2,
+            "billId": "38510806-4555-5caa-ccec-8c37aed9f6e5-225dd48d-4cc2-18fecd85aa10-211",
+            "created": "2026-03-06 14:08:47",
+            "billData": "",
+            "isVoid": false,
+            "isPrinted": true,
+            "isSettled": true,
+            "tab": "Table",
+            "isSynced": true,
+            "syncedOn": "",
+            "closeTime": "2026-03-06T08:45:13.486Z",
+            "deployment_id": "631f0b61419ea7ef766f2f17",
+            "tenant_id": "59379c00cd3f5a4f41e9436e",
+            "tabId": "631f09e66ac6542c082db093",
+            "totalBill": 0,
+            "totalTax": 0,
+            "customer": "",
+            "customer_address": "",
+            "delivery_time": "2026-03-12T08:38:36.278Z"
+          }
+        ]
+      },
+      {
+        "name": "customers",
+        "keyPath": "customerId",
+        "recordCount": 0,
+        "sampleRecords": []
+      },
+      {
+        "name": "employees",
+        "keyPath": "_id",
+        "recordCount": 0,
+        "sampleRecords": []
+      },
+      {
+        "name": "items",
+        "keyPath": "_id",
+        "recordCount": 54,
+        "sampleRecords": [
+          {
+            "_id": "631f0a0ab33a462608967a86",
+            "mapOnlineEmailOrder": null,
+            "universalItem": null,
+            "_extras": null,
+            "shelfLife": null,
+            "barCodeId": null,
+            "serves": null,
+            "shortName": "pbm",
+            "configuration": null,
+            "baseItem": "631f04e69079ea3511cbb1e3",
+            "number": "1",
+            "description": "Paneer Cottages with rich in saffron",
+            "rate": 450,
+            "category": {
+              "section": {
+                "name": "Meals",
+                "_id": "631f0691ac1dd2be5a5a93ff"
+              },
+              "isSemiProcessed": false,
+              "isAddons": false,
+              "isCombos": false,
+              "notInWeb": false,
+              "notInBilling": false,
+              "isliquor": false,
+              "addOnAsNormalItem": true,
+              "isEssentialItems": false,
+              "_id": "631f044b6ac6542c082dad7f",
+              "categoryName": "Paneer Delights",
+              "superCategory": {
+                "superCategoryName": "Main Course Veg",
+                "_id": "631f037eb33a462608967757",
+                "color": {
+                  "colorGrad": "00223E",
+                  "colorCode": "FFA17F",
+                  "colorName": "Light Salmon"
+                },
+                "_extras": {
+                  "aliasName": "h"
+                },
+                "displayPriority": null
+              },
+              "alias": [
+                {
+                  "name": "Arabic",
+                  "code": "ar",
+                  "dir": "rtl",
+                  "value": "تَشْكِيلٌ"
+                }
+              ],
+              "categoryStation": {
+                "_id": "69a544af1e471a1db2dceccc",
+                "isMaster": false,
+                "printDeactivated": true,
+                "stationName": "Dummy printer",
+                "stationPrinter": "OneNote (Desktop)"
+              }
+            },
+            "name": "Chicken Butter Masalak",
+            "item": "631f097945379e4e735f1501",
+            "cluster_id": "631f0a069101ade5243045d5",
+            "sbrand_id": "631f097945379e4e735f1500",
+            "brand_id": "631f02ed6d74ec91688e0eef",
+            "tenant_id": "59379c00cd3f5a4f41e9436e",
+            "pizzaConfig": false,
+            "isSample": {
+              "isOptionalSample": false,
+              "isMandatorySample": false
+            },
+            "notInSweetShop": false,
+            "variants": [],
+            "hasVariant": false,
+            "package": false,
+            "barCodeGroup": [],
+            "sessions": [],
+            "notInFeedback": false,
+            "isRetail": false,
+            "associations": [],
+            "nutritions": [],
+            "updated": "2025-10-14T13:37:13.138Z",
+            "created": "2022-09-12T10:07:34.164Z",
+            "isNonVeg": false,
+            "tabs": [
+              {
+                "tabName": "Table",
+                "tabType": "table",
+                "_id": "631f09e66ac6542c082db093",
+                "taxes": [
+                  {
+                    "name": "LOCAL TAX",
+                    "type": "percentage",
+                    "baseTax": "67dbfc705e76f27805a40a34",
+                    "value": 10,
+                    "_id": "67dbfdcd818fef7c17ca0f77",
+                    "tabs": [
+                      {
+                        "_id": "631f09e66ac6542c082db093",
+                        "tabName": "Table",
+                        "tabType": "table"
+                      },
+                      {
+                        "_id": "631f1346404b8ed64d5d3cc4",
+                        "tabName": "Take Away",
+                        "tabType": "take_out"
+                      },
+                      {
+                        "_id": "631f1370419ea7ef766f325e",
+                        "tabName": "Delivery",
+                        "tabType": "delivery"
+                      },
+                      {
+                        "_id": "6788ce01439aeb131bd250d7",
+                        "tabName": "Online order",
+                        "tabType": "delivery"
+                      }
+                    ],
+                    "isGST": false,
+                    "isGSTOSC": false,
+                    "isNonRemovable": false,
+                    "taxCode": null,
+                    "isCharge": false,
+                    "isAggregator": false,
+                    "details": null,
+                    "removeFromBilling": false,
+                    "cascadingTaxes": []
+                  },
+                  {
+                    "name": "VAT",
+                    "type": "percentage",
+                    "baseTax": "6853d759ff9031672cf4e447",
+                    "value": 5,
+                    "_id": "6853d7a0a6120b0570bdbad5",
+                    "tabs": [
+                      {
+                        "_id": "631f09e66ac6542c082db093",
+                        "tabName": "Table",
+                        "tabType": "table"
+                      },
+                      {
+                        "_id": "631f1346404b8ed64d5d3cc4",
+                        "tabName": "Take Away",
+                        "tabType": "take_out"
+                      },
+                      {
+                        "_id": "631f1370419ea7ef766f325e",
+                        "tabName": "Delivery",
+                        "tabType": "delivery"
+                      },
+                      {
+                        "_id": "668b82a65753dd415c079f30",
+                        "tabName": "CLUB",
+                        "tabType": "table"
+                      },
+                      {
+                        "_id": "6788ce01439aeb131bd250d7",
+                        "tabName": "Online order",
+                        "tabType": "delivery"
+                      }
+                    ],
+                    "isGST": false,
+                    "isGSTOSC": false,
+                    "isNonRemovable": false,
+                    "taxCode": null,
+                    "isCharge": false,
+                    "isAggregator": false,
+                    "details": null,
+                    "removeFromBilling": false,
+                    "cascadingTaxes": []
+                  }
+                ],
+                "item": {
+                  "_id": "631f097945379e4e735f1501",
+                  "name": "Chicken Butter Masalak",
+                  "number": "1",
+                  "rate": 40,
+                  "category": {
+                    "categoryName": "Paneer Delights"
+                  },
+                  "naorder": false,
+                  "altGST": false,
+                  "status": "active"
+                }
+              },
+              {
+                "tabName": "IN_123",
+                "tabType": "table",
+                "_id": "631f13329101ade5243049ee",
+                "taxes": [],
+                "item": {
+                  "_id": "631f097945379e4e735f1501",
+                  "name": "Chicken Butter Masalak",
+                  "number": "1",
+                  "rate": 4088,
+                  "category": {
+                    "categoryName": "Paneer Delights"
+                  },
+                  "naorder": false,
+                  "altGST": false,
+                  "status": "active"
+                }
+              },
+              {
+                "tabName": "Take Away",
+                "tabType": "take_out",
+                "_id": "631f1346404b8ed64d5d3cc4",
+                "taxes": [
+                  {
+                    "name": "LOCAL TAX",
+                    "type": "percentage",
+                    "baseTax": "67dbfc705e76f27805a40a34",
+                    "value": 10,
+                    "_id": "67dbfdcd818fef7c17ca0f77",
+                    "tabs": [
+                      {
+                        "_id": "631f09e66ac6542c082db093",
+                        "tabName": "Table",
+                        "tabType": "table"
+                      },
+                      {
+                        "_id": "631f1346404b8ed64d5d3cc4",
+                        "tabName": "Take Away",
+                        "tabType": "take_out"
+                      },
+                      {
+                        "_id": "631f1370419ea7ef766f325e",
+                        "tabName": "Delivery",
+                        "tabType": "delivery"
+                      },
+                      {
+                        "_id": "6788ce01439aeb131bd250d7",
+                        "tabName": "Online order",
+                        "tabType": "delivery"
+                      }
+                    ],
+                    "isGST": false,
+                    "isGSTOSC": false,
+                    "isNonRemovable": false,
+                    "taxCode": null,
+                    "isCharge": false,
+                    "isAggregator": false,
+                    "details": null,
+                    "removeFromBilling": false,
+                    "cascadingTaxes": []
+                  },
+                  {
+                    "name": "VAT",
+                    "type": "percentage",
+                    "baseTax": "6853d759ff9031672cf4e447",
+                    "value": 5,
+                    "_id": "6853d7a0a6120b0570bdbad5",
+                    "tabs": [
+                      {
+                        "_id": "631f09e66ac6542c082db093",
+                        "tabName": "Table",
+                        "tabType": "table"
+                      },
+                      {
+                        "_id": "631f1346404b8ed64d5d3cc4",
+                        "tabName": "Take Away",
+                        "tabType": "take_out"
+                      },
+                      {
+                        "_id": "631f1370419ea7ef766f325e",
+                        "tabName": "Delivery",
+                        "tabType": "delivery"
+                      },
+                      {
+                        "_id": "668b82a65753dd415c079f30",
+                        "tabName": "CLUB",
+                        "tabType": "table"
+                      },
+                      {
+                        "_id": "6788ce01439aeb131bd250d7",
+                        "tabName": "Online order",
+                        "tabType": "delivery"
+                      }
+                    ],
+                    "isGST": false,
+                    "isGSTOSC": false,
+                    "isNonRemovable": false,
+                    "taxCode": null,
+                    "isCharge": false,
+                    "isAggregator": false,
+                    "details": null,
+                    "removeFromBilling": false,
+                    "cascadingTaxes": []
+                  }
+                ],
+                "item": {
+                  "_id": "631f097945379e4e735f1501",
+                  "name": "Chicken Butter Masalak",
+                  "number": "1",
+                  "rate": 40,
+                  "category": {
+                    "categoryName": "Paneer Delights"
+                  },
+                  "naorder": false,
+                  "altGST": false,
+                  "status": "active"
+                }
+              },
+              {
+                "tabName": "Delivery",
+                "tabType": "delivery",
+                "_id": "631f1370419ea7ef766f325e",
+                "taxes": [
+                  {
+                    "name": "LOCAL TAX",
+                    "type": "percentage",
+                    "baseTax": "67dbfc705e76f27805a40a34",
+                    "value": 10,
+                    "_id": "67dbfdcd818fef7c17ca0f77",
+                    "tabs": [
+                      {
+                        "_id": "631f09e66ac6542c082db093",
+                        "tabName": "Table",
+                        "tabType": "table"
+                      },
+                      {
+                        "_id": "631f1346404b8ed64d5d3cc4",
+                        "tabName": "Take Away",
+                        "tabType": "take_out"
+                      },
+                      {
+                        "_id": "631f1370419ea7ef766f325e",
+                        "tabName": "Delivery",
+                        "tabType": "delivery"
+                      },
+                      {
+                        "_id": "6788ce01439aeb131bd250d7",
+                        "tabName": "Online order",
+                        "tabType": "delivery"
+                      }
+                    ],
+                    "isGST": false,
+                    "isGSTOSC": false,
+                    "isNonRemovable": false,
+                    "taxCode": null,
+                    "isCharge": false,
+                    "isAggregator": false,
+                    "details": null,
+                    "removeFromBilling": false,
+                    "cascadingTaxes": []
+                  },
+                  {
+                    "name": "VAT",
+                    "type": "percentage",
+                    "baseTax": "6853d759ff9031672cf4e447",
+                    "value": 5,
+                    "_id": "6853d7a0a6120b0570bdbad5",
+                    "tabs": [
+                      {
+                        "_id": "631f09e66ac6542c082db093",
+                        "tabName": "Table",
+                        "tabType": "table"
+                      },
+                      {
+                        "_id": "631f1346404b8ed64d5d3cc4",
+                        "tabName": "Take Away",
+                        "tabType": "take_out"
+                      },
+                      {
+                        "_id": "631f1370419ea7ef766f325e",
+                        "tabName": "Delivery",
+                        "tabType": "delivery"
+                      },
+                      {
+                        "_id": "668b82a65753dd415c079f30",
+                        "tabName": "CLUB",
+                        "tabType": "table"
+                      },
+                      {
+                        "_id": "6788ce01439aeb131bd250d7",
+                        "tabName": "Online order",
+                        "tabType": "delivery"
+                      }
+                    ],
+                    "isGST": false,
+                    "isGSTOSC": false,
+                    "isNonRemovable": false,
+                    "taxCode": null,
+                    "isCharge": false,
+                    "isAggregator": false,
+                    "details": null,
+                    "removeFromBilling": false,
+                    "cascadingTaxes": []
+                  }
+                ],
+                "item": {
+                  "_id": "631f097945379e4e735f1501",
+                  "name": "Chicken Butter Masalak",
+                  "number": "1",
+                  "rate": 40,
+                  "category": {
+                    "categoryName": "Paneer Delights"
+                  },
+                  "naorder": false,
+                  "altGST": false,
+                  "status": "active"
+                }
+              },
+              {
+                "tabName": "CLUB",
+                "tabType": "table",
+                "_id": "668b82a65753dd415c079f30",
+                "taxes": [],
+                "item": {
+                  "_id": "631f097945379e4e735f1501",
+                  "name": "Chicken Butter Masalak",
+                  "number": "1",
+                  "rate": 40,
+                  "category": {
+                    "categoryName": "Paneer Delights"
+                  },
+                  "naorder": false,
+                  "altGST": false,
+                  "status": "active"
+                }
+              },
+              {
+                "tabName": "DRIVE THRU",
+                "tabType": "take_out",
+                "_id": "6788ce3d270a291331eb522b",
+                "taxes": [],
+                "item": {
+                  "_id": "631f097945379e4e735f1501",
+                  "name": "Chicken Butter Masalak",
+                  "number": "1",
+                  "rate": 40,
+                  "category": {
+                    "categoryName": "Paneer Delights"
+                  },
+                  "naorder": false,
+                  "altGST": false,
+                  "status": "active"
+                }
+              },
+              {
+                "tabName": "Delivery_1",
+                "tabType": "delivery",
+                "_id": "6788ce26c5bd5b1a1f288d3f",
+                "taxes": [],
+                "item": {
+                  "_id": "631f097945379e4e735f1501",
+                  "name": "Chicken Butter Masalak",
+                  "number": "1",
+                  "rate": 40,
+                  "category": {
+                    "categoryName": "Paneer Delights"
+                  },
+                  "naorder": false,
+                  "altGST": false,
+                  "status": "active"
+                }
+              },
+              {
+                "tabName": "Online order",
+                "tabType": "delivery",
+                "_id": "6788ce01439aeb131bd250d7",
+                "taxes": [
+                  {
+                    "name": "LOCAL TAX",
+                    "type": "percentage",
+                    "baseTax": "67dbfc705e76f27805a40a34",
+                    "value": 10,
+                    "_id": "67dbfdcd818fef7c17ca0f77",
+                    "tabs": [
+                      {
+                        "_id": "631f09e66ac6542c082db093",
+                        "tabName": "Table",
+                        "tabType": "table"
+                      },
+                      {
+                        "_id": "631f1346404b8ed64d5d3cc4",
+                        "tabName": "Take Away",
+                        "tabType": "take_out"
+                      },
+                      {
+                        "_id": "631f1370419ea7ef766f325e",
+                        "tabName": "Delivery",
+                        "tabType": "delivery"
+                      },
+                      {
+                        "_id": "6788ce01439aeb131bd250d7",
+                        "tabName": "Online order",
+                        "tabType": "delivery"
+                      }
+                    ],
+                    "isGST": false,
+                    "isGSTOSC": false,
+                    "isNonRemovable": false,
+                    "taxCode": null,
+                    "isCharge": false,
+                    "isAggregator": false,
+                    "details": null,
+                    "removeFromBilling": false,
+                    "cascadingTaxes": []
+                  },
+                  {
+                    "name": "VAT",
+                    "type": "percentage",
+                    "baseTax": "6853d759ff9031672cf4e447",
+                    "value": 5,
+                    "_id": "6853d7a0a6120b0570bdbad5",
+                    "tabs": [
+                      {
+                        "_id": "631f09e66ac6542c082db093",
+                        "tabName": "Table",
+                        "tabType": "table"
+                      },
+                      {
+                        "_id": "631f1346404b8ed64d5d3cc4",
+                        "tabName": "Take Away",
+                        "tabType": "take_out"
+                      },
+                      {
+                        "_id": "631f1370419ea7ef766f325e",
+                        "tabName": "Delivery",
+                        "tabType": "delivery"
+                      },
+                      {
+                        "_id": "668b82a65753dd415c079f30",
+                        "tabName": "CLUB",
+                        "tabType": "table"
+                      },
+                      {
+                        "_id": "6788ce01439aeb131bd250d7",
+                        "tabName": "Online order",
+                        "tabType": "delivery"
+                      }
+                    ],
+                    "isGST": false,
+                    "isGSTOSC": false,
+                    "isNonRemovable": false,
+                    "taxCode": null,
+                    "isCharge": false,
+                    "isAggregator": false,
+                    "details": null,
+                    "removeFromBilling": false,
+                    "cascadingTaxes": []
+                  }
+                ],
+                "item": {
+                  "_id": "631f097945379e4e735f1501",
+                  "name": "Chicken Butter Masalak",
+                  "number": "1",
+                  "rate": 40,
+                  "category": {
+                    "categoryName": "Paneer Delights"
+                  },
+                  "naorder": false,
+                  "altGST": false,
+                  "status": "active"
+                }
+              },
+              {
+                "tabName": "DINE AT TERRACE",
+                "tabType": "table",
+                "_id": "67d1750cbc32a115424f5312",
+                "taxes": [],
+                "item": {
+                  "_id": "631f097945379e4e735f1501",
+                  "name": "Chicken Butter Masalak",
+                  "number": "1",
+                  "rate": 40,
+                  "category": {
+                    "categoryName": "Paneer Delights"
+                  },
+                  "naorder": false,
+                  "altGST": false,
+                  "status": "active"
+                }
+              }
+            ],
+            "status": "active",
+            "comments": [
+              {
+                "__v": 0,
+                "name": "Veg only",
+                "brand_id": "631f02ed6d74ec91688e0eef",
+                "_id": "631f05a06f2175eb248c25ac"
+              }
+            ],
+            "mapComboItems": [],
+            "mapItems": [],
+            "gstCode": {
+              "codeType": "HSN",
+              "value": "12312432"
+            },
+            "bundleItem": false,
+            "attributes": [],
+            "displayPriority": null,
+            "altgstCode": null,
+            "isLinkedItem": false,
+            "linkedItem": null,
+            "vendorBarCodeId": null,
+            "deployment_id": "631f0b61419ea7ef766f2f17",
+            "translations": [
+              {
+                "value": "دجاج زبدة ماسالا",
+                "name": "Arabic",
+                "code": "ar",
+                "dir": "rtl"
+              }
+            ],
+            "itemImage": "https://itemsposistnet.s3.ap-south-1.amazonaws.com/itemimage/631f02ed6d74ec91688e0eef/631f04e69079ea3511cbb1e3.jpg",
+            "uid": {
+              "name": "1",
+              "_id": "5bd9848df2a394263c3c2ece"
+            }
+          },
+          {
+            "_id": "631f0a0ab33a462608967a87",
+            "mapOnlineEmailOrder": null,
+            "universalItem": null,
+            "_extras": null,
+            "shelfLife": null,
+            "barCodeId": null,
+            "serves": null,
+            "shortName": null,
+            "configuration": null,
+            "baseItem": "631f058267e0b43c08718263",
+            "number": "2",
+            "description": "Chicken with leg piece",
+            "rate": 350,
+            "category": {
+              "section": {
+                "name": "Meals",
+                "_id": "631f0691ac1dd2be5a5a93ff"
+              },
+              "isSemiProcessed": false,
+              "isAddons": true,
+              "isCombos": false,
+              "notInWeb": false,
+              "notInBilling": false,
+              "isliquor": false,
+              "addOnAsNormalItem": false,
+              "isEssentialItems": false,
+              "_id": "631f0468419ea7ef766f2bd2",
+              "categoryName": "Chicken Delights",
+              "superCategory": {
+                "deleted": false,
+                "color": {
+                  "colorGrad": "00223E",
+                  "colorCode": "FFA17F",
+                  "colorName": "Light Salmon"
+                },
+                "superCategoryName": "Main Course Non Veg",
+                "_id": "631f03994714228a76ea0c31"
+              },
+              "brand_id": "631f02ed6d74ec91688e0eef",
+              "maxQtyAddon": 0,
+              "minNoOfAddon": 0,
+              "noOfAddon": 0,
+              "alias": [
+                {
+                  "name": "Arabic",
+                  "code": "ar",
+                  "dir": "rtl"
+                }
+              ],
+              "categoryStation": {
+                "_id": "69a544af1e471a1db2dceccc",
+                "isMaster": false,
+                "printDeactivated": true,
+                "stationName": "Dummy printer",
+                "stationPrinter": "OneNote (Desktop)"
+              }
+            },
+            "name": "Chicken Butter Masala chutz",
+            "item": "631f097945379e4e735f1502",
+            "cluster_id": "631f0a069101ade5243045d5",
+            "sbrand_id": "631f097945379e4e735f1500",
+            "brand_id": "631f02ed6d74ec91688e0eef",
+            "tenant_id": "59379c00cd3f5a4f41e9436e",
+            "pizzaConfig": false,
+            "isSample": {
+              "isOptionalSample": false,
+              "isMandatorySample": false
+            },
+            "notInSweetShop": false,
+            "variants": [],
+            "hasVariant": false,
+            "package": false,
+            "barCodeGroup": [],
+            "sessions": [],
+            "notInFeedback": false,
+            "isRetail": false,
+            "associations": [],
+            "nutritions": [],
+            "updated": "2026-02-23T08:22:06.821Z",
+            "created": "2022-09-12T10:10:10.394Z",
+            "isNonVeg": true,
+            "tabs": [
+              {
+                "tabName": "Table",
+                "tabType": "table",
+                "_id": "631f09e66ac6542c082db093",
+                "taxes": [
+                  {
+                    "name": "VAT",
+                    "type": "percentage",
+                    "baseTax": "6853d759ff9031672cf4e447",
+                    "value": 5,
+                    "_id": "6853d7a0a6120b0570bdbad5",
+                    "tabs": [
+                      {
+                        "_id": "631f09e66ac6542c082db093",
+                        "tabName": "Table",
+                        "tabType": "table"
+                      },
+                      {
+                        "_id": "631f1346404b8ed64d5d3cc4",
+                        "tabName": "Take Away",
+                        "tabType": "take_out"
+                      },
+                      {
+                        "_id": "631f1370419ea7ef766f325e",
+                        "tabName": "Delivery",
+                        "tabType": "delivery"
+                      },
+                      {
+                        "_id": "668b82a65753dd415c079f30",
+                        "tabName": "CLUB",
+                        "tabType": "table"
+                      },
+                      {
+                        "_id": "6788ce01439aeb131bd250d7",
+                        "tabName": "Online order",
+                        "tabType": "delivery"
+                      }
+                    ],
+                    "isGST": false,
+                    "isGSTOSC": false,
+                    "isNonRemovable": false,
+                    "taxCode": null,
+                    "isCharge": false,
+                    "isAggregator": false,
+                    "details": null,
+                    "removeFromBilling": false,
+                    "cascadingTaxes": []
+                  }
+                ],
+                "item": {
+                  "_id": "631f097945379e4e735f1502",
+                  "name": "Chicken Butter Masala chutz",
+                  "number": "2",
+                  "rate": 502,
+                  "category": {
+                    "categoryName": "Chicken Delights"
+                  },
+                  "naorder": false,
+                  "altGST": false,
+                  "status": "active"
+                }
+              },
+              {
+                "tabName": "Take Away",
+                "tabType": "take_out",
+                "_id": "631f1346404b8ed64d5d3cc4",
+                "taxes": [
+                  {
+                    "name": "LOCAL TAX",
+                    "type": "percentage",
+                    "baseTax": "67dbfc705e76f27805a40a34",
+                    "value": 10,
+                    "_id": "67dbfdcd818fef7c17ca0f77",
+                    "tabs": [
+                      {
+                        "tabName": "Table",
+                        "tabType": "table",
+                        "priority": 3,
+                        "published": false,
+                        "_id": "631f09e66ac6542c082db093"
+                      },
+                      {
+                        "tabName": "Take Away",
+                        "tabType": "take_out",
+                        "priority": 1,
+                        "published": false,
+                        "_id": "631f1346404b8ed64d5d3cc4"
+                      },
+                      {
+                        "tabName": "Delivery",
+                        "tabType": "delivery",
+                        "priority": 2,
+                        "published": false,
+                        "_id": "631f1370419ea7ef766f325e"
+                      },
+                      {
+                        "_id": "6788ce01439aeb131bd250d7",
+                        "tabName": "Online order",
+                        "tabType": "delivery"
+                      }
+                    ],
+                    "isGST": false,
+                    "isGSTOSC": false,
+                    "isNonRemovable": false,
+                    "taxCode": null,
+                    "isCharge": false,
+                    "isAggregator": false,
+                    "details": null,
+                    "removeFromBilling": false,
+                    "cascadingTaxes": []
+                  },
+                  {
+                    "name": "VAT",
+                    "type": "percentage",
+                    "baseTax": "6853d759ff9031672cf4e447",
+                    "value": 5,
+                    "_id": "6853d7a0a6120b0570bdbad5",
+                    "tabs": [
+                      {
+                        "_id": "631f09e66ac6542c082db093",
+                        "tabName": "Table",
+                        "tabType": "table"
+                      },
+                      {
+                        "_id": "631f1346404b8ed64d5d3cc4",
+                        "tabName": "Take Away",
+                        "tabType": "take_out"
+                      },
+                      {
+                        "_id": "631f1370419ea7ef766f325e",
+                        "tabName": "Delivery",
+                        "tabType": "delivery"
+                      },
+                      {
+                        "_id": "668b82a65753dd415c079f30",
+                        "tabName": "CLUB",
+                        "tabType": "table"
+                      },
+                      {
+                        "_id": "6788ce01439aeb131bd250d7",
+                        "tabName": "Online order",
+                        "tabType": "delivery"
+                      }
+                    ],
+                    "isGST": false,
+                    "isGSTOSC": false,
+                    "isNonRemovable": false,
+                    "taxCode": null,
+                    "isCharge": false,
+                    "isAggregator": false,
+                    "details": null,
+                    "removeFromBilling": false,
+                    "cascadingTaxes": []
+                  }
+                ],
+                "item": {
+                  "_id": "631f097945379e4e735f1502",
+                  "name": "Chicken Butter Masala chutz",
+                  "number": "2",
+                  "rate": 502,
+                  "category": {
+                    "categoryName": "Chicken Delights"
+                  },
+                  "naorder": false,
+                  "altGST": false,
+                  "status": "active"
+                }
+              },
+              {
+                "tabName": "Delivery",
+                "tabType": "delivery",
+                "_id": "631f1370419ea7ef766f325e",
+                "taxes": [
+                  {
+                    "name": "LOCAL TAX",
+                    "type": "percentage",
+                    "baseTax": "67dbfc705e76f27805a40a34",
+                    "value": 10,
+                    "_id": "67dbfdcd818fef7c17ca0f77",
+                    "tabs": [
+                      {
+                        "tabName": "Table",
+                        "tabType": "table",
+                        "priority": 3,
+                        "published": false,
+                        "_id": "631f09e66ac6542c082db093"
+                      },
+                      {
+                        "tabName": "Take Away",
+                        "tabType": "take_out",
+                        "priority": 1,
+                        "published": false,
+                        "_id": "631f1346404b8ed64d5d3cc4"
+                      },
+                      {
+                        "tabName": "Delivery",
+                        "tabType": "delivery",
+                        "priority": 2,
+                        "published": false,
+                        "_id": "631f1370419ea7ef766f325e"
+                      },
+                      {
+                        "_id": "6788ce01439aeb131bd250d7",
+                        "tabName": "Online order",
+                        "tabType": "delivery"
+                      }
+                    ],
+                    "isGST": false,
+                    "isGSTOSC": false,
+                    "isNonRemovable": false,
+                    "taxCode": null,
+                    "isCharge": false,
+                    "isAggregator": false,
+                    "details": null,
+                    "removeFromBilling": false,
+                    "cascadingTaxes": []
+                  },
+                  {
+                    "name": "VAT",
+                    "type": "percentage",
+                    "baseTax": "6853d759ff9031672cf4e447",
+                    "value": 5,
+                    "_id": "6853d7a0a6120b0570bdbad5",
+                    "tabs": [
+                      {
+                        "_id": "631f09e66ac6542c082db093",
+                        "tabName": "Table",
+                        "tabType": "table"
+                      },
+                      {
+                        "_id": "631f1346404b8ed64d5d3cc4",
+                        "tabName": "Take Away",
+                        "tabType": "take_out"
+                      },
+                      {
+                        "_id": "631f1370419ea7ef766f325e",
+                        "tabName": "Delivery",
+                        "tabType": "delivery"
+                      },
+                      {
+                        "_id": "668b82a65753dd415c079f30",
+                        "tabName": "CLUB",
+                        "tabType": "table"
+                      },
+                      {
+                        "_id": "6788ce01439aeb131bd250d7",
+                        "tabName": "Online order",
+                        "tabType": "delivery"
+                      }
+                    ],
+                    "isGST": false,
+                    "isGSTOSC": false,
+                    "isNonRemovable": false,
+                    "taxCode": null,
+                    "isCharge": false,
+                    "isAggregator": false,
+                    "details": null,
+                    "removeFromBilling": false,
+                    "cascadingTaxes": []
+                  }
+                ],
+                "item": {
+                  "_id": "631f097945379e4e735f1502",
+                  "name": "Chicken Butter Masala chutz",
+                  "number": "2",
+                  "rate": 502.121,
+                  "category": {
+                    "categoryName": "Chicken Delights"
+                  },
+                  "naorder": false,
+                  "altGST": false,
+                  "status": "active"
+                }
+              },
+              {
+                "tabName": "CLUB",
+                "tabType": "table",
+                "_id": "668b82a65753dd415c079f30",
+                "taxes": [],
+                "item": {
+                  "_id": "631f097945379e4e735f1502",
+                  "name": "Chicken Butter Masala chutz",
+                  "number": "2",
+                  "rate": 350,
+                  "category": {
+                    "categoryName": "Chicken Delights"
+                  },
+                  "naorder": false,
+                  "altGST": false,
+                  "status": "active"
+                }
+              },
+              {
+                "tabName": "DRIVE THRU",
+                "tabType": "take_out",
+                "_id": "6788ce3d270a291331eb522b",
+                "taxes": [],
+                "item": {
+                  "_id": "631f097945379e4e735f1502",
+                  "name": "Chicken Butter Masala chutz",
+                  "number": "2",
+                  "rate": 350,
+                  "category": {
+                    "categoryName": "Chicken Delights"
+                  },
+                  "naorder": false,
+                  "altGST": false,
+                  "status": "active"
+                }
+              },
+              {
+                "tabName": "Delivery_1",
+                "tabType": "delivery",
+                "_id": "6788ce26c5bd5b1a1f288d3f",
+                "taxes": [],
+                "item": {
+                  "_id": "631f097945379e4e735f1502",
+                  "name": "Chicken Butter Masala chutz",
+                  "number": "2",
+                  "rate": 350,
+                  "category": {
+                    "categoryName": "Chicken Delights"
+                  },
+                  "naorder": false,
+                  "altGST": false,
+                  "status": "active"
+                }
+              },
+              {
+                "tabName": "Online order",
+                "tabType": "delivery",
+                "_id": "6788ce01439aeb131bd250d7",
+                "taxes": [
+                  {
+                    "name": "LOCAL TAX",
+                    "type": "percentage",
+                    "baseTax": "67dbfc705e76f27805a40a34",
+                    "value": 10,
+                    "_id": "67dbfdcd818fef7c17ca0f77",
+                    "tabs": [
+                      {
+                        "tabName": "Table",
+                        "tabType": "table",
+                        "priority": 3,
+                        "published": false,
+                        "_id": "631f09e66ac6542c082db093"
+                      },
+                      {
+                        "tabName": "Take Away",
+                        "tabType": "take_out",
+                        "priority": 1,
+                        "published": false,
+                        "_id": "631f1346404b8ed64d5d3cc4"
+                      },
+                      {
+                        "tabName": "Delivery",
+                        "tabType": "delivery",
+                        "priority": 2,
+                        "published": false,
+                        "_id": "631f1370419ea7ef766f325e"
+                      },
+                      {
+                        "_id": "6788ce01439aeb131bd250d7",
+                        "tabName": "Online order",
+                        "tabType": "delivery"
+                      }
+                    ],
+                    "isGST": false,
+                    "isGSTOSC": false,
+                    "isNonRemovable": false,
+                    "taxCode": null,
+                    "isCharge": false,
+                    "isAggregator": false,
+                    "details": null,
+                    "removeFromBilling": false,
+                    "cascadingTaxes": []
+                  },
+                  {
+                    "name": "VAT",
+                    "type": "percentage",
+                    "baseTax": "6853d759ff9031672cf4e447",
+                    "value": 5,
+                    "_id": "6853d7a0a6120b0570bdbad5",
+                    "tabs": [
+                      {
+                        "_id": "631f09e66ac6542c082db093",
+                        "tabName": "Table",
+                        "tabType": "table"
+                      },
+                      {
+                        "_id": "631f1346404b8ed64d5d3cc4",
+                        "tabName": "Take Away",
+                        "tabType": "take_out"
+                      },
+                      {
+                        "_id": "631f1370419ea7ef766f325e",
+                        "tabName": "Delivery",
+                        "tabType": "delivery"
+                      },
+                      {
+                        "_id": "668b82a65753dd415c079f30",
+                        "tabName": "CLUB",
+                        "tabType": "table"
+                      },
+                      {
+                        "_id": "6788ce01439aeb131bd250d7",
+                        "tabName": "Online order",
+                        "tabType": "delivery"
+                      }
+                    ],
+                    "isGST": false,
+                    "isGSTOSC": false,
+                    "isNonRemovable": false,
+                    "taxCode": null,
+                    "isCharge": false,
+                    "isAggregator": false,
+                    "details": null,
+                    "removeFromBilling": false,
+                    "cascadingTaxes": []
+                  }
+                ],
+                "item": {
+                  "_id": "631f097945379e4e735f1502",
+                  "name": "Chicken Butter Masala chutz",
+                  "number": "2",
+                  "rate": 350,
+                  "category": {
+                    "categoryName": "Chicken Delights"
+                  },
+                  "naorder": false,
+                  "altGST": false,
+                  "status": "active"
+                }
+              },
+              {
+                "tabName": "DINE AT TERRACE",
+                "tabType": "table",
+                "_id": "67d1750cbc32a115424f5312",
+                "taxes": [],
+                "item": {
+                  "_id": "631f097945379e4e735f1502",
+                  "name": "Chicken Butter Masala chutz",
+                  "number": "2",
+                  "rate": 350,
+                  "category": {
+                    "categoryName": "Chicken Delights"
+                  },
+                  "naorder": false,
+                  "altGST": false,
+                  "status": "active"
+                }
+              }
+            ],
+            "status": "active",
+            "comments": [
+              {
+                "__v": 0,
+                "name": "Veg only",
+                "brand_id": "631f02ed6d74ec91688e0eef",
+                "_id": "631f05a845379e4e735f12e6"
+              }
+            ],
+            "mapComboItems": [],
+            "mapItems": [
+              {
+                "_id": "631f2061cb00247868c84740",
+                "name": "Aloo Wrap",
+                "category": {
+                  "categoryName": "Rolls",
+                  "_id": "631f2052cb00247868c84733",
+                  "superCategory": {
+                    "superCategoryName": "Wraps",
+                    "_id": "631f196161e4d55c38c648cc"
+                  }
+                },
+                "rate": 80
+              },
+              {
+                "_id": "631f04e69079ea3511cbb1e3",
+                "name": "Chicken Butter Masalak",
+                "category": {
+                  "categoryName": "Paneer Delights",
+                  "_id": "631f044b6ac6542c082dad7f",
+                  "superCategory": {
+                    "superCategoryName": "Main Course Veg",
+                    "_id": "631f037eb33a462608967757"
+                  }
+                },
+                "rate": 450
+              },
+              {
+                "_id": "631f1f7ab33a46260896855d",
+                "name": "Chicken Pizza",
+                "category": {
+                  "categoryName": "Non Veg Pizza",
+                  "_id": "631f18b24714228a76ea167b",
+                  "superCategory": {
+                    "superCategoryName": "Pizzas & Pasta",
+                    "_id": "631f189345379e4e735f1e98"
+                  }
+                },
+                "rate": 600
+              },
+              {
+                "_id": "631f20a26ac6542c082dbc1b",
+                "name": "Double Egg Wrap",
+                "category": {
+                  "categoryName": "Rolls",
+                  "_id": "631f2052cb00247868c84733",
+                  "superCategory": {
+                    "superCategoryName": "Wraps",
+                    "_id": "631f196161e4d55c38c648cc"
+                  }
+                },
+                "rate": 120
+              },
+              {
+                "_id": "631f1fef6ac6542c082dbbda",
+                "name": "Egg Noodles",
+                "category": {
+                  "categoryName": "Chinese Non Veg",
+                  "_id": "631f048d61e4d55c38c63c9e",
+                  "superCategory": {
+                    "superCategoryName": "Chinese",
+                    "_id": "631f190267e0b43c08718bcf"
+                  }
+                },
+                "rate": 200
+              },
+              {
+                "_id": "631f1c31cb00247868c8452d",
+                "name": "Margerita Pizza",
+                "category": {
+                  "categoryName": "Veg Pizza",
+                  "_id": "631f18a8bc4a54b53ec8e3b9",
+                  "superCategory": {
+                    "superCategoryName": "Pizzas & Pasta",
+                    "_id": "631f189345379e4e735f1e98"
+                  }
+                },
+                "rate": 500
+              },
+              {
+                "_id": "631f20e73e54da0a19677029",
+                "name": "Old Monk",
+                "category": {
+                  "categoryName": "Hard Drinks",
+                  "_id": "631f18d2404b8ed64d5d3ffd",
+                  "superCategory": {
+                    "superCategoryName": "Beverages",
+                    "_id": "631f17e5404b8ed64d5d3f81"
+                  }
+                },
+                "rate": 1000
+              },
+              {
+                "_id": "631f207f404b8ed64d5d4371",
+                "name": "Paneer Wrap",
+                "category": {
+                  "categoryName": "Rolls",
+                  "_id": "631f2052cb00247868c84733",
+                  "superCategory": {
+                    "superCategoryName": "Wraps",
+                    "_id": "631f196161e4d55c38c648cc"
+                  }
+                },
+                "rate": 100
+              }
+            ],
+            "gstCode": {
+              "codeType": "HSN",
+              "value": ""
+            },
+            "bundleItem": false,
+            "attributes": [],
+            "displayPriority": null,
+            "altgstCode": null,
+            "isLinkedItem": false,
+            "linkedItem": null,
+            "vendorBarCodeId": null,
+            "deployment_id": "631f0b61419ea7ef766f2f17",
+            "translations": [
+              {
+                "name": "Arabic",
+                "code": "ar",
+                "dir": "rtl",
+                "value": "دجاج زبدة ماسالا"
+              }
+            ],
+            "itemImage": "https://itemsposistnet.s3.ap-south-1.amazonaws.com/itemimage/631f02ed6d74ec91688e0eef/631f058267e0b43c08718263.jpg",
+            "uid": {
+              "name": "10002",
+              "_id": "5d70a748e2858b7b3bce736f"
+            }
+          },
+          {
+            "_id": "631f0a0ab33a462608967a88",
+            "mapOnlineEmailOrder": null,
+            "universalItem": null,
+            "_extras": null,
+            "shelfLife": null,
+            "barCodeId": null,
+            "serves": null,
+            "shortName": null,
+            "configuration": null,
+            "baseItem": "631f0648953b195473d7f580",
+            "number": "3",
+            "description": "Cheeeessseee!!",
+            "rate": 20,
+            "category": {
+              "section": {
+                "name": "Add ons",
+                "_id": "631f0698404b8ed64d5d3777"
+              },
+              "isSemiProcessed": false,
+              "isAddons": true,
+              "isCombos": false,
+              "notInWeb": false,
+              "notInBilling": false,
+              "isliquor": false,
+              "addOnAsNormalItem": false,
+              "isEssentialItems": false,
+              "_id": "631f06003e54da0a1967627b",
+              "categoryName": "Toppings",
+              "superCategory": {
+                "superCategoryName": "Add Ons",
+                "_id": "631f05f3cb00247868c83b6f",
+                "color": {
+                  "colorName": "Light Salmon",
+                  "colorCode": "FFA17F",
+                  "colorGrad": "00223E"
+                },
+                "_extras": null
+              },
+              "brand_id": "631f02ed6d74ec91688e0eef",
+              "maxQtyAddon": 0,
+              "minNoOfAddon": 0,
+              "noOfAddon": 0,
+              "printPriority": 5,
+              "alias": [
+                {
+                  "name": "Arabic",
+                  "code": "ar",
+                  "dir": "rtl"
+                }
+              ],
+              "categoryStation": {
+                "_id": "69a544af1e471a1db2dceccc",
+                "isMaster": false,
+                "printDeactivated": true,
+                "stationName": "Dummy printer",
+                "stationPrinter": "OneNote (Desktop)"
+              }
+            },
+            "name": "Dips Cheesy",
+            "item": "631f097945379e4e735f1503",
+            "cluster_id": "631f0a069101ade5243045d5",
+            "sbrand_id": "631f097945379e4e735f1500",
+            "brand_id": "631f02ed6d74ec91688e0eef",
+            "tenant_id": "59379c00cd3f5a4f41e9436e",
+            "pizzaConfig": false,
+            "isSample": {
+              "isOptionalSample": false,
+              "isMandatorySample": false
+            },
+            "notInSweetShop": false,
+            "variants": [],
+            "hasVariant": false,
+            "package": false,
+            "barCodeGroup": [],
+            "sessions": [],
+            "notInFeedback": false,
+            "isRetail": false,
+            "associations": [],
+            "nutritions": [],
+            "updated": "2026-02-23T08:22:06.644Z",
+            "created": "2022-09-12T10:13:28.807Z",
+            "isNonVeg": false,
+            "tabs": [
+              {
+                "tabName": "Table",
+                "tabType": "table",
+                "_id": "631f09e66ac6542c082db093",
+                "taxes": [
+                  {
+                    "name": "LOCAL TAX",
+                    "type": "percentage",
+                    "baseTax": "67dbfc705e76f27805a40a34",
+                    "value": 10,
+                    "_id": "67dbfdcd818fef7c17ca0f77",
+                    "tabs": [
+                      {
+                        "_id": "631f09e66ac6542c082db093",
+                        "tabName": "Table",
+                        "tabType": "table"
+                      },
+                      {
+                        "_id": "631f1346404b8ed64d5d3cc4",
+                        "tabName": "Take Away",
+                        "tabType": "take_out"
+                      },
+                      {
+                        "_id": "631f1370419ea7ef766f325e",
+                        "tabName": "Delivery",
+                        "tabType": "delivery"
+                      },
+                      {
+                        "_id": "6788ce01439aeb131bd250d7",
+                        "tabName": "Online order",
+                        "tabType": "delivery"
+                      }
+                    ],
+                    "isGST": false,
+                    "isGSTOSC": false,
+                    "isNonRemovable": false,
+                    "taxCode": null,
+                    "isCharge": false,
+                    "isAggregator": false,
+                    "details": null,
+                    "removeFromBilling": false,
+                    "cascadingTaxes": []
+                  },
+                  {
+                    "name": "VAT",
+                    "type": "percentage",
+                    "baseTax": "6853d759ff9031672cf4e447",
+                    "value": 5,
+                    "_id": "6853d7a0a6120b0570bdbad5",
+                    "tabs": [
+                      {
+                        "_id": "631f09e66ac6542c082db093",
+                        "tabName": "Table",
+                        "tabType": "table"
+                      },
+                      {
+                        "_id": "631f1346404b8ed64d5d3cc4",
+                        "tabName": "Take Away",
+                        "tabType": "take_out"
+                      },
+                      {
+                        "_id": "631f1370419ea7ef766f325e",
+                        "tabName": "Delivery",
+                        "tabType": "delivery"
+                      },
+                      {
+                        "_id": "668b82a65753dd415c079f30",
+                        "tabName": "CLUB",
+                        "tabType": "table"
+                      },
+                      {
+                        "_id": "6788ce01439aeb131bd250d7",
+                        "tabName": "Online order",
+                        "tabType": "delivery"
+                      }
+                    ],
+                    "isGST": false,
+                    "isGSTOSC": false,
+                    "isNonRemovable": false,
+                    "taxCode": null,
+                    "isCharge": false,
+                    "isAggregator": false,
+                    "details": null,
+                    "removeFromBilling": false,
+                    "cascadingTaxes": []
+                  }
+                ],
+                "item": {
+                  "_id": "631f097945379e4e735f1503",
+                  "name": "Dips Cheesy",
+                  "number": "3",
+                  "rate": 20,
+                  "category": {
+                    "categoryName": "Toppings"
+                  },
+                  "naorder": false,
+                  "altGST": false,
+                  "status": "active"
+                }
+              },
+              {
+                "tabName": "IN_123",
+                "tabType": "table",
+                "_id": "631f13329101ade5243049ee",
+                "taxes": [],
+                "item": {
+                  "_id": "631f097945379e4e735f1503",
+                  "name": "Dips Cheesy",
+                  "number": "3",
+                  "rate": 20,
+                  "category": {
+                    "categoryName": "Toppings"
+                  },
+                  "naorder": false,
+                  "altGST": false,
+                  "status": "active"
+                }
+              },
+              {
+                "tabName": "Take Away",
+                "tabType": "take_out",
+                "_id": "631f1346404b8ed64d5d3cc4",
+                "taxes": [
+                  {
+                    "name": "LOCAL TAX",
+                    "type": "percentage",
+                    "baseTax": "67dbfc705e76f27805a40a34",
+                    "value": 10,
+                    "_id": "67dbfdcd818fef7c17ca0f77",
+                    "tabs": [
+                      {
+                        "_id": "631f09e66ac6542c082db093",
+                        "tabName": "Table",
+                        "tabType": "table"
+                      },
+                      {
+                        "_id": "631f1346404b8ed64d5d3cc4",
+                        "tabName": "Take Away",
+                        "tabType": "take_out"
+                      },
+                      {
+                        "_id": "631f1370419ea7ef766f325e",
+                        "tabName": "Delivery",
+                        "tabType": "delivery"
+                      },
+                      {
+                        "_id": "6788ce01439aeb131bd250d7",
+                        "tabName": "Online order",
+                        "tabType": "delivery"
+                      }
+                    ],
+                    "isGST": false,
+                    "isGSTOSC": false,
+                    "isNonRemovable": false,
+                    "taxCode": null,
+                    "isCharge": false,
+                    "isAggregator": false,
+                    "details": null,
+                    "removeFromBilling": false,
+                    "cascadingTaxes": []
+                  },
+                  {
+                    "name": "VAT",
+                    "type": "percentage",
+                    "baseTax": "6853d759ff9031672cf4e447",
+                    "value": 5,
+                    "_id": "6853d7a0a6120b0570bdbad5",
+                    "tabs": [
+                      {
+                        "_id": "631f09e66ac6542c082db093",
+                        "tabName": "Table",
+                        "tabType": "table"
+                      },
+                      {
+                        "_id": "631f1346404b8ed64d5d3cc4",
+                        "tabName": "Take Away",
+                        "tabType": "take_out"
+                      },
+                      {
+                        "_id": "631f1370419ea7ef766f325e",
+                        "tabName": "Delivery",
+                        "tabType": "delivery"
+                      },
+                      {
+                        "_id": "668b82a65753dd415c079f30",
+                        "tabName": "CLUB",
+                        "tabType": "table"
+                      },
+                      {
+                        "_id": "6788ce01439aeb131bd250d7",
+                        "tabName": "Online order",
+                        "tabType": "delivery"
+                      }
+                    ],
+                    "isGST": false,
+                    "isGSTOSC": false,
+                    "isNonRemovable": false,
+                    "taxCode": null,
+                    "isCharge": false,
+                    "isAggregator": false,
+                    "details": null,
+                    "removeFromBilling": false,
+                    "cascadingTaxes": []
+                  }
+                ],
+                "item": {
+                  "_id": "631f097945379e4e735f1503",
+                  "name": "Dips Cheesy",
+                  "number": "3",
+                  "rate": 20,
+                  "category": {
+                    "categoryName": "Toppings"
+                  },
+                  "naorder": false,
+                  "altGST": false,
+                  "status": "active"
+                }
+              },
+              {
+                "tabName": "Delivery",
+                "tabType": "delivery",
+                "_id": "631f1370419ea7ef766f325e",
+                "taxes": [
+                  {
+                    "name": "LOCAL TAX",
+                    "type": "percentage",
+                    "baseTax": "67dbfc705e76f27805a40a34",
+                    "value": 10,
+                    "_id": "67dbfdcd818fef7c17ca0f77",
+                    "tabs": [
+                      {
+                        "_id": "631f09e66ac6542c082db093",
+                        "tabName": "Table",
+                        "tabType": "table"
+                      },
+                      {
+                        "_id": "631f1346404b8ed64d5d3cc4",
+                        "tabName": "Take Away",
+                        "tabType": "take_out"
+                      },
+                      {
+                        "_id": "631f1370419ea7ef766f325e",
+                        "tabName": "Delivery",
+                        "tabType": "delivery"
+                      },
+                      {
+                        "_id": "6788ce01439aeb131bd250d7",
+                        "tabName": "Online order",
+                        "tabType": "delivery"
+                      }
+                    ],
+                    "isGST": false,
+                    "isGSTOSC": false,
+                    "isNonRemovable": false,
+                    "taxCode": null,
+                    "isCharge": false,
+                    "isAggregator": false,
+                    "details": null,
+                    "removeFromBilling": false,
+                    "cascadingTaxes": []
+                  },
+                  {
+                    "name": "VAT",
+                    "type": "percentage",
+                    "baseTax": "6853d759ff9031672cf4e447",
+                    "value": 5,
+                    "_id": "6853d7a0a6120b0570bdbad5",
+                    "tabs": [
+                      {
+                        "_id": "631f09e66ac6542c082db093",
+                        "tabName": "Table",
+                        "tabType": "table"
+                      },
+                      {
+                        "_id": "631f1346404b8ed64d5d3cc4",
+                        "tabName": "Take Away",
+                        "tabType": "take_out"
+                      },
+                      {
+                        "_id": "631f1370419ea7ef766f325e",
+                        "tabName": "Delivery",
+                        "tabType": "delivery"
+                      },
+                      {
+                        "_id": "668b82a65753dd415c079f30",
+                        "tabName": "CLUB",
+                        "tabType": "table"
+                      },
+                      {
+                        "_id": "6788ce01439aeb131bd250d7",
+                        "tabName": "Online order",
+                        "tabType": "delivery"
+                      }
+                    ],
+                    "isGST": false,
+                    "isGSTOSC": false,
+                    "isNonRemovable": false,
+                    "taxCode": null,
+                    "isCharge": false,
+                    "isAggregator": false,
+                    "details": null,
+                    "removeFromBilling": false,
+                    "cascadingTaxes": []
+                  }
+                ],
+                "item": {
+                  "_id": "631f097945379e4e735f1503",
+                  "name": "Dips Cheesy",
+                  "number": "3",
+                  "rate": 20,
+                  "category": {
+                    "categoryName": "Toppings"
+                  },
+                  "naorder": false,
+                  "altGST": false,
+                  "status": "active"
+                }
+              },
+              {
+                "tabName": "CLUB",
+                "tabType": "table",
+                "_id": "668b82a65753dd415c079f30",
+                "taxes": [],
+                "item": {
+                  "_id": "631f097945379e4e735f1503",
+                  "name": "Dips Cheesy",
+                  "number": "3",
+                  "rate": 20,
+                  "category": {
+                    "categoryName": "Toppings"
+                  },
+                  "naorder": false,
+                  "altGST": false,
+                  "status": "active"
+                }
+              },
+              {
+                "tabName": "DRIVE THRU",
+                "tabType": "take_out",
+                "_id": "6788ce3d270a291331eb522b",
+                "taxes": [],
+                "item": {
+                  "_id": "631f097945379e4e735f1503",
+                  "name": "Dips Cheesy",
+                  "number": "3",
+                  "rate": 20,
+                  "category": {
+                    "categoryName": "Toppings"
+                  },
+                  "naorder": false,
+                  "altGST": false,
+                  "status": "active"
+                }
+              },
+              {
+                "tabName": "Delivery_1",
+                "tabType": "delivery",
+                "_id": "6788ce26c5bd5b1a1f288d3f",
+                "taxes": [],
+                "item": {
+                  "_id": "631f097945379e4e735f1503",
+                  "name": "Dips Cheesy",
+                  "number": "3",
+                  "rate": 20,
+                  "category": {
+                    "categoryName": "Toppings"
+                  },
+                  "naorder": false,
+                  "altGST": false,
+                  "status": "active"
+                }
+              },
+              {
+                "tabName": "Online order",
+                "tabType": "delivery",
+                "_id": "6788ce01439aeb131bd250d7",
+                "taxes": [
+                  {
+                    "name": "LOCAL TAX",
+                    "type": "percentage",
+                    "baseTax": "67dbfc705e76f27805a40a34",
+                    "value": 10,
+                    "_id": "67dbfdcd818fef7c17ca0f77",
+                    "tabs": [
+                      {
+                        "_id": "631f09e66ac6542c082db093",
+                        "tabName": "Table",
+                        "tabType": "table"
+                      },
+                      {
+                        "_id": "631f1346404b8ed64d5d3cc4",
+                        "tabName": "Take Away",
+                        "tabType": "take_out"
+                      },
+                      {
+                        "_id": "631f1370419ea7ef766f325e",
+                        "tabName": "Delivery",
+                        "tabType": "delivery"
+                      },
+                      {
+                        "_id": "6788ce01439aeb131bd250d7",
+                        "tabName": "Online order",
+                        "tabType": "delivery"
+                      }
+                    ],
+                    "isGST": false,
+                    "isGSTOSC": false,
+                    "isNonRemovable": false,
+                    "taxCode": null,
+                    "isCharge": false,
+                    "isAggregator": false,
+                    "details": null,
+                    "removeFromBilling": false,
+                    "cascadingTaxes": []
+                  },
+                  {
+                    "name": "VAT",
+                    "type": "percentage",
+                    "baseTax": "6853d759ff9031672cf4e447",
+                    "value": 5,
+                    "_id": "6853d7a0a6120b0570bdbad5",
+                    "tabs": [
+                      {
+                        "_id": "631f09e66ac6542c082db093",
+                        "tabName": "Table",
+                        "tabType": "table"
+                      },
+                      {
+                        "_id": "631f1346404b8ed64d5d3cc4",
+                        "tabName": "Take Away",
+                        "tabType": "take_out"
+                      },
+                      {
+                        "_id": "631f1370419ea7ef766f325e",
+                        "tabName": "Delivery",
+                        "tabType": "delivery"
+                      },
+                      {
+                        "_id": "668b82a65753dd415c079f30",
+                        "tabName": "CLUB",
+                        "tabType": "table"
+                      },
+                      {
+                        "_id": "6788ce01439aeb131bd250d7",
+                        "tabName": "Online order",
+                        "tabType": "delivery"
+                      }
+                    ],
+                    "isGST": false,
+                    "isGSTOSC": false,
+                    "isNonRemovable": false,
+                    "taxCode": null,
+                    "isCharge": false,
+                    "isAggregator": false,
+                    "details": null,
+                    "removeFromBilling": false,
+                    "cascadingTaxes": []
+                  }
+                ],
+                "item": {
+                  "_id": "631f097945379e4e735f1503",
+                  "name": "Dips Cheesy",
+                  "number": "3",
+                  "rate": 20,
+                  "category": {
+                    "categoryName": "Toppings"
+                  },
+                  "naorder": false,
+                  "altGST": false,
+                  "status": "active"
+                }
+              },
+              {
+                "tabName": "DINE AT TERRACE",
+                "tabType": "table",
+                "_id": "67d1750cbc32a115424f5312",
+                "taxes": [],
+                "item": {
+                  "_id": "631f097945379e4e735f1503",
+                  "name": "Dips Cheesy",
+                  "number": "3",
+                  "rate": 20,
+                  "category": {
+                    "categoryName": "Toppings"
+                  },
+                  "naorder": false,
+                  "altGST": false,
+                  "status": "active"
+                }
+              }
+            ],
+            "status": "active",
+            "comments": [],
+            "mapComboItems": [],
+            "mapItems": [
+              {
+                "_id": "631f2061cb00247868c84740",
+                "name": "Aloo Wrap",
+                "category": {
+                  "categoryName": "Rolls",
+                  "_id": "631f2052cb00247868c84733",
+                  "superCategory": {
+                    "superCategoryName": "Wraps",
+                    "_id": "631f196161e4d55c38c648cc"
+                  }
+                },
+                "rate": 80
+              },
+              {
+                "_id": "631f04e69079ea3511cbb1e3",
+                "name": "Chicken Butter Masalak",
+                "category": {
+                  "categoryName": "Paneer Delights",
+                  "_id": "631f044b6ac6542c082dad7f",
+                  "superCategory": {
+                    "superCategoryName": "Main Course Veg",
+                    "_id": "631f037eb33a462608967757"
+                  }
+                },
+                "rate": 450
+              },
+              {
+                "_id": "631f1f7ab33a46260896855d",
+                "name": "Chicken Pizza",
+                "category": {
+                  "categoryName": "Non Veg Pizza",
+                  "_id": "631f18b24714228a76ea167b",
+                  "superCategory": {
+                    "superCategoryName": "Pizzas & Pasta",
+                    "_id": "631f189345379e4e735f1e98"
+                  }
+                },
+                "rate": 600
+              },
+              {
+                "_id": "631f20a26ac6542c082dbc1b",
+                "name": "Double Egg Wrap",
+                "category": {
+                  "categoryName": "Rolls",
+                  "_id": "631f2052cb00247868c84733",
+                  "superCategory": {
+                    "superCategoryName": "Wraps",
+                    "_id": "631f196161e4d55c38c648cc"
+                  }
+                },
+                "rate": 120
+              },
+              {
+                "_id": "631f1fef6ac6542c082dbbda",
+                "name": "Egg Noodles",
+                "category": {
+                  "categoryName": "Chinese Non Veg",
+                  "_id": "631f048d61e4d55c38c63c9e",
+                  "superCategory": {
+                    "superCategoryName": "Chinese",
+                    "_id": "631f190267e0b43c08718bcf"
+                  }
+                },
+                "rate": 200
+              },
+              {
+                "_id": "631f1c31cb00247868c8452d",
+                "name": "Margerita Pizza",
+                "category": {
+                  "categoryName": "Veg Pizza",
+                  "_id": "631f18a8bc4a54b53ec8e3b9",
+                  "superCategory": {
+                    "superCategoryName": "Pizzas & Pasta",
+                    "_id": "631f189345379e4e735f1e98"
+                  }
+                },
+                "rate": 500
+              },
+              {
+                "_id": "631f20e73e54da0a19677029",
+                "name": "Old Monk",
+                "category": {
+                  "categoryName": "Hard Drinks",
+                  "_id": "631f18d2404b8ed64d5d3ffd",
+                  "superCategory": {
+                    "superCategoryName": "Beverages",
+                    "_id": "631f17e5404b8ed64d5d3f81"
+                  }
+                },
+                "rate": 1000
+              },
+              {
+                "_id": "631f207f404b8ed64d5d4371",
+                "name": "Paneer Wrap",
+                "category": {
+                  "categoryName": "Rolls",
+                  "_id": "631f2052cb00247868c84733",
+                  "superCategory": {
+                    "superCategoryName": "Wraps",
+                    "_id": "631f196161e4d55c38c648cc"
+                  }
+                },
+                "rate": 100
+              }
+            ],
+            "gstCode": {
+              "codeType": "HSN",
+              "value": ""
+            },
+            "bundleItem": false,
+            "attributes": [],
+            "displayPriority": null,
+            "altgstCode": null,
+            "isLinkedItem": false,
+            "linkedItem": null,
+            "vendorBarCodeId": null,
+            "deployment_id": "631f0b61419ea7ef766f2f17",
+            "translations": [
+              {
+                "name": "Arabic",
+                "code": "ar",
+                "dir": "rtl",
+                "value": "صلصة الجبن"
+              }
+            ],
+            "itemImage": "https://itemsposistnet.s3.ap-south-1.amazonaws.com/itemimage/631f02ed6d74ec91688e0eef/631f0648953b195473d7f580.jpg",
+            "uid": {
+              "name": "0011",
+              "_id": "5d381b1acdc608887e900ccf"
+            }
+          }
+        ]
+      },
+      {
+        "name": "offers",
+        "keyPath": "_id",
+        "recordCount": 13,
+        "sampleRecords": [
+          {
+            "_id": "632aa098a64d1d195c509660",
+            "complimentary": false,
+            "isExpress": false,
+            "name": "Item based reapply Offer",
+            "type": {
+              "value": "",
+              "name": "item"
+            },
+            "minBillAmount": null,
+            "minItemCount": null,
+            "maxDiscount": null,
+            "comboAmount": null,
+            "sameOrLess": false,
+            "autoReapply": true,
+            "getItemOnly": false,
+            "buygetItemOnly": false,
+            "getLeastValueItem": false,
+            "applicable": {
+              "isInclude": false,
+              "isExclude": false,
+              "relation": "",
+              "items": [
+                {
+                  "relation": "or",
+                  "quantity": 1,
+                  "item": {
+                    "status": "active",
+                    "name": "Egg Noodles",
+                    "category": {
+                      "_id": "631f048d61e4d55c38c63c9e",
+                      "categoryName": "Chinese Non Veg"
+                    },
+                    "rate": 200,
+                    "_id": "631f22f553b0b17b3e301cf7"
+                  },
+                  "category": {
+                    "_id": "631f048d61e4d55c38c63c9e",
+                    "categoryName": "Chinese Non Veg"
+                  }
+                },
+                {
+                  "relation": "or",
+                  "quantity": 1,
+                  "item": {
+                    "status": "active",
+                    "name": "Chicken Butter Masala",
+                    "category": {
+                      "_id": "631f0468419ea7ef766f2bd2",
+                      "categoryName": "Chicken Delights"
+                    },
+                    "rate": 350,
+                    "_id": "631f0a0ab33a462608967a87"
+                  },
+                  "category": {
+                    "_id": "631f0468419ea7ef766f2bd2",
+                    "categoryName": "Chicken Delights"
+                  }
+                },
+                {
+                  "relation": "or",
+                  "quantity": 1,
+                  "item": {
+                    "status": "active",
+                    "name": "Butter Toast",
+                    "category": {
+                      "_id": "63203cd26662a4383efe67af",
+                      "categoryName": "Desi Items"
+                    },
+                    "rate": 40,
+                    "_id": "63203f4953b0b17b3e43fbea"
+                  },
+                  "category": {
+                    "_id": "63203cd26662a4383efe67af",
+                    "categoryName": "Desi Items"
+                  }
+                },
+                {
+                  "relation": "or",
+                  "quantity": 1,
+                  "item": {
+                    "status": "active",
+                    "name": "Chole Bhature",
+                    "category": {
+                      "_id": "63203cd26662a4383efe67af",
+                      "categoryName": "Desi Items"
+                    },
+                    "rate": 100,
+                    "_id": "63203f4953b0b17b3e43fbe8"
+                  },
+                  "category": {
+                    "_id": "63203cd26662a4383efe67af",
+                    "categoryName": "Desi Items"
+                  }
+                },
+                {
+                  "relation": "or",
+                  "quantity": 1,
+                  "item": {
+                    "status": "active",
+                    "name": "White Sauce Pasta",
+                    "category": {
+                      "_id": "63201a5d6662a4383efe5c54",
+                      "categoryName": "Pasta"
+                    },
+                    "rate": 200,
+                    "_id": "63201b8b53b0b17b3e432452"
+                  },
+                  "category": {
+                    "_id": "63201a5d6662a4383efe5c54",
+                    "categoryName": "Pasta"
+                  }
+                },
+                {
+                  "relation": "or",
+                  "quantity": 1,
+                  "item": {
+                    "status": "active",
+                    "name": "Hakka Noodles",
+                    "category": {
+                      "_id": "631f04849101ade524304307",
+                      "categoryName": "Chinese Veg"
+                    },
+                    "rate": 150,
+                    "_id": "631f22f553b0b17b3e301cf6"
+                  },
+                  "category": {
+                    "_id": "631f04849101ade524304307",
+                    "categoryName": "Chinese Veg"
+                  }
+                },
+                {
+                  "relation": "or",
+                  "quantity": 1,
+                  "item": {
+                    "status": "active",
+                    "name": "Paneer Butter Masala",
+                    "category": {
+                      "_id": "631f044b6ac6542c082dad7f",
+                      "categoryName": "Paneer Delights"
+                    },
+                    "rate": 300,
+                    "_id": "631f0a0ab33a462608967a86"
+                  },
+                  "category": {
+                    "_id": "631f044b6ac6542c082dad7f",
+                    "categoryName": "Paneer Delights"
+                  }
+                }
+              ],
+              "on": "complete"
+            },
+            "offerApplied": {
+              "relation": "",
+              "items": [
+                {
+                  "value": 10,
+                  "discountType": "percent",
+                  "relation": "or",
+                  "buyquantity": null,
+                  "quantity": 1,
+                  "item": {
+                    "status": "active",
+                    "name": "Coke",
+                    "category": {
+                      "_id": "631f18c567e0b43c08718bb6",
+                      "categoryName": "Soft Drinks"
+                    },
+                    "rate": 50,
+                    "_id": "631f22f553b0b17b3e301cfb"
+                  },
+                  "category": {
+                    "_id": "631f18c567e0b43c08718bb6",
+                    "categoryName": "Soft Drinks"
+                  }
+                },
+                {
+                  "value": 10,
+                  "discountType": "percent",
+                  "relation": "or",
+                  "buyquantity": null,
+                  "quantity": 1,
+                  "item": {
+                    "status": "active",
+                    "name": "Fanta",
+                    "category": {
+                      "_id": "631f18c567e0b43c08718bb6",
+                      "categoryName": "Soft Drinks"
+                    },
+                    "rate": 50,
+                    "_id": "631f22f553b0b17b3e301cfc"
+                  },
+                  "category": {
+                    "_id": "631f18c567e0b43c08718bb6",
+                    "categoryName": "Soft Drinks"
+                  }
+                },
+                {
+                  "value": 10,
+                  "discountType": "percent",
+                  "relation": "or",
+                  "buyquantity": null,
+                  "quantity": 1,
+                  "item": {
+                    "status": "active",
+                    "name": "Chilli Garlic sauce",
+                    "category": {
+                      "_id": "631f06003e54da0a1967627b",
+                      "categoryName": "Toppings"
+                    },
+                    "rate": 25,
+                    "_id": "632052d753b0b17b3e44a787"
+                  },
+                  "category": {
+                    "_id": "631f06003e54da0a1967627b",
+                    "categoryName": "Toppings"
+                  }
+                },
+                {
+                  "value": 20,
+                  "discountType": "percent",
+                  "relation": "or",
+                  "buyquantity": null,
+                  "quantity": 1,
+                  "item": {
+                    "status": "active",
+                    "name": "Black Dog",
+                    "category": {
+                      "_id": "631f18d2404b8ed64d5d3ffd",
+                      "categoryName": "Hard Drinks"
+                    },
+                    "rate": 1500,
+                    "_id": "631f22f553b0b17b3e301cfa"
+                  },
+                  "category": {
+                    "_id": "631f18d2404b8ed64d5d3ffd",
+                    "categoryName": "Hard Drinks"
+                  }
+                },
+                {
+                  "value": 30,
+                  "discountType": "percent",
+                  "relation": "or",
+                  "buyquantity": null,
+                  "quantity": 1,
+                  "item": {
+                    "status": "active",
+                    "name": "Butter Toast",
+                    "category": {
+                      "_id": "63203cd26662a4383efe67af",
+                      "categoryName": "Desi Items"
+                    },
+                    "rate": 40,
+                    "_id": "63203f4953b0b17b3e43fbea"
+                  },
+                  "category": {
+                    "_id": "63203cd26662a4383efe67af",
+                    "categoryName": "Desi Items"
+                  }
+                }
+              ]
+            },
+            "valid": {
+              "checkBoxes": {
+                "isUnlimited": false,
+                "noDateListMod": false,
+                "selectedAllDays": true,
+                "validAllTime": false,
+                "selectedNoDates": false
+              },
+              "dateLists": [],
+              "behaviourDateList": "Include",
+              "days": [
+                "sunday",
+                "monday",
+                "tuesday",
+                "wednesday",
+                "thursday",
+                "friday",
+                "saturday"
+              ],
+              "time": {
+                "endTime": "2014-12-31T18:30:00.000Z",
+                "startTime": "2014-12-31T18:30:00.000Z"
+              },
+              "date": {
+                "endDate": "",
+                "startDate": ""
+              }
+            },
+            "code": {
+              "uses": ""
+            },
+            "tenant_id": "59379c00cd3f5a4f41e9436e",
+            "buygetGroupWiseOffer": false,
+            "dynamicItemExpressOffer": false,
+            "forceFullActivationCluster": false,
+            "buygetGroupWiseOfferValues": {
+              "discountType": "percent",
+              "value": null,
+              "getQuantity": null,
+              "buyQuantity": null
+            },
+            "deployment_id": "631f0b61419ea7ef766f2f17",
+            "paymentMode": [],
+            "disabledTabs": [],
+            "disabledDeployments": [],
+            "autoPublish": false,
+            "updated": "2022-09-21T05:45:31.147Z",
+            "created": "2022-09-21T05:26:48.961Z",
+            "itemQuantities": [],
+            "leastItemValueCount": {
+              "buyQuantity": null,
+              "getQuantity": null
+            },
+            "tabs": [
+              "Table",
+              "TakeOut",
+              "Delivery"
+            ]
+          },
+          {
+            "_id": "632adabd1924fb0657f18beb",
+            "complimentary": false,
+            "isExpress": false,
+            "name": "offer percent",
+            "type": {
+              "value": 20,
+              "name": "percent"
+            },
+            "minBillAmount": null,
+            "minItemCount": null,
+            "maxDiscount": null,
+            "comboAmount": null,
+            "sameOrLess": false,
+            "autoReapply": false,
+            "getItemOnly": false,
+            "buygetItemOnly": false,
+            "getLeastValueItem": false,
+            "applicable": {
+              "isInclude": false,
+              "isExclude": false,
+              "relation": "",
+              "items": [],
+              "on": "complete"
+            },
+            "offerApplied": {
+              "relation": "",
+              "items": []
+            },
+            "valid": {
+              "checkBoxes": {
+                "isUnlimited": false,
+                "noDateListMod": false,
+                "selectedAllDays": true,
+                "validAllTime": false,
+                "selectedNoDates": false
+              },
+              "dateLists": [],
+              "behaviourDateList": "Include",
+              "days": [
+                "sunday",
+                "monday",
+                "tuesday",
+                "wednesday",
+                "thursday",
+                "friday",
+                "saturday"
+              ],
+              "time": {
+                "endTime": "2014-12-31T18:30:00.000Z",
+                "startTime": "2014-12-31T18:30:00.000Z"
+              },
+              "date": {
+                "endDate": "",
+                "startDate": ""
+              }
+            },
+            "code": {
+              "uses": ""
+            },
+            "tenant_id": "59379c00cd3f5a4f41e9436e",
+            "buygetGroupWiseOffer": false,
+            "dynamicItemExpressOffer": false,
+            "forceFullActivationCluster": false,
+            "buygetGroupWiseOfferValues": {
+              "discountType": "percent",
+              "value": null,
+              "getQuantity": null,
+              "buyQuantity": null
+            },
+            "deployment_id": "631f0b61419ea7ef766f2f17",
+            "_extras": {
+              "display_order": "1"
+            },
+            "paymentMode": [],
+            "disabledTabs": [],
+            "disabledDeployments": [],
+            "autoPublish": false,
+            "updated": "2022-09-21T09:34:53.051Z",
+            "created": "2022-09-21T09:34:53.051Z",
+            "itemQuantities": [],
+            "leastItemValueCount": {
+              "buyQuantity": null,
+              "getQuantity": null
+            },
+            "tabs": [
+              "Table",
+              "TakeOut",
+              "Delivery"
+            ]
+          },
+          {
+            "_id": "632adeddb36718db704a6a5a",
+            "complimentary": false,
+            "isExpress": false,
+            "name": "offer 2 percent T_T",
+            "type": {
+              "value": 30,
+              "name": "percent"
+            },
+            "minBillAmount": null,
+            "minItemCount": null,
+            "maxDiscount": null,
+            "comboAmount": null,
+            "sameOrLess": false,
+            "autoReapply": false,
+            "getItemOnly": false,
+            "buygetItemOnly": false,
+            "getLeastValueItem": false,
+            "applicable": {
+              "isInclude": false,
+              "isExclude": false,
+              "relation": "",
+              "items": [],
+              "on": "complete"
+            },
+            "offerApplied": {
+              "relation": "",
+              "items": []
+            },
+            "valid": {
+              "checkBoxes": {
+                "isUnlimited": false,
+                "noDateListMod": false,
+                "selectedAllDays": true,
+                "validAllTime": false,
+                "selectedNoDates": false
+              },
+              "dateLists": [],
+              "behaviourDateList": "Include",
+              "days": [
+                "sunday",
+                "monday",
+                "tuesday",
+                "wednesday",
+                "thursday",
+                "friday",
+                "saturday"
+              ],
+              "time": {
+                "endTime": "2014-12-31T18:30:00.000Z",
+                "startTime": "2014-12-31T18:30:00.000Z"
+              },
+              "date": {
+                "endDate": "",
+                "startDate": ""
+              }
+            },
+            "code": {
+              "uses": ""
+            },
+            "tenant_id": "59379c00cd3f5a4f41e9436e",
+            "buygetGroupWiseOffer": false,
+            "dynamicItemExpressOffer": false,
+            "forceFullActivationCluster": false,
+            "buygetGroupWiseOfferValues": {
+              "discountType": "percent",
+              "value": null,
+              "getQuantity": null,
+              "buyQuantity": null
+            },
+            "deployment_id": "631f0b61419ea7ef766f2f17",
+            "paymentMode": [],
+            "disabledTabs": [],
+            "disabledDeployments": [],
+            "autoPublish": false,
+            "updated": "2022-09-21T09:52:29.552Z",
+            "created": "2022-09-21T09:52:29.552Z",
+            "itemQuantities": [],
+            "leastItemValueCount": {
+              "buyQuantity": null,
+              "getQuantity": null
+            },
+            "tabs": [
+              "Table",
+              "TakeOut"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "onlineOrderAcceptLog",
+        "keyPath": "id",
+        "recordCount": 0,
+        "sampleRecords": []
+      },
+      {
+        "name": "stations",
+        "keyPath": "_id",
+        "recordCount": 1,
+        "sampleRecords": [
+          {
+            "_id": "69a544af1e471a1db2dceccc",
+            "isMaster": false,
+            "stationName": "Dummy printer",
+            "printDeactivated": true,
+            "categories": [
+              {
+                "_id": "631f044b6ac6542c082dad7f",
+                "name": "Paneer Delights"
+              },
+              {
+                "_id": "631f0468419ea7ef766f2bd2",
+                "name": "Chicken Delights"
+              },
+              {
+                "_id": "631f04849101ade524304307",
+                "name": "Chinese Veg"
+              },
+              {
+                "_id": "631f048d61e4d55c38c63c9e",
+                "name": "Chinese Non Veg"
+              },
+              {
+                "_id": "631f06003e54da0a1967627b",
+                "name": "Toppings"
+              },
+              {
+                "_id": "631f18a8bc4a54b53ec8e3b9",
+                "name": "Veg Pizza"
+              },
+              {
+                "_id": "631f18b24714228a76ea167b",
+                "name": "Non Veg Pizza"
+              },
+              {
+                "_id": "631f18c567e0b43c08718bb6",
+                "name": "Soft Drinks"
+              },
+              {
+                "_id": "631f18d2404b8ed64d5d3ffd",
+                "name": "Hard Drinks"
+              },
+              {
+                "_id": "631f2052cb00247868c84733",
+                "name": "Rolls"
+              },
+              "…11 more"
+            ],
+            "tenant_id": "59379c00cd3f5a4f41e9436e",
+            "deployment_id": "631f0b61419ea7ef766f2f17",
+            "items": [],
+            "created": "2026-03-02T08:05:03.794Z",
+            "updated": "2026-03-02T09:09:48.562Z",
+            "disableCategories": [],
+            "__v": 0,
+            "stationPrinter": "OneNote (Desktop)"
+          }
+        ]
+      },
+      {
+        "name": "stockCharges",
+        "keyPath": "_id",
+        "recordCount": 0,
+        "sampleRecords": []
+      },
+      {
+        "name": "stockDeploymentTemplates",
+        "keyPath": "_id",
+        "recordCount": 0,
+        "sampleRecords": []
+      },
+      {
+        "name": "stockItems",
+        "keyPath": "itemId",
+        "recordCount": 0,
+        "sampleRecords": []
+      },
+      {
+        "name": "stockKitchenItems",
+        "keyPath": "_id",
+        "recordCount": 0,
+        "sampleRecords": []
+      },
+      {
+        "name": "stockKitchens",
+        "keyPath": "_id",
+        "recordCount": 0,
+        "sampleRecords": []
+      },
+      {
+        "name": "stockLastTransactions",
+        "keyPath": "transaction_id",
+        "recordCount": 0,
+        "sampleRecords": []
+      },
+      {
+        "name": "stockMasterTemplates",
+        "keyPath": "template_id",
+        "recordCount": 0,
+        "sampleRecords": []
+      },
+      {
+        "name": "stockPrints",
+        "keyPath": "_id",
+        "recordCount": 0,
+        "sampleRecords": []
+      },
+      {
+        "name": "stockReceiverItems",
+        "keyPath": "_id",
+        "recordCount": 0,
+        "sampleRecords": []
+      },
+      {
+        "name": "stockReceivers",
+        "keyPath": "_id",
+        "recordCount": 0,
+        "sampleRecords": []
+      },
+      {
+        "name": "stockSettings",
+        "keyPath": "deployment_id",
+        "recordCount": 0,
+        "sampleRecords": []
+      },
+      {
+        "name": "stockStoreItems",
+        "keyPath": "_id",
+        "recordCount": 0,
+        "sampleRecords": []
+      },
+      {
+        "name": "stockStores",
+        "keyPath": "_id",
+        "recordCount": 0,
+        "sampleRecords": []
+      },
+      {
+        "name": "stockTaxes",
+        "keyPath": "_id",
+        "recordCount": 0,
+        "sampleRecords": []
+      }
+    ]
+  }
+}

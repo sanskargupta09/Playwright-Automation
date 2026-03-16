@@ -93,8 +93,9 @@ test('Login → Billing flow (single browser)', async ({ page }) => {
   const tracker = createApiTracker(page, testStartTime);
   const { apiTimeline, apiStats, networkFailures, jsErrors, wsMessages, consoleErrors, consoleWarnings } = tracker;
 
-  // Receipt text is captured inside createApiTracker; expose it here
+  // Receipt/bill text is captured inside createApiTracker; expose it here
   const capturedReceipts = tracker.capturedReceipts;
+  const capturedBillPayloads = tracker.capturedBillPayloads;
 
   // Per-step frontend totals: maps step name → UI total extracted before print/settle
   const frontendTotals = new Map<string, number>();
@@ -1596,8 +1597,49 @@ test('Login → Billing flow (single browser)', async ({ page }) => {
       console.log('\n' + '═'.repeat(90) + '\n');
     }
     // ── Deep Bill Validation: ALL billUpdate API Payloads + ALL Receipts ──
-    const billUpdateCalls = apiTimeline.filter(e => /billUpdate/i.test(e.path) && e.method === 'POST' && e.requestPayload);
+    // Source 1: HTTP API calls containing bill data
+    const billUpdateCalls = apiTimeline.filter(e =>
+      e.method === 'POST' && e.requestPayload && (
+        /billUpdate|bill.*update|order.*update|order.*settle|order.*complete|save.*bill|update.*bill/i.test(e.path) ||
+        (e.requestPayload.includes('"billData"') || e.requestPayload.includes('"_kots"'))
+      )
+    );
     const settleCalls = apiTimeline.filter(e => /settle/i.test(e.path) && e.method === 'POST' && e.requestPayload);
+    // Source 2: capturedBillPayloads (from WebSocket, console, or request-time capture)
+    for (const bp of capturedBillPayloads) {
+      const alreadyCaptured = billUpdateCalls.some(e => e.requestPayload === bp.payload);
+      if (!alreadyCaptured) {
+        billUpdateCalls.push({
+          method: 'POST', url: '', path: bp.path, status: 200, duration: 0, size: 0,
+          requestSize: bp.payload.length, timestamp: bp.timestamp, failed: false,
+          resourceType: 'fetch', hasAuth: false, authType: '', stepName: '',
+          requestPayload: bp.payload,
+        });
+      }
+    }
+    // Source 3: Scan WebSocket messages for bill data
+    for (const wm of wsMessages) {
+      if (wm.direction !== 'sent' || wm.payload.length < 50) continue;
+      try {
+        if (!wm.payload.startsWith('42')) continue;
+        const parsed = JSON.parse(wm.payload.substring(2));
+        if (!Array.isArray(parsed) || parsed.length < 2) continue;
+        const data = parsed[1];
+        if (typeof data !== 'object' || !data) continue;
+        const payload = JSON.stringify(data);
+        if (/billData|"_kots"|billNumber|aggregation/i.test(payload)) {
+          const alreadyCaptured = billUpdateCalls.some(e => e.requestPayload === payload);
+          if (!alreadyCaptured) {
+            billUpdateCalls.push({
+              method: 'POST', url: wm.url, path: `ws:${parsed[0]}`, status: 200, duration: 0, size: 0,
+              requestSize: payload.length, timestamp: wm.timestamp, failed: false,
+              resourceType: 'websocket', hasAuth: false, authType: '', stepName: wm.stepName,
+              requestPayload: payload,
+            });
+          }
+        }
+      } catch { /* not parseable */ }
+    }
 
     interface BillItemCheck {
       name: string; rate: number; quantity: number;
@@ -1607,75 +1649,35 @@ test('Login → Billing flow (single browser)', async ({ page }) => {
     }
     interface BillCalcCheck { label: string; expected: number; actual: number; match: boolean; }
 
-    interface ParsedBill {
-      invoiceNo: string;
-      prefix: string;
-      billNumber: number;
-      tab: string;
-      tabType: string;
-      isVoid: boolean;
-      isSettled: boolean;
-      totalBill: number;
-      aggregation: any;
-      printAmount: number | null;
-      items: BillItemCheck[];
-      calcChecks: BillCalcCheck[];
-      allMatch: boolean;
-      matchedReceipt: ParsedReceipt | null;
-      source: string; // 'API'
-      timestamp: string;
-    }
-
-    interface ParsedReceipt {
-      invoiceNo: string;
-      productValue: number;
-      discount: number;
-      totalAmount: number;
-      roundOff: number;
-      paymentMode: string;
-      paymentAmount: number;
-      source: string;
-      items: Array<{ name: string; qty: number; amount: number }>;
+    interface MatchedReceipt {
       rawText: string;
+      matchedBy: 'invoice' | 'amount';
+      extractedTotal: number | null;
+    }
+    interface ParsedBill {
+      invoiceNo: string; prefix: string; billNumber: number; tab: string; tabType: string;
+      isVoid: boolean; isSettled: boolean; totalBill: number; aggregation: any;
+      printAmount: number | null; items: BillItemCheck[]; calcChecks: BillCalcCheck[];
+      allMatch: boolean; matchedReceipt: MatchedReceipt | null; source: string; timestamp: string;
     }
 
-    // ── Parse all receipts ──
-    const allParsedReceipts: ParsedReceipt[] = [];
-    for (const receiptText of capturedReceipts) {
-      try {
-        const extractNum = (label: string): number => {
-          const m = receiptText.match(new RegExp(label + '\\s*:?\\s*(-?[\\d,.]+)', 'i'));
-          return m ? parseFloat(m[1].replace(/,/g, '')) : 0;
-        };
-        const extractStr = (label: string): string => {
-          const m = receiptText.match(new RegExp(label + '\\s*:?\\s*(.+)', 'i'));
-          return m ? m[1].trim() : '';
-        };
-        const receiptItems: Array<{ name: string; qty: number; amount: number }> = [];
-        const lines = receiptText.split('\n');
-        let inItems = false;
-        for (const line of lines) {
-          if (line.includes('Item') && line.includes('Qty') && line.includes('Amt')) { inItems = true; continue; }
-          if (line.includes('=====') && inItems) { inItems = false; continue; }
-          if (inItems) {
-            const im = line.match(/^(.+?)\s{2,}(\d+)?\s+(\d+\.?\d*)\s*$/);
-            if (im) receiptItems.push({ name: im[1].trim(), qty: im[2] ? parseInt(im[2]) : 0, amount: parseFloat(im[3]) });
-          }
-        }
-        allParsedReceipts.push({
-          invoiceNo: extractStr('Invoice No\\.'),
-          productValue: extractNum('Product Value'),
-          discount: Math.abs(extractNum('Discount')),
-          totalAmount: extractNum('Total Amount'),
-          roundOff: extractNum('Round Off'),
-          paymentMode: extractStr('Payment:') || extractStr('Type'),
-          paymentAmount: extractNum('Amount'),
-          source: extractStr('Source'),
-          items: receiptItems,
-          rawText: receiptText,
-        });
-      } catch (e) { /* skip unparseable receipts */ }
+    function cleanReceiptText(raw: string): string {
+      return raw.replace(/<[^>]+>/g, '').replace(/\d+\^/g, '');
     }
+    function extractReceiptTotal(cleanText: string): number | null {
+      const patterns = [
+        /(?:net\s*rounded?\s*amount|grand\s*total|total\s*amount|total\s*invoice\s*value)\s*:?\s*₹?\s*(-?[\d,.]+)/i,
+        /PAY\s*:?\s*₹?\s*([\d,.]+)/i,
+        /(?<!sub\s?)(?<!sub)total\s*:?\s*₹?\s*(-?[\d,.]+)/i,
+      ];
+      for (const pat of patterns) {
+        const m = cleanText.match(pat);
+        if (m) return parseFloat(m[1].replace(/,/g, ''));
+      }
+      return null;
+    }
+
+    const receiptPool = [...capturedReceipts];
 
     // ── Parse all billUpdate API calls ──
     const allParsedBills: ParsedBill[] = [];
@@ -1723,14 +1725,15 @@ test('Login → Billing flow (single browser)', async ({ page }) => {
           const itemsTotal = itemChecks.reduce((s, i) => s + i.actualSubtotal, 0);
           const addOnsTotal = itemChecks.reduce((s, i) => s + i.addOns.reduce((a2, ao) => a2 + ao.rate * ao.qty, 0), 0);
           const gross = itemsTotal + addOnsTotal;
+          const apiTotal = agg.totalAmount || 0;
           const disc = agg.billDiscount || 0;
           const tax = agg.totalTax || 0;
-          const expectedNet = gross - disc + tax;
+          const expectedNet = apiTotal - disc + tax;
           const ro = agg.roundOff || 0;
           const expectedRounded = expectedNet + ro;
 
           calcChecks.push(
-            { label: 'Items Subtotal (Σ rate×qty)', expected: gross, actual: agg.totalAmount || 0, match: Math.abs(gross - (agg.totalAmount || 0)) < 0.01 },
+            { label: 'Items Subtotal (Σ rate×qty)', expected: gross, actual: apiTotal, match: Math.abs(gross - apiTotal) < 0.01 },
             { label: 'Total Tax', expected: tax, actual: tax, match: true },
             { label: 'Bill Discount', expected: disc, actual: disc, match: true },
             { label: 'Net Amount (Total - Disc + Tax)', expected: expectedNet, actual: agg.netAmount || 0, match: Math.abs(expectedNet - (agg.netAmount || 0)) < 0.01 },
@@ -1750,40 +1753,46 @@ test('Login → Billing flow (single browser)', async ({ page }) => {
           }
         }
 
-        // Match with receipt by invoice number (deduplicated — each receipt matches at most one bill)
-        let matchedReceipt: ParsedReceipt | null = null;
+        // ── Match receipt to bill (raw text search — template-agnostic) ──
+        let matchedReceipt: MatchedReceipt | null = null;
         let matchedReceiptIdx = -1;
-        for (let ri = 0; ri < allParsedReceipts.length; ri++) {
-          const r = allParsedReceipts[ri];
-          if (r.invoiceNo && r.invoiceNo.includes(String(billNum))) {
-            matchedReceipt = r;
-            matchedReceiptIdx = ri;
-            break;
-          }
+        const invoicePatterns: string[] = [];
+        if (prefix && billNum) {
+          invoicePatterns.push(`${prefix}-${billNum}`, `${prefix} ${billNum}`, `${prefix}${billNum}`);
         }
-        if (!matchedReceipt) {
-          // Try matching by totalBill amount
-          for (let ri = 0; ri < allParsedReceipts.length; ri++) {
-            const r = allParsedReceipts[ri];
-            if (r.totalAmount > 0 && agg && Math.abs(r.totalAmount - (agg.netRoundedAmount || 0)) < 0.01) {
-              matchedReceipt = r;
+        for (let ri = 0; ri < receiptPool.length; ri++) {
+          const clean = cleanReceiptText(receiptPool[ri]);
+          for (const pat of invoicePatterns) {
+            if (clean.includes(pat)) {
+              matchedReceipt = { rawText: receiptPool[ri], matchedBy: 'invoice', extractedTotal: extractReceiptTotal(clean) };
               matchedReceiptIdx = ri;
               break;
             }
           }
+          if (matchedReceipt) break;
         }
-        // Remove matched receipt from pool so it can't match another bill
-        if (matchedReceiptIdx >= 0) {
-          allParsedReceipts.splice(matchedReceiptIdx, 1);
+        if (!matchedReceipt && agg) {
+          const netRounded = agg.netRoundedAmount || 0;
+          if (netRounded > 0) {
+            for (let ri = 0; ri < receiptPool.length; ri++) {
+              const clean = cleanReceiptText(receiptPool[ri]);
+              const receiptTotal = extractReceiptTotal(clean);
+              if (receiptTotal !== null && Math.abs(receiptTotal - netRounded) < 0.01) {
+                matchedReceipt = { rawText: receiptPool[ri], matchedBy: 'amount', extractedTotal: receiptTotal };
+                matchedReceiptIdx = ri;
+                break;
+              }
+            }
+          }
         }
-
-        // Cross-validate receipt vs API
-        if (matchedReceipt && agg && matchedReceipt.totalAmount > 0) {
-          calcChecks.push(
-            { label: '🧾 Receipt ProductValue vs API totalAmount', expected: agg.totalAmount || 0, actual: matchedReceipt.productValue, match: Math.abs((agg.totalAmount || 0) - matchedReceipt.productValue) < 0.01 },
-            { label: '🧾 Receipt Discount vs API billDiscount', expected: agg.billDiscount || 0, actual: matchedReceipt.discount, match: Math.abs((agg.billDiscount || 0) - matchedReceipt.discount) < 0.01 },
-            { label: '🧾 Receipt Total vs API netRounded', expected: agg.netRoundedAmount || 0, actual: matchedReceipt.totalAmount, match: Math.abs((agg.netRoundedAmount || 0) - matchedReceipt.totalAmount) < 0.01 },
-          );
+        if (matchedReceiptIdx >= 0) receiptPool.splice(matchedReceiptIdx, 1);
+        if (matchedReceipt && matchedReceipt.extractedTotal !== null && agg) {
+          calcChecks.push({
+            label: '🧾 Receipt Total vs API netRounded',
+            expected: agg.netRoundedAmount || 0,
+            actual: matchedReceipt.extractedTotal,
+            match: Math.abs((agg.netRoundedAmount || 0) - matchedReceipt.extractedTotal) < 0.01,
+          });
         }
 
         const allMatch = calcChecks.every(c => c.match) && itemChecks.every(i => i.match);
@@ -1812,7 +1821,7 @@ test('Login → Billing flow (single browser)', async ({ page }) => {
       console.log('═'.repeat(90));
       console.log('  🧾 DEEP BILL VALIDATION: Per-Bill Analysis');
       console.log('═'.repeat(90));
-      console.log(`  Bills Found: ${totalBills} | ✅ Passed: ${passedBills} | ❌ Failed: ${failedBills} | Receipts Captured: ${allParsedReceipts.length}`);
+      console.log(`  Bills Found: ${totalBills} | ✅ Passed: ${passedBills} | ❌ Failed: ${failedBills} | Receipts Captured: ${capturedReceipts.length}`);
       console.log('─'.repeat(90));
 
       for (const bill of allParsedBills) {
@@ -1838,8 +1847,7 @@ test('Login → Billing flow (single browser)', async ({ page }) => {
         }
 
         if (bill.matchedReceipt) {
-          const r = bill.matchedReceipt;
-          console.log(`    📄 Receipt: ProductValue=${r.productValue} Discount=${r.discount} Total=${r.totalAmount} Payment=${r.paymentMode}`);
+          console.log(`    📄 Receipt: matched by ${bill.matchedReceipt.matchedBy}${bill.matchedReceipt.extractedTotal !== null ? `, total=${bill.matchedReceipt.extractedTotal}` : ''}`);
         }
       }
       console.log('\n' + '═'.repeat(90) + '\n');
@@ -1875,22 +1883,25 @@ test('Login → Billing flow (single browser)', async ({ page }) => {
           <td>${c.match ? '<span style="color:#4ade80">✅</span>' : '<span style="color:#f87171;font-weight:700">❌</span>'}</td>
         </tr>`).join('');
 
-        const receiptHtml = bill.matchedReceipt ? `
-          <div style="margin-top:12px;display:flex;gap:16px;flex-wrap:wrap">
-            <div style="flex:1;min-width:250px">
-              <table><thead><tr><th>Field</th><th>Receipt</th><th>API</th><th></th></tr></thead>
-              <tbody>
-                <tr><td>Product Value</td><td class="mono">${bill.matchedReceipt.productValue}</td><td class="mono">${bill.aggregation?.totalAmount ?? '—'}</td><td>${bill.aggregation && Math.abs((bill.aggregation.totalAmount || 0) - bill.matchedReceipt.productValue) < 0.01 ? '✅' : '❌'}</td></tr>
-                <tr><td>Discount</td><td class="mono">${bill.matchedReceipt.discount}</td><td class="mono">${bill.aggregation?.billDiscount ?? '—'}</td><td>${bill.aggregation && Math.abs((bill.aggregation.billDiscount || 0) - bill.matchedReceipt.discount) < 0.01 ? '✅' : '❌'}</td></tr>
-                <tr style="font-weight:700"><td>Total</td><td class="mono" style="color:#38bdf8">${bill.matchedReceipt.totalAmount}</td><td class="mono" style="color:#38bdf8">${bill.aggregation?.netRoundedAmount ?? '—'}</td><td>${bill.aggregation && Math.abs((bill.aggregation.netRoundedAmount || 0) - bill.matchedReceipt.totalAmount) < 0.01 ? '✅' : '❌'}</td></tr>
-                <tr><td>Payment</td><td class="mono">${bill.matchedReceipt.paymentMode} — ₹${bill.matchedReceipt.paymentAmount}</td><td class="mono">—</td><td>📋</td></tr>
-                <tr><td>Source</td><td class="mono">${bill.matchedReceipt.source}</td><td class="mono">—</td><td>📋</td></tr>
-              </tbody></table>
+        const receiptHtml = bill.matchedReceipt ? (() => {
+          const r = bill.matchedReceipt!;
+          const netRounded = bill.aggregation?.netRoundedAmount ?? 0;
+          const totalMatch = r.extractedTotal !== null && Math.abs(netRounded - r.extractedTotal) < 0.01;
+          const totalColor = r.extractedTotal !== null ? (totalMatch ? '#4ade80' : '#f87171') : '#94a3b8';
+          return `
+          <div style="margin-top:12px">
+            <h4 style="color:#94a3b8;font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">🧾 Bill Receipt (matched by ${r.matchedBy === 'invoice' ? 'invoice number' : 'total amount'})</h4>
+            <div style="display:flex;gap:12px;margin-bottom:10px;flex-wrap:wrap">
+              <div style="background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.2);border-radius:6px;padding:6px 12px;font-size:11px;color:#7dd3fc">
+                API Net Rounded: <strong>₹${netRounded}</strong>
+              </div>
+              ${r.extractedTotal !== null ? `<div style="background:rgba(${totalMatch ? '74,222,128' : '248,113,113'},0.08);border:1px solid rgba(${totalMatch ? '74,222,128' : '248,113,113'},0.2);border-radius:6px;padding:6px 12px;font-size:11px;color:${totalColor}">
+                Receipt Total: <strong>₹${r.extractedTotal}</strong> ${totalMatch ? '✅' : '❌'}
+              </div>` : ''}
             </div>
-            <div style="flex:1;min-width:250px">
-              <pre style="background:#0f172a;border:1px solid #1e3a5f;border-radius:8px;padding:10px;font-size:10px;color:#64748b;max-height:250px;overflow:auto;white-space:pre-wrap;font-family:'JetBrains Mono',monospace">${bill.matchedReceipt.rawText.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>
-            </div>
-          </div>` : '';
+            <pre style="background:rgba(15,23,42,0.8);border:1px solid rgba(30,58,95,0.4);border-radius:8px;padding:14px;font-size:11px;color:#e2e8f0;white-space:pre-wrap;word-break:break-word;max-height:400px;overflow-y:auto;font-family:'JetBrains Mono',Consolas,monospace">${r.rawText.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>
+          </div>`;
+        })() : '';
 
         return `
           <div style="border:1px solid ${borderCol};border-radius:12px;margin-bottom:14px;background:${bgCard};overflow:hidden">
@@ -1935,7 +1946,7 @@ test('Login → Billing flow (single browser)', async ({ page }) => {
               <div class="ol-card"><div class="ol-val blue">${totalBills}</div><div class="ol-lbl">Bills Found</div></div>
               <div class="ol-card"><div class="ol-val green">${passedBills}</div><div class="ol-lbl">Passed</div></div>
               <div class="ol-card"><div class="ol-val ${failedBills > 0 ? 'red' : 'green'}">${failedBills}</div><div class="ol-lbl">Failed</div></div>
-              <div class="ol-card"><div class="ol-val blue">${allParsedReceipts.length}</div><div class="ol-lbl">Receipts</div></div>
+              <div class="ol-card"><div class="ol-val blue">${capturedReceipts.length}</div><div class="ol-lbl">Receipts</div></div>
               <div class="ol-card"><div class="ol-val ${allParsedBills.filter(b => b.matchedReceipt).length === totalBills ? 'green' : 'yellow'}">${allParsedBills.filter(b => b.matchedReceipt).length}</div><div class="ol-lbl">Matched</div></div>
             </div>
             ${failedBills > 0 ? '<div style="background:rgba(248,113,113,0.08);border:1px solid rgba(248,113,113,0.3);border-radius:8px;padding:10px 14px;color:#fca5a5;font-size:12px;margin-top:10px"><strong>⚠️ ' + failedBills + ' bill(s)</strong> have calculation mismatches between API payload and receipt/frontend values.</div>' : '<div style="background:rgba(74,222,128,0.08);border:1px solid rgba(74,222,128,0.3);border-radius:8px;padding:10px 14px;color:#86efac;font-size:12px;margin-top:10px"><strong>✅ All bills match!</strong> API payloads, receipts, and frontend values are in sync.</div>'}

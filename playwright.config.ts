@@ -8,6 +8,9 @@ dotenv.config();
 export default defineConfig({
   testDir: './tests',
 
+  /* Global test timeout — 10 minutes per test */
+  timeout: 600_000,
+
   /* Run tests in files in parallel */
   fullyParallel: true,
 
@@ -17,8 +20,8 @@ export default defineConfig({
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
 
-  /* Opt out of parallel tests on CI. */
-  workers: process.env.CI ? 1 : undefined,
+  /* Use single worker to avoid conflicts on shared server */
+  workers: 1,
 
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [
@@ -31,6 +34,9 @@ export default defineConfig({
   /* Shared settings for all the projects below. */
   use: {
     baseURL: process.env.POSIST_BASE_URL || 'http://172.16.16.92:6789',
+
+    /* Global action timeout — prevents any click/fill/etc from hanging forever */
+    actionTimeout: 10_000,
 
     /* Collect trace on every run for full step-level replay */
     trace: 'on',

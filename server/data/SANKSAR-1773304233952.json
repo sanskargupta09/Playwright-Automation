@@ -1,0 +1,312 @@
+{
+  "machineId": "SANKSAR",
+  "testerName": "SANSKAR",
+  "platform": "win32",
+  "timestamp": 1773304233952,
+  "trend": {
+    "timestamp": "2026-03-12T08:30:33.895Z",
+    "healthScore": 96,
+    "avgDuration": 71,
+    "p95": 375,
+    "p99": 375,
+    "totalRequests": 9,
+    "failed": 1,
+    "slowCalls": 0,
+    "totalSizeBytes": 0,
+    "throughput": 0.25,
+    "successRate": 88.9,
+    "jsErrors": 0,
+    "consoleErrors": 8,
+    "networkFailures": 6,
+    "redundantCalls": 0,
+    "billsPassed": 0,
+    "billsFailed": 0,
+    "authVulnerabilities": 0,
+    "regressions": []
+  },
+  "endpointStats": [
+    {
+      "method": "GET",
+      "path": "/api/languages/getTranslation",
+      "count": 1,
+      "avg": 375,
+      "p95": 375,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "count": 1,
+      "avg": 175,
+      "p95": 175,
+      "failures": 1,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/widgets/widgetData",
+      "count": 1,
+      "avg": 18,
+      "p95": 18,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/settles",
+      "count": 1,
+      "avg": 17,
+      "p95": 17,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/languages/getAvailableLanguages",
+      "count": 1,
+      "avg": 14,
+      "p95": 14,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/settles/getBank",
+      "count": 1,
+      "avg": 12,
+      "p95": 12,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/settles/getCoupon",
+      "count": 1,
+      "avg": 10,
+      "p95": 10,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/maps/api/mapsjs/gen_204",
+      "count": 1,
+      "avg": 9,
+      "p95": 9,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/cycles/checkForUpdate",
+      "count": 1,
+      "avg": 5,
+      "p95": 5,
+      "failures": 0,
+      "totalSize": 0,
+      "redundantCount": 0
+    }
+  ],
+  "failedCalls": [
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "status": 403,
+      "duration": 175,
+      "stepName": "/",
+      "requestPayload": null,
+      "responsePayload": null
+    }
+  ],
+  "slowCalls": [
+    {
+      "method": "GET",
+      "path": "/api/languages/getTranslation",
+      "duration": 375,
+      "status": 200,
+      "stepName": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chatbox/277bc71e-5ec2-4d40-8f88-4b5293317d42/chatboxappeareance",
+      "duration": 175,
+      "status": 403,
+      "stepName": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/widgets/widgetData",
+      "duration": 18,
+      "status": 200,
+      "stepName": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/settles",
+      "duration": 17,
+      "status": 200,
+      "stepName": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/languages/getAvailableLanguages",
+      "duration": 14,
+      "status": 200,
+      "stepName": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/settles/getBank",
+      "duration": 12,
+      "status": 200,
+      "stepName": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/settles/getCoupon",
+      "duration": 10,
+      "status": 200,
+      "stepName": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/maps/api/mapsjs/gen_204",
+      "duration": 9,
+      "status": 200,
+      "stepName": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/cycles/checkForUpdate",
+      "duration": 5,
+      "status": 200,
+      "stepName": "/"
+    }
+  ],
+  "vulnerableApis": [],
+  "jsErrorsList": [],
+  "networkFailuresList": [
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_CONNECTION_TIMED_OUT",
+      "stepName": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_ABORTED",
+      "stepName": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/socket.io/",
+      "errorText": "net::ERR_ABORTED",
+      "stepName": "/"
+    }
+  ],
+  "pageBreakdown": [
+    {
+      "name": "/",
+      "calls": 9,
+      "avg": 71,
+      "p95": 375,
+      "failed": 1,
+      "redundant": 0
+    }
+  ],
+  "stepTimings": [],
+  "stepScreenshots": [],
+  "consoleErrorsFull": [
+    "[2:00:04 pm] ReferenceError: openDatabase is not defined\n    at Object.openDatabase (http://172.16.16.92:6789/app/d0348cd3.app.js:2:2777)\n    at http://172.16.16.92:6789/app/d0348cd3.app.js:12:26932\n    at Object.e [as invoke] (http://172.16.16.92:6789/app/b014384c.vendor.js:4:7478)\n    at http://172.16.16.92:6789/app/b014384c.vendor.js:4:8089\n    at f (http://172.16.16.92:6789/app/b014384c.vendor.js:3:22516)\n    at Ra (http://172.16.16.92:6789/app/b014384c.vendor.js:4:8068)\n    at h (http://172.16.16.92:6789/app/b014384c.vendor.js:3:28093)\n    at $ (http://172.16.16.92:6789/app/b014384c.vendor.js:3:28403)\n    at Z (http://172.16.16.92:6789/app/b014384c.vendor.js:3:27652)\n    at HTMLDocument.<anonymous> (http://172.16.16.92:6789/app/b014384c.vendor.js:7:24905)",
+    "[2:00:04 pm] Failed to load resource: the server responded with a status of 403 ()",
+    "[2:00:04 pm] The script has an unsupported MIME type ('text/html').",
+    "[2:00:05 pm] Error during service worker registration: SecurityError: Failed to register a ServiceWorker for scope ('http://172.16.16.92:6789/') with script ('http://172.16.16.92:6789/service-worker.js'): The script has an unsupported MIME type ('text/html').",
+    "[2:00:24 pm] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT",
+    "[2:00:24 pm] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT",
+    "[2:00:24 pm] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT",
+    "[2:00:24 pm] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT"
+  ],
+  "consoleWarningsFull": [
+    "[1:59:56 pm] The key \"max-scale\" is not recognized and ignored.",
+    "[2:00:04 pm] Google Maps JavaScript API has been loaded directly without loading=async. This can result in suboptimal performance. For best-practice loading patterns please see https://goo.gle/js-api-loading",
+    "[2:00:04 pm] pascalprecht.translate.$translateSanitization: No sanitization strategy has been configured. This can have serious security implications. See http://angular-translate.github.io/docs/#/guide/19_security for details.",
+    "[2:00:04 pm] Failed to decode downloaded font: http://172.16.16.92:6789/fonts/fontawesome-webfont.woff2?v=4.7.0",
+    "[2:00:04 pm] OTS parsing error: invalid sfntVersion: 1008821359",
+    "[2:00:04 pm] Failed to decode downloaded font: http://172.16.16.92:6789/fonts/fontawesome-webfont.woff2?v=4.7.0",
+    "[2:00:04 pm] OTS parsing error: invalid sfntVersion: 1008821359",
+    "[2:00:04 pm] Failed to decode downloaded font: http://172.16.16.92:6789/fonts/fontawesome-webfont.woff?v=4.7.0",
+    "[2:00:04 pm] OTS parsing error: invalid sfntVersion: 1008821359",
+    "[2:00:04 pm] Failed to decode downloaded font: http://172.16.16.92:6789/fonts/fontawesome-webfont.woff?v=4.7.0",
+    "[2:00:04 pm] OTS parsing error: invalid sfntVersion: 1008821359",
+    "[2:00:04 pm] Failed to decode downloaded font: http://172.16.16.92:6789/fonts/fontawesome-webfont.ttf?v=4.7.0",
+    "[2:00:04 pm] OTS parsing error: invalid sfntVersion: 1008821359",
+    "[2:00:04 pm] Failed to decode downloaded font: http://172.16.16.92:6789/fonts/fontawesome-webfont.ttf?v=4.7.0",
+    "[2:00:04 pm] OTS parsing error: invalid sfntVersion: 1008821359"
+  ],
+  "wsMessagesList": [],
+  "localStorageData": {
+    "before": {
+      "ls.selectedLanguage": "{\"_id\":\"5f6d9034ce627e7111159001\",\"name\":\"Eng\",\"code\":\"en\",\"timestamp\":1753789840151}",
+      "test-application-browser-tab": "{\"guid\":\"700917aa-a08f-4cda-9a51-2d9ea4ca6be0\",\"timestamp\":1773304200768}",
+      "ls.whatsNew": "2018-09-30T18:30:00.000Z",
+      "ls.availableLanguages": "[{\"_id\":\"5e0f204c46b0311d8b162add\",\"name\":\"ไทย\",\"code\":\"th\",\"timestamp\":1710402933125},{\"_id\":\"5e0f22cc46b0311d8b162ae5\",\"name\":\"Turkçe\",\"code\":\"tr\",\"timestamp\":1601379573714},{\"_id\":\"5e17494722cffc684fc5d319\",\"name\":\"Ger\",\"code\":\"ger\",\"timestamp\":1666157810959},{\"_id\":\"5f6d900dce627e7111159000\",\"name\":\"Español\",\"code\":\"es\",\"timestamp\":1666254734619},{\"_id\":\"5f6d9034ce627e7111159001\",\"name\":\"Eng\",\"code\":\"en\",\"timestamp\":1753789840151},{\"_id\":\"5f97f9b257eef80778084c71\",\"name\":\"Eng\",\"code\":\"en\",\"t",
+      "debug": "undefined"
+    },
+    "after": {
+      "ls.selectedLanguage": "{\"_id\":\"5f6d9034ce627e7111159001\",\"name\":\"Eng\",\"code\":\"en\",\"timestamp\":1753789840151}",
+      "test-application-browser-tab": "{\"guid\":\"700917aa-a08f-4cda-9a51-2d9ea4ca6be0\",\"timestamp\":1773304220769}",
+      "ls.whatsNew": "2018-09-30T18:30:00.000Z",
+      "ls.availableLanguages": "[{\"_id\":\"5e0f204c46b0311d8b162add\",\"name\":\"ไทย\",\"code\":\"th\",\"timestamp\":1710402933125},{\"_id\":\"5e0f22cc46b0311d8b162ae5\",\"name\":\"Turkçe\",\"code\":\"tr\",\"timestamp\":1601379573714},{\"_id\":\"5e17494722cffc684fc5d319\",\"name\":\"Ger\",\"code\":\"ger\",\"timestamp\":1666157810959},{\"_id\":\"5f6d900dce627e7111159000\",\"name\":\"Español\",\"code\":\"es\",\"timestamp\":1666254734619},{\"_id\":\"5f6d9034ce627e7111159001\",\"name\":\"Eng\",\"code\":\"en\",\"timestamp\":1772279480526},{\"_id\":\"5f97f9b257eef80778084c71\",\"name\":\"Eng\",\"code\":\"en\",\"t",
+      "debug": "undefined",
+      "ls.en": "{\"0\":\"0\",\"1\":\"1\",\"2\":\"2\",\"30\":\"30\",\"50\":\"50\",\"SuperCategoryName\":\"Super Category Name\",\"Contribution By Amount\":\"Contribution By Amount\",\"Cumulative Contribution By Amount\":\"Cumulative Contribution By Amount\",\"Contribution By Quantity\":\"Contribution By Quantity\",\"Cumulative Contribution By Quantity\":\"Cumulative Contribution By Quantity\",\"Cost Incurred\":\"Cost Incurred\",\"billNo\":\"Bill No.\",\"KOTNo\":\"KOT No.\",\"NoOfBills\":\"No. of Bills\",\"Budget\":\"Budget\",\"Actual\":\"Actual\",\"Variance\":\"Variance\",\"All S"
+    },
+    "diffs": [
+      {
+        "key": "ls.en",
+        "status": "added",
+        "after": "{\"0\":\"0\",\"1\":\"1\",\"2\":\"2\",\"30\":\"30\",\"50\":\"50\",\"SuperCategoryName\":\"Super Category Name\",\"Contribution By Amount\":\"Contribution By Amount\",\"Cumulative Contribution By Amount\":\"Cumulative Contribution By Amount\",\"Contribution By Quantity\":\"Contribution By Quantity\",\"Cumulative Contribution By Quantity\""
+      },
+      {
+        "key": "test-application-browser-tab",
+        "status": "changed",
+        "before": "{\"guid\":\"700917aa-a08f-4cda-9a51-2d9ea4ca6be0\",\"timestamp\":1773304200768}",
+        "after": "{\"guid\":\"700917aa-a08f-4cda-9a51-2d9ea4ca6be0\",\"timestamp\":1773304220769}"
+      },
+      {
+        "key": "ls.availableLanguages",
+        "status": "changed",
+        "before": "[{\"_id\":\"5e0f204c46b0311d8b162add\",\"name\":\"ไทย\",\"code\":\"th\",\"timestamp\":1710402933125},{\"_id\":\"5e0f22cc46b0311d8b162ae5\",\"name\":\"Turkçe\",\"code\":\"tr\",\"timestamp\":1601379573714},{\"_id\":\"5e17494722cffc684fc5d319\",\"name\":\"Ger\",\"code\":\"ger\",\"timestamp\":1666157810959},{\"_id\":\"5f6d900dce627e7111159000\",\"na",
+        "after": "[{\"_id\":\"5e0f204c46b0311d8b162add\",\"name\":\"ไทย\",\"code\":\"th\",\"timestamp\":1710402933125},{\"_id\":\"5e0f22cc46b0311d8b162ae5\",\"name\":\"Turkçe\",\"code\":\"tr\",\"timestamp\":1601379573714},{\"_id\":\"5e17494722cffc684fc5d319\",\"name\":\"Ger\",\"code\":\"ger\",\"timestamp\":1666157810959},{\"_id\":\"5f6d900dce627e7111159000\",\"na"
+      }
+    ]
+  },
+  "indexedDB": null
+}

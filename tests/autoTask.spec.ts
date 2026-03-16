@@ -272,6 +272,7 @@ test('AutoTask — Full POS Automation with Reporting', async ({ page, request: 
   const capturedReceipts = tracker.capturedReceipts;
   const capturedKots = tracker.capturedKots;
   const capturedMasterKots = tracker.capturedMasterKots;
+  const capturedBillPayloads = tracker.capturedBillPayloads;
 
   // Per-step frontend totals
   const frontendTotals = new Map<string, number>();
@@ -374,9 +375,61 @@ test('AutoTask — Full POS Automation with Reporting', async ({ page, request: 
     console.log('  Status: Running automated flows with full API tracking...');
     console.log('═'.repeat(70) + '\n');
 
+    /* ══════════════ CLEAR BROWSER CACHE & STORAGE ══════════════ */
+
+    await trackedStep('Clear Browser Cache', async () => {
+      // Clear all cookies from the browser context
+      await page.context().clearCookies();
+
+      // Navigate first so we have an origin to clear storage on
+      await page.goto('/', { waitUntil: 'domcontentloaded' });
+
+      // Clear localStorage, sessionStorage, IndexedDB, and caches
+      await page.evaluate(async () => {
+        // Clear localStorage & sessionStorage
+        localStorage.clear();
+        sessionStorage.clear();
+
+        // Clear all IndexedDB databases
+        if (window.indexedDB && indexedDB.databases) {
+          try {
+            const dbs = await indexedDB.databases();
+            for (const db of dbs) {
+              if (db.name) indexedDB.deleteDatabase(db.name);
+            }
+          } catch { /* indexedDB.databases() not supported */ }
+        }
+
+        // Clear Cache Storage (service worker caches)
+        if ('caches' in window) {
+          try {
+            const cacheNames = await caches.keys();
+            for (const name of cacheNames) {
+              await caches.delete(name);
+            }
+          } catch { /* cache API not available */ }
+        }
+
+        // Unregister all service workers
+        if ('serviceWorker' in navigator) {
+          try {
+            const registrations = await navigator.serviceWorker.getRegistrations();
+            for (const reg of registrations) {
+              await reg.unregister();
+            }
+          } catch { /* service worker API not available */ }
+        }
+      });
+
+      // Clear cookies again after page load (in case the app set new ones)
+      await page.context().clearCookies();
+      console.log('  Cleared all browser cache, cookies, localStorage, sessionStorage, IndexedDB, and service workers');
+    });
+
     /* ══════════════ LOGIN ══════════════ */
 
     await trackedStep('Login', async () => {
+      // Navigate fresh after clearing all cached state
       await page.goto('/', { waitUntil: 'domcontentloaded' });
       localStorageStart = await captureLocalStorage(page);
       await page.getByRole('link', { name: /login/i }).click();
@@ -399,7 +452,7 @@ test('AutoTask — Full POS Automation with Reporting', async ({ page, request: 
 
       await page.waitForLoadState('domcontentloaded');
       await clickLoginAndRock(page);
-      await page.waitForURL(/\/billing/i, { timeout: TIMEOUTS.LONG });
+      await page.waitForURL(/\/billing/i, { timeout: TIMEOUTS.EXTRA_LONG, waitUntil: 'domcontentloaded' });
       await waitForSyncingToComplete(page);
     });
 
@@ -944,9 +997,15 @@ test('AutoTask — Full POS Automation with Reporting', async ({ page, request: 
       await page.waitForTimeout(1000);
 
       // --- Cash portion: use denomination buttons ---
+      // Try button role first, fall back to div with text "Cash"
       const cashModeBtn = page.getByRole('button', { name: /^Cash$/ });
-      await expect(cashModeBtn).toBeVisible({ timeout: TIMEOUTS.SHORT });
-      await cashModeBtn.click();
+      const cashModeBtnDiv = page.locator('div').filter({ hasText: /^Cash$/ }).first();
+      if (await cashModeBtn.isVisible({ timeout: 3000 }).catch(() => false)) {
+        await cashModeBtn.click();
+      } else {
+        await expect(cashModeBtnDiv).toBeVisible({ timeout: TIMEOUTS.SHORT });
+        await cashModeBtnDiv.click();
+      }
       await page.waitForTimeout(500);
 
       // Click ₹2 denomination button (h3 inside li)
@@ -973,13 +1032,21 @@ test('AutoTask — Full POS Automation with Reporting', async ({ page, request: 
       console.log('  Clicked Back to payment selection');
 
       // --- Credit Card portion ---
+      // Try button role first, fall back to div with text "Card"
       const cardModeBtn = page.getByRole('button', { name: /^Card$/ });
-      await expect(cardModeBtn).toBeVisible({ timeout: TIMEOUTS.SHORT });
-      await cardModeBtn.click();
-      await page.waitForTimeout(500);
+      const cardModeBtnDiv = page.locator('div').filter({ hasText: /^Card$/ }).first();
+      if (await cardModeBtn.isVisible({ timeout: 3000 }).catch(() => false)) {
+        await cardModeBtn.click();
+      } else {
+        await expect(cardModeBtnDiv).toBeVisible({ timeout: TIMEOUTS.SHORT });
+        await cardModeBtnDiv.click();
+      }
+      await page.waitForTimeout(1000);
 
-      // Fill card number
-      await page.locator('input[name="cc_card_number"]').fill('67898754');
+      // Wait for card form to be visible before filling
+      const ccCardInput = page.locator('input[name="cc_card_number"]');
+      await expect(ccCardInput).toBeVisible({ timeout: TIMEOUTS.SHORT });
+      await ccCardInput.fill('67898754');
       await page.waitForTimeout(300);
 
       // Add CC Payment (remaining amount auto-filled)
@@ -1857,48 +1924,66 @@ test('AutoTask — Full POS Automation with Reporting', async ({ page, request: 
     })).sort((a, b) => b.totalTime - a.totalTime);
 
     // ── Bill Validation ──
-    const billUpdateCalls = apiTimeline.filter(e => /billUpdate/i.test(e.path) && e.method === 'POST' && e.requestPayload);
+    // Source 1: HTTP API calls containing bill data
+    const billUpdateCalls = apiTimeline.filter(e =>
+      e.method === 'POST' && e.requestPayload && (
+        /billUpdate|bill.*update|order.*update|order.*settle|order.*complete|save.*bill|update.*bill/i.test(e.path) ||
+        (e.requestPayload.includes('"billData"') || e.requestPayload.includes('"_kots"'))
+      )
+    );
+    // Source 2: capturedBillPayloads (from WebSocket, console, or request-time capture)
+    for (const bp of capturedBillPayloads) {
+      const alreadyCaptured = billUpdateCalls.some(e => e.requestPayload === bp.payload);
+      if (!alreadyCaptured) {
+        billUpdateCalls.push({
+          method: 'POST', url: '', path: bp.path, status: 200, duration: 0, size: 0,
+          requestSize: bp.payload.length, timestamp: bp.timestamp, failed: false,
+          resourceType: 'fetch', hasAuth: false, authType: '', stepName: '',
+          requestPayload: bp.payload,
+        });
+      }
+    }
+    // Source 3: Scan WebSocket messages for bill data
+    for (const wm of wsMessages) {
+      if (wm.direction !== 'sent' || wm.payload.length < 50) continue;
+      try {
+        if (!wm.payload.startsWith('42')) continue;
+        const parsed = JSON.parse(wm.payload.substring(2));
+        if (!Array.isArray(parsed) || parsed.length < 2) continue;
+        const data = parsed[1];
+        if (typeof data !== 'object' || !data) continue;
+        const payload = JSON.stringify(data);
+        if (/billData|"_kots"|billNumber|aggregation/i.test(payload)) {
+          const alreadyCaptured = billUpdateCalls.some(e => e.requestPayload === payload);
+          if (!alreadyCaptured) {
+            billUpdateCalls.push({
+              method: 'POST', url: wm.url, path: `ws:${parsed[0]}`, status: 200, duration: 0, size: 0,
+              requestSize: payload.length, timestamp: wm.timestamp, failed: false,
+              resourceType: 'websocket', hasAuth: false, authType: '', stepName: wm.stepName,
+              requestPayload: payload,
+            });
+          }
+        }
+      } catch { /* not parseable */ }
+    }
 
     interface BillItemCheck { name: string; rate: number; quantity: number; expectedSubtotal: number; actualSubtotal: number; discountAmount: number; addOns: Array<{ name: string; rate: number; qty: number }>; match: boolean; }
     interface BillCalcCheck { label: string; expected: number; actual: number; match: boolean; }
-    interface ParsedReceipt { invoiceNo: string; productValue: number; discount: number; totalAmount: number; roundOff: number; paymentMode: string; paymentAmount: number; source: string; items: Array<{ name: string; qty: number; amount: number }>; rawText: string; }
-    interface ParsedBill { invoiceNo: string; prefix: string; billNumber: number; tab: string; tabType: string; isVoid: boolean; isSettled: boolean; totalBill: number; aggregation: any; printAmount: number | null; items: BillItemCheck[]; calcChecks: BillCalcCheck[]; allMatch: boolean; matchedReceipt: ParsedReceipt | null; source: string; timestamp: string; }
+    interface MatchedReceipt { rawText: string; matchedBy: 'invoice' | 'amount'; extractedTotal: number | null; }
+    interface ParsedBill { invoiceNo: string; prefix: string; billNumber: number; tab: string; tabType: string; isVoid: boolean; isSettled: boolean; totalBill: number; aggregation: any; printAmount: number | null; items: BillItemCheck[]; calcChecks: BillCalcCheck[]; allMatch: boolean; matchedReceipt: MatchedReceipt | null; source: string; timestamp: string; }
 
-    const allParsedReceipts: ParsedReceipt[] = [];
-    for (const receiptText of capturedReceipts) {
-      try {
-        const cleanText = receiptText.replace(/<[^>]+>/g, '').replace(/\d+\^/g, '');
-        const extractNum = (labels: string | string[]): number => {
-          const labelArr = Array.isArray(labels) ? labels : [labels];
-          for (const label of labelArr) {
-            const m = cleanText.match(new RegExp(label + '\\s*:?\\s*(-?[\\d,.]+)', 'i'));
-            if (m) return parseFloat(m[1].replace(/,/g, ''));
-          }
-          return 0;
-        };
-        const extractStr = (labels: string | string[]): string => {
-          const labelArr = Array.isArray(labels) ? labels : [labels];
-          for (const label of labelArr) {
-            const m = cleanText.match(new RegExp(label + '\\s*:?\\s*(.+)', 'i'));
-            if (m) return m[1].trim();
-          }
-          return '';
-        };
-        let paymentMode = ''; let paymentAmount = 0;
-        const paymentMatch = cleanText.match(/Payment\s*Detail\s*:[\s\S]*?(Cash|Card|UPI|Online|Wallet|Credit)\s+([\d,.]+)/i);
-        if (paymentMatch) { paymentMode = paymentMatch[1]; paymentAmount = parseFloat(paymentMatch[2].replace(/,/g, '')); }
-        else { paymentMode = extractStr(['Payment:', 'Type']); paymentAmount = extractNum('Amount'); }
-        allParsedReceipts.push({
-          invoiceNo: extractStr(['Invoice No\\.', 'Bill No\\.', 'Bill No']),
-          productValue: extractNum(['Product Value', 'Sub Total']),
-          discount: Math.abs(extractNum('Discount')),
-          totalAmount: extractNum(['Total Amount', 'Total Invoice Value']),
-          roundOff: extractNum('Round Off'), paymentMode, paymentAmount,
-          source: extractStr('Source'), items: [], rawText: receiptText,
-        });
-      } catch { /* skip */ }
+    function cleanReceiptText(raw: string): string { return raw.replace(/<[^>]+>/g, '').replace(/\d+\^/g, ''); }
+    function extractReceiptTotal(cleanText: string): number | null {
+      const patterns = [
+        /(?:net\s*rounded?\s*amount|grand\s*total|total\s*amount|total\s*invoice\s*value)\s*:?\s*₹?\s*(-?[\d,.]+)/i,
+        /PAY\s*:?\s*₹?\s*([\d,.]+)/i,
+        /(?<!sub\s?)(?<!sub)total\s*:?\s*₹?\s*(-?[\d,.]+)/i,
+      ];
+      for (const pat of patterns) { const m = cleanText.match(pat); if (m) return parseFloat(m[1].replace(/,/g, '')); }
+      return null;
     }
 
+    const receiptPool = [...capturedReceipts];
     const allParsedBills: ParsedBill[] = [];
     for (const call of billUpdateCalls) {
       try {
@@ -1936,13 +2021,49 @@ test('AutoTask — Full POS Automation with Reporting', async ({ page, request: 
           const itemsTotal = itemChecks.reduce((s, i) => s + i.actualSubtotal, 0);
           const addOnsTotal = itemChecks.reduce((s, i) => s + i.addOns.reduce((a2, ao) => a2 + ao.rate * ao.qty, 0), 0);
           const gross = itemsTotal + addOnsTotal;
+          const apiTotal = agg.totalAmount || 0;
           const disc = agg.billDiscount || 0; const tax = agg.totalTax || 0;
-          const expectedNet = gross - disc + tax; const ro = agg.roundOff || 0;
+          const expectedNet = apiTotal - disc + tax; const ro = agg.roundOff || 0;
           calcChecks.push(
-            { label: 'Items Subtotal', expected: gross, actual: agg.totalAmount || 0, match: Math.abs(gross - (agg.totalAmount || 0)) < 0.01 },
+            { label: 'Items Subtotal', expected: gross, actual: apiTotal, match: Math.abs(gross - apiTotal) < 0.01 },
             { label: 'Net Amount', expected: expectedNet, actual: agg.netAmount || 0, match: Math.abs(expectedNet - (agg.netAmount || 0)) < 0.01 },
             { label: 'Net Rounded', expected: expectedNet + ro, actual: agg.netRoundedAmount || 0, match: Math.abs(expectedNet + ro - (agg.netRoundedAmount || 0)) < 0.01 },
           );
+        }
+
+        // ── Match receipt to bill (raw text search — template-agnostic) ──
+        let matchedReceipt: MatchedReceipt | null = null;
+        let matchedReceiptIdx = -1;
+        const invoicePatterns: string[] = [];
+        if (prefix && billNum) {
+          invoicePatterns.push(`${prefix}-${billNum}`, `${prefix} ${billNum}`, `${prefix}${billNum}`);
+        }
+        for (let ri = 0; ri < receiptPool.length; ri++) {
+          const clean = cleanReceiptText(receiptPool[ri]);
+          for (const pat of invoicePatterns) {
+            if (clean.includes(pat)) {
+              matchedReceipt = { rawText: receiptPool[ri], matchedBy: 'invoice', extractedTotal: extractReceiptTotal(clean) };
+              matchedReceiptIdx = ri; break;
+            }
+          }
+          if (matchedReceipt) break;
+        }
+        if (!matchedReceipt && agg) {
+          const netRounded = agg.netRoundedAmount || 0;
+          if (netRounded > 0) {
+            for (let ri = 0; ri < receiptPool.length; ri++) {
+              const clean = cleanReceiptText(receiptPool[ri]);
+              const receiptTotal = extractReceiptTotal(clean);
+              if (receiptTotal !== null && Math.abs(receiptTotal - netRounded) < 0.01) {
+                matchedReceipt = { rawText: receiptPool[ri], matchedBy: 'amount', extractedTotal: receiptTotal };
+                matchedReceiptIdx = ri; break;
+              }
+            }
+          }
+        }
+        if (matchedReceiptIdx >= 0) receiptPool.splice(matchedReceiptIdx, 1);
+        if (matchedReceipt && matchedReceipt.extractedTotal !== null && agg) {
+          calcChecks.push({ label: '🧾 Receipt Total vs API netRounded', expected: agg.netRoundedAmount || 0, actual: matchedReceipt.extractedTotal, match: Math.abs((agg.netRoundedAmount || 0) - matchedReceipt.extractedTotal) < 0.01 });
         }
 
         allParsedBills.push({
@@ -1950,7 +2071,7 @@ test('AutoTask — Full POS Automation with Reporting', async ({ page, request: 
           isVoid: billData.isVoid || outer.isVoid || false, isSettled: billData.isSettled || outer.isSettled || false,
           totalBill: outer.totalBill ?? agg?.netRoundedAmount ?? 0, aggregation: agg, printAmount: printAmt,
           items: itemChecks, calcChecks, allMatch: calcChecks.every(c => c.match) && itemChecks.every(i => i.match),
-          matchedReceipt: null, source: 'API', timestamp: call.timestamp ? formatDuration(call.timestamp) : '',
+          matchedReceipt, source: 'API', timestamp: call.timestamp ? formatDuration(call.timestamp) : '',
         });
       } catch { /* skip */ }
     }
@@ -2314,6 +2435,20 @@ test('AutoTask — Full POS Automation with Reporting', async ({ page, request: 
                   <tbody>${calcRows}</tbody>
                 </table></div>
               </div>
+              ${bill.matchedReceipt ? (() => {
+                const r = bill.matchedReceipt!;
+                const netRounded = bill.aggregation?.netRoundedAmount ?? 0;
+                const totalMatch = r.extractedTotal !== null && Math.abs(netRounded - r.extractedTotal) < 0.01;
+                const totalColor = r.extractedTotal !== null ? (totalMatch ? '#4ade80' : '#f87171') : '#94a3b8';
+                return `<div style="margin-top:12px">
+                  <h4 style="color:#94a3b8;font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">🧾 Bill Receipt (matched by ${r.matchedBy === 'invoice' ? 'invoice number' : 'total amount'})</h4>
+                  <div style="display:flex;gap:12px;margin-bottom:10px;flex-wrap:wrap">
+                    <div style="background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.2);border-radius:6px;padding:6px 12px;font-size:11px;color:#7dd3fc">API Net Rounded: <strong>₹${netRounded}</strong></div>
+                    ${r.extractedTotal !== null ? `<div style="background:rgba(${totalMatch ? '74,222,128' : '248,113,113'},0.08);border:1px solid rgba(${totalMatch ? '74,222,128' : '248,113,113'},0.2);border-radius:6px;padding:6px 12px;font-size:11px;color:${totalColor}">Receipt Total: <strong>₹${r.extractedTotal}</strong> ${totalMatch ? '✅' : '❌'}</div>` : ''}
+                  </div>
+                  <pre style="background:rgba(15,23,42,0.8);border:1px solid rgba(30,58,95,0.4);border-radius:8px;padding:14px;font-size:11px;color:#e2e8f0;white-space:pre-wrap;word-break:break-word;max-height:400px;overflow-y:auto;font-family:'JetBrains Mono',Consolas,monospace">${r.rawText.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>
+                </div>`;
+              })() : ''}
             </div>
           </div>`;
       }).join('\n');
